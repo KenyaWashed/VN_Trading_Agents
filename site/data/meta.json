@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-11-28T18:53:03.061205+00:00",
+  "is_synthetic": false,
+  "provider_name": "RealEmpiricalVNFeed(yahoo_finance_vn)",
+  "date_min": "2019-01-02",
+  "date_max": "2026-11-27",
+  "symbols_count": 30,
+  "total_bars": 59958,
+  "qa_passed": true,
+  "ledger_entries_count": 2,
+  "disclaimer": "Research Topic / MAVE-Q v6.1 ATMOS-NAS Study (100% Virtual VND Arena — Zero Live Brokerage Connection — Not Investment Advice)."
+}

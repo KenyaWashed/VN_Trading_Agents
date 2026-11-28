@@ -156,6 +156,7 @@ def main() -> None:
         "Reasoning System &",
         "Falsified Hypothesis ID &",
         "Candidate Architecture &",
+        "Strategy / Bot &",
     )
     tables_concat = ""
     for t_file in sorted((paper_dir / "tables").glob("*.tex")):
