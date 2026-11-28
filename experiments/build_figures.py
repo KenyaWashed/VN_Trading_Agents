@@ -836,6 +836,63 @@ def build_fig7_v5_antisycophancy_ood(vet_data: dict[str, Any], post_ab: dict[str
     return [str(p_pdf), str(p_svg)]
 
 
+def build_fig8_v7_real_market_arena(bench_data: dict[str, Any], out_dir: Path) -> list[str]:
+    cv = VectorCanvas(860.0, 420.0)
+    cv.text(
+        430.0,
+        24.0,
+        "Figure 8: MAVE-Q v7 Empirical Real Vietnam Market Benchmark (2019-2026, is_synthetic=false)",
+        12.5,
+        "#0F172A",
+        "middle",
+        True,
+    )
+    nas = bench_data.get("nas_report", {})
+    cv.text(
+        430.0,
+        40.0,
+        f"1B VND Virtual T+2.5 Bracket Arena | Attention-NAS Global PBO={nas.get('global_pbo', 0.0):.4f} (<0.15 Gate)",
+        9.0,
+        "#475569",
+        "middle",
+    )
+
+    reg_map = bench_data.get("regimes", {})
+    full_lb = reg_map.get("Full_2019_2026", {}).get("leaderboard", [])[:8]
+    x0, y0, w_box, h_box = 180.0, 62.0, 640.0, 310.0
+    cv.rect(x0, y0, w_box, h_box, fill="#F8FAFC", stroke="#94A3B8", stroke_width=0.9)
+
+    srs = [float(r.get("net_sharpe", 0.0)) for r in full_lb] + [0.0, 1.0]
+    s_min = min(-0.2, min(srs) - 0.1)
+    s_max = max(1.0, max(srs) + 0.15)
+
+    def _x_sr(val: float) -> float:
+        return x0 + (val - s_min) / max(1e-6, s_max - s_min) * w_box
+
+    x_zero = _x_sr(0.0)
+    cv.line(x_zero, y0, x_zero, y0 + h_box, "#475569", 1.0, dashed=False)
+    for tk in np.linspace(s_min, s_max, 5):
+        tx = _x_sr(float(tk))
+        cv.line(tx, y0, tx, y0 + h_box, "#E2E8F0", 0.6, dashed=True)
+        cv.text(tx, y0 + h_box + 14.0, f"{tk:.2f}", 8.5, "#334155", "middle")
+    cv.text(x0 + w_box / 2.0, y0 + h_box + 30.0, "Full Track Net Sharpe Ratio (2019-2026, Real HOSE/HNX Data)", 9.5, "#0F172A", "middle", True)
+
+    row_h = h_box / max(1, len(full_lb))
+    for i, item in enumerate(full_lb):
+        nm = str(item.get("bot_name", ""))
+        sr = float(item.get("net_sharpe", 0.0))
+        ry = y0 + i * row_h + row_h * 0.2
+        bh = row_h * 0.6
+        col = "#0F766E" if nm == "MAVE-Q_v7_Circadian" else ("#2563EB" if nm == "MAVE-Q_v7_Frozen" else "#64748B")
+        x_val = _x_sr(sr)
+        cv.rect(min(x_zero, x_val), ry, max(2.0, abs(x_val - x_zero)), bh, fill=col, stroke="#1E293B", stroke_width=0.4)
+        cv.text(x0 - 8.0, ry + bh * 0.68, nm[:26], 8.5, "#0F172A", "end", nm.startswith("MAVE-Q_v7"))
+        cv.text(max(x_val, x_zero) + 6.0, ry + bh * 0.68, f"{sr:+.3f} ({item.get('total_return_pct', 0):+.1f}%)", 8.0, "#0F172A", "start")
+
+    p_pdf, p_svg = cv.save(out_dir / "fig8_v7_real_market_arena")
+    return [str(p_pdf), str(p_svg)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build publication-grade vector PDF & SVG figures from logged runs")
     parser.add_argument("--logs-dir", default="logs")
@@ -877,6 +934,10 @@ def main() -> None:
         written.extend(
             build_fig7_v5_antisycophancy_ood(vet_data, json.loads(v5_post_p.read_text(encoding="utf-8")), out_dir)
         )
+
+    v7_bench_p = logs_dir / "v7_real_market_benchmark.json"
+    if v7_bench_p.exists():
+        written.extend(build_fig8_v7_real_market_arena(json.loads(v7_bench_p.read_text(encoding="utf-8")), out_dir))
 
     print(json.dumps({"status": "OK", "figures_written": written}, indent=2))
 

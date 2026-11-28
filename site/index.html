@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAVE-Q v7 | Production Paper-Trading & Circadian AI Arena</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js" defer></script>
+  <script src="./js/v7_bracket_backtester.js" defer></script>
+  <script src="./js/v7_app.js" defer></script>
+</head>
+<body>
+  <div class="disclaimer-banner">
+    <span data-i18n="disclaimer">Research Topic / Production Paper-Trading Prototype — 100% Tài Khoản Ảo VNĐ (Không Đấu Nối Lệnh Thật / Không Tư Vấn Đầu Tư).</span>
+    <span id="data-provenance-tag" class="mono">Loading real VN snapshot...</span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">M7</div>
+      <div>
+        <h1>MAVE-Q v7 &mdash; Chronos-Pulse Paper-Trading Terminal</h1>
+        <small data-i18n="subtitle">Lệnh Khung Entry / Trần Trên / Trần Dưới (T+2.5) &bull; Nhịp Sinh Học Tự Học Cuối Tuần CPCV PBO &lt; 0.15</small>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span id="server-mode-pill" class="pill pill-blue">Static / github.io</span>
+      <button id="btn-run-daily" class="btn btn-primary" style="display:none" data-i18n="btnRunDaily">Cập Nhật Phiên Hôm Nay</button>
+      <button id="btn-run-weekend" class="btn btn-accent" style="display:none" data-i18n="btnRunWeekend">Tự Học Cuối Tuần</button>
+      <button id="btn-lang-toggle" class="btn">VI / EN</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="Primary Navigation">
+    <button class="tab-btn active" data-tab="signals" data-i18n="tabSignals">1. Tín Hiệu Khung &amp; Tài Khoản 1 Tỷ</button>
+    <button class="tab-btn" data-tab="chart" data-i18n="tabChart">2. Biểu Đồ Nến TradingView</button>
+    <button class="tab-btn" data-tab="arena" data-i18n="tabArena">3. Đấu Trường 10 Bots Live</button>
+    <button class="tab-btn" data-tab="backtest" data-i18n="tabBacktest">4. Backtest Trình Duyệt (&lt;50ms)</button>
+    <button class="tab-btn" data-tab="evolution" data-i18n="tabEvolution">5. Tự Học Cuối Tuần &amp; NAS</button>
+    <button class="tab-btn" data-tab="billing" data-i18n="tabBilling">6. Tài Khoản &amp; Thanh Toán</button>
+  </nav>
+
+  <main class="container">
+    <!-- SCREEN 1: SIGNAL CARDS & VIRTUAL 1B VND ACCOUNT -->
+    <section id="screen-signals" class="screen active">
+      <div class="kpi-grid" id="v7-kpis"></div>
+
+      <div class="glass-card" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:15px;" data-i18n="ticketsHeading">Phiếu Lệnh Khung Chuẩn ChoBot (Click thẻ để soi nến TradingView)</h2>
+          <span id="sha256-badge" class="sha-foot"></span>
+        </div>
+        <div class="cards-grid" id="signals-cards-grid"></div>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="margin:0 0 10px;font-size:14.5px;" data-i18n="holdingsHeading">Danh Mục Đang Nắm Giữ &amp; Trạng Thái Khóa Thanh Toán T+2.5</h3>
+        <div class="table-wrap">
+          <table id="open-positions-table">
+            <thead>
+              <tr>
+                <th>Symbol</th><th>Shares</th><th>Available</th><th>Avg Entry</th><th>Close</th>
+                <th>PnL %</th><th>TP1 (50%)</th><th>TP2 (100%)</th><th>Hard SL</th><th>T+2.5 Stage</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: INTERACTIVE TRADINGVIEW LIGHTWEIGHT CHARTS -->
+    <section id="screen-chart" class="screen">
+      <div class="glass-card">
+        <div class="chart-toolbar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label for="chart-symbol-select" style="font-size:13px;color:var(--muted);">Ticker:</label>
+            <select id="chart-symbol-select" class="btn"></select>
+            <span id="chart-bracket-summary" class="pill pill-emerald"></span>
+          </div>
+          <a id="tv-external-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open on TradingView (HOSE)</a>
+        </div>
+        <div id="tv-chart-container" class="chart-box"></div>
+        <p id="chart-caption" style="font-size:12px;color:var(--muted);margin:10px 0 0;"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: 10-BOT TRADING ARENA -->
+    <section id="screen-arena" class="screen">
+      <div class="glass-card" style="margin-bottom:14px;">
+        <h2 style="margin:0 0 10px;font-size:15px;" data-i18n="arenaHeading">Bảng Xếp Hạng Đấu Trường 10 AI / Algo Trading Bots (Tài Khoản Ảo 1 Tỷ VNĐ)</h2>
+        <div id="arena-equity-chart" class="chart-box" style="height:310px;margin-bottom:14px;"></div>
+        <div class="table-wrap">
+          <table id="arena-leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Bot</th><th>NAV (VND)</th><th>Return %</th><th>Sharpe</th>
+                <th>MaxDD %</th><th>Win Rate</th><th>Closed Trades</th><th>FOMO Avoided</th><th>T+2.5 Locked</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="glass-card" id="benchmark-regimes-card" style="margin-bottom:14px;display:none;">
+        <h3 style="margin:0 0 10px;font-size:14.5px;" data-i18n="regimesHeading">Thực Nghiệm Đối Chứng Dữ Liệu Thật Việt Nam (2019&ndash;2026)</h3>
+        <div class="table-wrap"><table id="benchmark-regimes-table"><thead></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="margin:0 0 10px;font-size:14.5px;" data-i18n="tradesHeading">Lịch Sử Khớp Lệnh Khung Gần Nhất (MAVE-Q v7)</h3>
+        <div class="table-wrap">
+          <table id="recent-trades-table">
+            <thead><tr><th>Date</th><th>Symbol</th><th>Side</th><th>Reason</th><th>Shares</th><th>Price</th><th>Fee (VND)</th><th>PnL (VND)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: IN-BROWSER BACKTEST LAB (< 50ms) -->
+    <section id="screen-backtest" class="screen">
+      <div class="backtest-layout">
+        <div class="glass-card">
+          <h2 style="margin:0 0 12px;font-size:15px;" data-i18n="btControls">Tham Số Backtest T+2.5 (&lt;50ms)</h2>
+          <div class="field">
+            <label>Ticker</label>
+            <select id="bt-symbol"></select>
+          </div>
+          <div class="preset-row">
+            <button class="btn bt-preset" data-start="2020-01-01" data-end="2020-06-30">COVID 2020</button>
+            <button class="btn bt-preset" data-start="2021-01-01" data-end="2021-12-31">Bull 2021</button>
+            <button class="btn bt-preset" data-start="2022-01-01" data-end="2022-12-31">BĐS/Bond 2022</button>
+            <button class="btn bt-preset" data-start="2023-01-01" data-end="2026-12-31">2023&ndash;2026</button>
+            <button class="btn bt-preset" data-start="2020-01-01" data-end="2026-12-31">Full</button>
+          </div>
+          <div class="field"><label>Start <span id="bt-start-lbl">2022-01-01</span></label><input id="bt-start" type="text" value="2020-01-01" class="btn" style="width:100%;" /></div>
+          <div class="field"><label>End <span id="bt-end-lbl">2026-12-31</span></label><input id="bt-end" type="text" value="2026-12-31" class="btn" style="width:100%;" /></div>
+          <div class="field"><label>Entry Pullback % <span id="bt-elow-val">1.2%</span></label><input id="bt-elow" type="range" min="0.2" max="3.5" step="0.1" value="1.2" /></div>
+          <div class="field"><label>Anti-FOMO Cap % <span id="bt-ehigh-val">0.8%</span></label><input id="bt-ehigh" type="range" min="0.2" max="3.0" step="0.1" value="0.8" /></div>
+          <div class="field"><label>Trần Trên TP1 (50%) <span id="bt-tp1-val">6.5%</span></label><input id="bt-tp1" type="range" min="3.0" max="15.0" step="0.5" value="6.5" /></div>
+          <div class="field"><label>Trần Trên TP2 (100%) <span id="bt-tp2-val">12.5%</span></label><input id="bt-tp2" type="range" min="6.0" max="28.0" step="0.5" value="12.5" /></div>
+          <div class="field"><label>Trần Dưới Hard SL <span id="bt-sl-val">5.5%</span></label><input id="bt-sl" type="range" min="2.5" max="10.0" step="0.5" value="5.5" /></div>
+          <div class="field"><label><input id="bt-t25" type="checkbox" checked /> Enforce T+2.5 Lock &amp; &plusmn;7% Floor Trap</label></div>
+          <button id="btn-run-backtest" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btnRunBt">Chạy Backtest Ngay</button>
+        </div>
+
+        <div>
+          <div class="kpi-grid" id="bt-kpis"></div>
+          <div class="glass-card" style="margin-bottom:14px;">
+            <div id="bt-equity-chart" class="chart-box" style="height:290px;"></div>
+          </div>
+          <div class="glass-card">
+            <h3 style="margin:0 0 8px;font-size:14px;">Backtest Trade Log</h3>
+            <div class="table-wrap" style="max-height:260px;overflow-y:auto;">
+              <table id="bt-trades-table">
+                <thead><tr><th>Date</th><th>Side</th><th>Reason</th><th>Shares</th><th>Price</th><th>PnL (VND)</th><th>PnL %</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: WEEKEND SELF-IMPROVEMENT & ATTENTION-NAS -->
+    <section id="screen-evolution" class="screen">
+      <div class="glass-card" style="margin-bottom:14px;">
+        <h2 style="margin:0 0 10px;font-size:15px;" data-i18n="weeklyHeading">Nhật Ký AI Tự Học Cuối Tuần &amp; Cổng Thăng Cấp CPCV PBO &lt; 0.15</h2>
+        <div id="weekly-logs-list" class="cards-grid"></div>
+      </div>
+
+      <div class="glass-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:14.5px;" data-i18n="nasHeading">Attention-NAS (8 Đơn Vị: DiffAttn, MLA, G-DCA, GLA, Hypersphere, CrossStock, Mamba2, KAN)</h3>
+          <span id="nas-pbo-pill" class="pill pill-emerald"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="nas-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Genome</th><th>Tier</th><th>CPCV OOS SR</th><th>OOS IC</th>
+                <th>PBO</th><th>Haircut</th><th>1.5x SR</th><th>J_NAS</th><th>Gate</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: SELF-HOSTED ACCOUNT & VIETQR / PAYOS BILLING -->
+    <section id="screen-billing" class="screen">
+      <div class="backtest-layout">
+        <div class="glass-card">
+          <h2 style="margin:0 0 10px;font-size:15px;" data-i18n="authHeading">Đăng Ký / Đăng Nhập Tài Khoản</h2>
+          <div id="auth-status-banner" class="pill pill-blue" style="margin-bottom:10px;">Guest (Paper-Trading Free)</div>
+          <div class="field"><label>Email</label><input id="auth-email" type="email" placeholder="researcher@example.com" class="btn" style="width:100%;" /></div>
+          <div class="field"><label>Full Name (Register)</label><input id="auth-name" type="text" placeholder="Quant Researcher" class="btn" style="width:100%;" /></div>
+          <div class="field"><label>Password (min 8 chars)</label><input id="auth-pass" type="password" placeholder="********" class="btn" style="width:100%;" /></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-auth-register" class="btn btn-primary" data-i18n="btnRegister">Đăng Ký</button>
+            <button id="btn-auth-login" class="btn btn-accent" data-i18n="btnLogin">Đăng Nhập</button>
+            <button id="btn-auth-logout" class="btn" style="display:none;">Đăng Xuất</button>
+          </div>
+          <p id="auth-msg" class="ticket-note"></p>
+        </div>
+
+        <div class="glass-card">
+          <h2 style="margin:0 0 10px;font-size:15px;" data-i18n="billingHeading">Gói Nâng Cấp &amp; Tạo Mã Thanh Toán VietQR / PayOS</h2>
+          <p class="ticket-note" data-i18n="billingDisclaimer">Thanh toán thật cần cấu hình biến môi trường merchant của chủ hệ thống trong <code>.env</code> (<code>VIETQR_BANK_BIN</code>, <code>VIETQR_ACCOUNT_NO</code>, <code>PAYOS_CHECKSUM_KEY</code>). Mặc định chạy chế độ Sandbox an toàn.</p>
+          <div class="cards-grid" id="billing-plans-grid" style="margin-top:10px;"></div>
+          <div id="billing-order-preview" class="glass-card" style="display:none;margin-top:12px;">
+            <h3 style="margin:0 0 8px;font-size:14px;">Đơn Hàng Thanh Toán VietQR</h3>
+            <div id="billing-order-info" class="mono" style="font-size:12.5px;margin-bottom:8px;"></div>
+            <img id="billing-qr-img" alt="VietQR Code" style="max-width:220px;border-radius:10px;border:1px solid var(--glass-border);display:block;margin-bottom:10px;" />
+            <button id="btn-sandbox-confirm" class="btn btn-accent">Xác Nhận Thanh Toán Sandbox (Dev Test)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

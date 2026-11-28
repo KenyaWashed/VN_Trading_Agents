@@ -2,9 +2,19 @@
 /data/
 !/data/.gitkeep
 
+# Local auth DB & env secrets (never commit live keys or user DB)
+.env
+.env.*
+*.db
+.app_session_secret
+
 # Experiment artifacts & logs (tracked locally per run, reproducible via configs)
 /artifacts/
+!/artifacts/v7_state/
+/artifacts/v7_state/*
+!/artifacts/v7_state/*.json
 /logs/
+!/logs/v7_live_signals_ledger.jsonl
 /mlruns/
 /wandb/
 
@@ -30,6 +40,7 @@ build/
 # Local autonomous task queue & scratch state
 tasks*.txt
 AUTONOMOUS_STATE*.md
+.current_task_blueprint.md
 
 # Ignore all Markdown documentation except the root README.md
 *.md

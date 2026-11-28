@@ -1,0 +1,109 @@
+name: MAVE-Q v7 Production Circadian Pipeline & GitHub Pages
+
+on:
+  push:
+    branches:
+      - production
+    paths:
+      - "site/**"
+      - "src/vn_rsi/v7_production/**"
+      - "src/vn_rsi/models/maveq_v7_engine.py"
+      - "scripts/**"
+      - ".github/workflows/v7_production_circadian.yml"
+  schedule:
+    # Mon-Fri 15:20 ICT (08:20 UTC) — after HOSE/HNX ATC close: daily real data sync + 1B VND paper bracket execution
+    - cron: "20 8 * * 1-5"
+    # Sunday 09:00 ICT (02:00 UTC) — Weekly Self-Improvement + Attention-NAS + CPCV PBO < 0.15 Gate
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Circadian Execution Mode"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - force_daily_trade
+          - force_weekend_self_improve
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-v7-production"
+  cancel-in-progress: false
+
+jobs:
+  circadian-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production branch
+        uses: actions/checkout@v4
+        with:
+          ref: production
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Sync lawful VN market feed (vnstock / Yahoo .VN / cached Parquet)
+        run: |
+          python scripts/sync_daily_market_data.py --allow-fallback
+
+      - name: Run Circadian Market-Calendar Brain (Daily Trade vs Weekend Self-Improvement)
+        run: |
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
+          if [ "$MODE" = "force_daily_trade" ]; then
+            python scripts/run_v7_daily_or_weekend.py --force-daily-trade
+          elif [ "$MODE" = "force_weekend_self_improve" ]; then
+            python scripts/run_v7_daily_or_weekend.py --force-weekend-improve
+          else
+            python scripts/run_v7_daily_or_weekend.py --auto-calendar
+          fi
+
+      - name: Export updated static TradingView Web UI bundles
+        run: |
+          python scripts/export_v7_site_data.py
+          python scripts/serve_v7_dashboard.py --check
+
+      - name: Commit updated virtual paper-trading & web state back to production
+        run: |
+          git config user.name "maveq-v7-circadian-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f artifacts/v7_state/*.json logs/v7_live_signals_ledger.jsonl site/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(v7-circadian): automated daily/weekend paper-trading & web state sync [skip ci]"
+            git push origin production
+          else
+            echo "No v7 state changes to commit."
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "site"
+
+  deploy-pages:
+    needs: circadian-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
