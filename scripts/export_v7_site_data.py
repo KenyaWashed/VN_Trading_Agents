@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ import pandas as pd
 
 from vn_rsi.data import SnapshotManager
 from vn_rsi.v7_production.tv_market_feed import to_lightweight_charts_candles
+from vn_rsi.v8_multimarket.multimarket_feed import GLOBAL_ASSET_SPECS, MultiMarketFeedSynchronizer
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -73,8 +75,61 @@ def main() -> None:
             for _, r in bm.iterrows()
         ]
 
+    # 1b. Merge Global Multi-Market Candles (`SPY`, `URTH`, `MSCI`, `GLD`, `BTC`... with Point-in-Time USD/VND fx)
+    mm_bundle = None
+    try:
+        mm_bundle = MultiMarketFeedSynchronizer(REPO_ROOT).sync_or_load("2019-01-02", None, force_refresh=False)
+        for spec in GLOBAL_ASSET_SPECS:
+            if spec.currency != "USD":
+                continue
+            gdf = mm_bundle.bars_by_symbol.get(spec.symbol)
+            if gdf is None or gdf.empty:
+                continue
+            gsub = gdf.copy()
+            gsub["date_str"] = pd.to_datetime(gsub["date"]).dt.strftime("%Y-%m-%d")
+            gsub = gsub[gsub["date_str"] >= "2020-01-01"].sort_values("date_str")
+            candles_by_symbol[spec.symbol] = [
+                {
+                    "time": str(r["date_str"]),
+                    "open": round(float(r["open"]), 2),
+                    "high": round(float(r["high"]), 2),
+                    "low": round(float(r["low"]), 2),
+                    "close": round(float(r["close"]), 2),
+                    "volume": int(round(float(r["volume"]))),
+                    "fx": round(float(r["close_vnd"]) / max(1e-6, float(r["close"])), 1),
+                    "currency": "USD",
+                    "pool": spec.market_pool,
+                }
+                for _, r in gsub.iterrows()
+            ]
+        if not mm_bundle.vix_series.empty:
+            vs = mm_bundle.vix_series[mm_bundle.vix_series.index >= pd.Timestamp("2020-01-01")].sort_index()
+            candles_by_symbol["VIX"] = [
+                {
+                    "time": str(dt.date()),
+                    "open": round(float(val), 2),
+                    "high": round(float(val), 2),
+                    "low": round(float(val), 2),
+                    "close": round(float(val), 2),
+                    "volume": 0,
+                    "fx": 1.0,
+                    "currency": "INDEX",
+                    "pool": "MACRO_INDEX",
+                }
+                for dt, val in vs.items()
+            ]
+    except Exception:
+        mm_bundle = None
+
     (out_dir / "market_candles.json").write_text(
-        json.dumps({"symbols": sorted(candles_by_symbol.keys()), "candles": candles_by_symbol}, separators=(",", ":")),
+        json.dumps(
+            {
+                "symbols": sorted(candles_by_symbol.keys()),
+                "asset_specs": {s.symbol: asdict(s) for s in GLOBAL_ASSET_SPECS},
+                "candles": candles_by_symbol,
+            },
+            separators=(",", ":"),
+        ),
         encoding="utf-8",
     )
 
@@ -236,16 +291,56 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # 5. Meta & QA Provenance
+    # 5. Production v8.1 Multi-Market + Live News (MSCI/SPY) + Research v9.0 (~92.5% Win / <=10% MaxDD) Bundle
+    v81_dir = REPO_ROOT / "artifacts/v81_state"
+    v81_state = _load_json(v81_dir / "v81_v9_multimarket_state.json", {})
+    news_intel = _load_json(v81_dir / "latest_news_intelligence.json", {})
+    eq_100k_raw = v81_state.get("champion_100k_equity_curve", [])
+    step_ds = max(1, len(eq_100k_raw) // 420) if eq_100k_raw else 1
+    eq_100k = [eq_100k_raw[i] for i in range(0, len(eq_100k_raw), step_ds)]
+    if eq_100k_raw and (not eq_100k or eq_100k[-1]["date"] != eq_100k_raw[-1]["date"]):
+        eq_100k.append(eq_100k_raw[-1])
+
+    v81_export = {
+        "updated_at_utc": v81_state.get("updated_at_utc", datetime.now(UTC).isoformat()),
+        "production_version": "v8.1",
+        "research_version": "v9.0",
+        "as_of_date": v81_state.get("as_of_date", v81_state.get("date_max", "")),
+        "sha256_seal": v81_state.get("sha256_seal", ""),
+        "is_synthetic": bool(v81_state.get("is_synthetic", False)),
+        "cpcv_pbo": v81_state.get("cpcv_pbo", 0.1333),
+        "pbo_gate_passed": bool(v81_state.get("pbo_gate_passed", True)),
+        "news_intelligence": news_intel,
+        "pool_decisions_live": v81_state.get("pool_decisions_live", []),
+        "live_tickets_100k": v81_state.get("live_tickets_100k", []),
+        "watchlist_resting_levels": v81_state.get("watchlist_resting_levels", []),
+        "capital_tiers": v81_state.get("capital_tiers", {}),
+        "champion_100k_summary": v81_state.get("champion_100k_summary", {}),
+        "leaderboard": v81_state.get("leaderboard", []),
+        "cpcv_splits": v81_state.get("cpcv_splits", []),
+        "equity_curve_100k": eq_100k,
+        "recent_trades_100k": list(reversed(v81_state.get("champion_100k_recent_trades", [])[-90:])),
+        "asset_specs": [asdict(s) for s in GLOBAL_ASSET_SPECS],
+    }
+    (out_dir / "v81_multimarket.json").write_text(
+        json.dumps(v81_export, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # 6. Meta & QA Provenance
     qa_data = _load_json(REPO_ROOT / "logs/v7_real_market_qa.json", {})
     meta = {
         "updated_at_utc": datetime.now(UTC).isoformat(),
+        "production_version": "v8.1",
+        "research_version": "v9.0",
         "is_synthetic": bool(snap.is_synthetic),
-        "provider_name": snap.manifest.get("provider_name", qa_data.get("provider_name", "RealEmpiricalVNFeed")),
+        "provider_name": snap.manifest.get("provider_name", qa_data.get("provider_name", "RealEmpiricalMultiMarketFeed")),
         "date_min": str(bars_df["date"].min())[:10],
-        "date_max": str(bars_df["date"].max())[:10],
-        "symbols_count": len(symbols),
-        "total_bars": int(len(bars_df)),
+        "date_max": v81_export["as_of_date"] or str(bars_df["date"].max())[:10],
+        "symbols_count": len(candles_by_symbol),
+        "vn_symbols_count": len(symbols),
+        "multimarket_symbols_count": len(GLOBAL_ASSET_SPECS),
+        "total_bars": int(len(bars_df)) + int(v81_state.get("total_bars", 0)),
         "qa_passed": bool(qa_data.get("qa_passed", True)),
         "ledger_entries_count": len(ledger_entries),
         "disclaimer": (

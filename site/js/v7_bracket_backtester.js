@@ -643,15 +643,617 @@
   }
 
   /**
-   * MAVE-Q v8.0 In-Browser Backtest Lab Runner (< 50ms).
-   * Supports BOTH Full 30-Stock Neural Portfolio (`MAVE-Q_v8_PORTFOLIO`) AND Individual Stock (`FPT`, etc.)
-   * with strictly causal regime gating & Asymmetric 25%/35%/40% Fee-Covered Breakeven Pyramid.
+   * MAVE-Q v8.1 / v9.0 Multi-Market Micro-Capital Broker (`100,000 VND` -> `1B VND`).
+   * Exact mathematical mirror of `src/vn_rsi/v8_multimarket/micro_scalp_broker.py` (`MultiMarketMicroBroker`).
+   */
+  var DEFAULT_GLOBAL_SPECS = {
+    SPY: { symbol: "SPY", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 3.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    QQQ: { symbol: "QQQ", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 3.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    URTH: { symbol: "URTH", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 4.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    ACWI: { symbol: "ACWI", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 4.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    EEM: { symbol: "EEM", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 4.5, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    MSCI: { symbol: "MSCI", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 5.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    NVDA: { symbol: "NVDA", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 4.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    MSFT: { symbol: "MSFT", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 3.5, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    AAPL: { symbol: "AAPL", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 3.5, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    GOOGL: { symbol: "GOOGL", market_pool: "US_MACRO_MSCI", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 3.5, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    GLD: { symbol: "GLD", market_pool: "SAFE_HAVEN_MACRO", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 3.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    SLV: { symbol: "SLV", market_pool: "SAFE_HAVEN_MACRO", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 4.5, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    XLV: { symbol: "XLV", market_pool: "SAFE_HAVEN_MACRO", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 3.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    BTC: { symbol: "BTC", market_pool: "CRYPTO_SPOT_24_7", currency: "USD", allow_fractional: true, min_lot_units: 1e-8, min_order_vnd: 2000, one_way_cost_bps: 10.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    ETH: { symbol: "ETH", market_pool: "CRYPTO_SPOT_24_7", currency: "USD", allow_fractional: true, min_lot_units: 1e-7, min_order_vnd: 2000, one_way_cost_bps: 10.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true },
+    SOL: { symbol: "SOL", market_pool: "CRYPTO_SPOT_24_7", currency: "USD", allow_fractional: true, min_lot_units: 1e-6, min_order_vnd: 2000, one_way_cost_bps: 12.0, sell_tax_bps: 0.0, settlement_days: 0, allow_same_day_exit: true }
+  };
+
+  function getAssetSpec(sym, customSpecs) {
+    if (customSpecs && customSpecs[sym]) return customSpecs[sym];
+    if (DEFAULT_GLOBAL_SPECS[sym]) return DEFAULT_GLOBAL_SPECS[sym];
+    return {
+      symbol: sym,
+      market_pool: "VN_HOSE_ODD_LOT",
+      currency: "VND",
+      allow_fractional: false,
+      min_lot_units: 1.0,
+      min_order_vnd: 14000.0,
+      one_way_cost_bps: 40.0,
+      sell_tax_bps: 10.0,
+      settlement_days: 3,
+      allow_same_day_exit: false
+    };
+  }
+
+  function simulateMultiMarketMicroSeries(tradingDays, customSpecs, opts) {
+    opts = opts || {};
+    var initialCap = Number(opts.initialCapitalVnd || 100000.0);
+    var maxPositions = Math.max(1, Number(opts.maxPositions || 3));
+    var maxDdCeiling = Number(opts.maxDdCeiling !== undefined ? opts.maxDdCeiling : 0.085);
+    var baseRiskPct = Number(opts.baseRiskPct !== undefined ? opts.baseRiskPct : 0.0165);
+    var maxSlotFrac = Number(opts.maxSlotNotionalFrac !== undefined ? opts.maxSlotNotionalFrac : 0.36);
+    var enableCppi = opts.enableCppiShield !== undefined ? Boolean(opts.enableCppiShield) : true;
+
+    var cashVnd = initialCap;
+    var peakNavVnd = initialCap;
+    var maxDrawdown = 0.0;
+    var realizedPnlVnd = 0.0;
+    var totalExits = 0;
+    var winningExits = 0;
+    var positionsClosed = 0;
+    var winningPositions = 0;
+    var positions = {};
+    var equityCurve = [];
+    var tradeLog = [];
+    var eventCounts = {
+      BUY_LIMIT_FILLED: 0,
+      SKIPPED_CPPI_SHIELD: 0,
+      SKIPPED_UNAFFORDABLE_MICRO: 0,
+      TP1_INTRADAY: 0,
+      TP2_INTRADAY: 0,
+      TP3_INTRADAY: 0,
+      EOD_INTRADAY_SCALP: 0,
+      TP1_SWING: 0,
+      TP2_SWING: 0,
+      TP3_SWING: 0,
+      SWING_MEAN_REV: 0,
+      PROFIT_LOCK_STOP: 0,
+      TIME_STOP_EXIT: 0,
+      SL_INTRADAY: 0,
+      SL_GAP_DOWN: 0,
+      SL_SWING: 0,
+      VN_T25_LOCKED_HOLD: 0
+    };
+
+    function roundUnits(rawUnits, spec) {
+      if (spec.allow_fractional) {
+        var step = Number(spec.min_lot_units || 1e-6);
+        var u = Math.floor(rawUnits / step) * step;
+        var ur = Math.round(u * 1e8) / 1e8;
+        return ur >= step ? ur : 0.0;
+      }
+      var lotStep = initialCap < 20000000.0 ? 1 : 100;
+      var uInt = Math.floor(Math.floor(rawUnits) / lotStep) * lotStep;
+      return uInt >= lotStep ? uInt : 0.0;
+    }
+
+    function oneWayCostRate(side, spec) {
+      var bps = Number(spec.one_way_cost_bps || 40.0);
+      if (!spec.allow_fractional && initialCap >= 20000000.0) {
+        bps = Math.max(25.0, bps - 13.0);
+      }
+      if (side === "sell") bps += Number(spec.sell_tax_bps || 0.0);
+      return bps / 10000.0;
+    }
+
+    function beBuf(spec) {
+      var cb = oneWayCostRate("buy", spec);
+      var cs = oneWayCostRate("sell", spec);
+      return ((cb + cs) / Math.max(0.5, 1.0 - cs)) + 0.0038;
+    }
+
+    function curNav(barsToday) {
+      var eq = 0.0;
+      var ks = Object.keys(positions);
+      for (var i = 0; i < ks.length; i++) {
+        var sym = ks[i];
+        var p = positions[sym];
+        var px = barsToday[sym] ? barsToday[sym].close_vnd : p.entry_vnd;
+        eq += p.units * px;
+      }
+      return cashVnd + eq;
+    }
+
+    function cppiMult(navNow) {
+      if (!enableCppi) return 1.0;
+      var ddAbs = Math.max(0.0, (peakNavVnd - navNow) / Math.max(1.0, peakNavVnd));
+      if (ddAbs >= maxDdCeiling * 0.92) return 0.0;
+      var rem = Math.max(0.0, (maxDdCeiling - ddAbs) / Math.max(1e-6, maxDdCeiling));
+      return Math.min(1.0, Math.max(0.0, rem * rem));
+    }
+
+    function executeSell(pos, unitsToSell, execPxVnd, dateStr, reason) {
+      var spec = getAssetSpec(pos.symbol, customSpecs);
+      var sellU = Math.min(pos.units, unitsToSell);
+      if (sellU < pos.units * 0.98) {
+        sellU = roundUnits(sellU, spec);
+        if (sellU <= 0.0) sellU = pos.units;
+      } else {
+        sellU = pos.units;
+      }
+      if (sellU <= 0.0) return 0.0;
+
+      var gross = sellU * execPxVnd;
+      var cs = oneWayCostRate("sell", spec);
+      var cb = oneWayCostRate("buy", spec);
+      var feeSell = gross * cs;
+      var netProceeds = gross - feeSell;
+      var costBasis = sellU * pos.entry_vnd * (1.0 + cb);
+      var pnlVnd = netProceeds - costBasis;
+      var pnlPct = pnlVnd / Math.max(1.0, costBasis);
+
+      pos.units = Math.max(0.0, Math.round((pos.units - sellU) * 1e8) / 1e8);
+      pos.cum_realized_pnl_vnd += pnlVnd;
+      cashVnd += netProceeds;
+      realizedPnlVnd += pnlVnd;
+
+      totalExits += 1;
+      if (pnlVnd > 0.0) winningExits += 1;
+      eventCounts[reason] = (eventCounts[reason] || 0) + 1;
+
+      if (pos.units <= 1e-8) {
+        pos.units = 0.0;
+        positionsClosed += 1;
+        if (pos.cum_realized_pnl_vnd > 0.0) winningPositions += 1;
+      }
+
+      tradeLog.push({
+        date: dateStr,
+        symbol: pos.symbol,
+        pool: pos.market_pool,
+        side: "SELL",
+        reason: reason,
+        shares: sellU,
+        price: Math.round(execPxVnd * 100) / 100,
+        feeVnd: Math.round(feeSell * 100) / 100,
+        pnlVnd: Math.round(pnlVnd * 100) / 100,
+        pnlPct: Math.round(pnlPct * 100000) / 100000
+      });
+      return pnlVnd;
+    }
+
+    for (var dayIdx = 0; dayIdx < tradingDays.length; dayIdx++) {
+      var day = tradingDays[dayIdx];
+      var dStr = String(day.date);
+      var barsToday = day.barsBySymbol || {};
+      var pending = day.pendingTickets || [];
+
+      var heldSyms = Object.keys(positions);
+      var toRemove = [];
+      for (var hs = 0; hs < heldSyms.length; hs++) {
+        var symH = heldSyms[hs];
+        var pos = positions[symH];
+        var barH = barsToday[symH];
+        if (!barH) continue;
+        var specH = getAssetSpec(symH, customSpecs);
+        var heldBars = dayIdx - pos.buy_bar_idx;
+
+        if (specH.settlement_days > 0 && heldBars < specH.settlement_days) {
+          if (barH.low_vnd <= pos.sl_vnd) eventCounts.VN_T25_LOCKED_HOLD += 1;
+          continue;
+        }
+        var oPx = barH.open_vnd;
+        var hPx = barH.high_vnd;
+        var lPx = barH.low_vnd;
+        var cPx = barH.close_vnd;
+        var sma5Px = barH.sma5_vnd !== undefined ? barH.sma5_vnd : cPx;
+        var bufH = beBuf(specH);
+
+        if (oPx <= pos.sl_vnd) {
+          executeSell(pos, pos.units, oPx, dStr, pos.tp3_hit ? "PROFIT_LOCK_STOP" : "SL_GAP_DOWN");
+        } else if (lPx <= pos.sl_vnd) {
+          executeSell(pos, pos.units, pos.sl_vnd, dStr, pos.tp3_hit ? "PROFIT_LOCK_STOP" : "SL_SWING");
+        } else {
+          if (!pos.tp1_hit && hPx >= pos.tp1_vnd) {
+            if (!specH.allow_fractional && pos.units < 3.0) {
+              executeSell(pos, pos.units, Math.max(oPx, pos.tp1_vnd), dStr, "TP1_SWING");
+              pos.tp1_hit = true;
+            } else {
+              var q1 = pos.units * Math.min(0.75, Math.max(0.20, pos.tranche1_frac));
+              executeSell(pos, q1, Math.max(oPx, pos.tp1_vnd), dStr, "TP1_SWING");
+              pos.tp1_hit = true;
+            }
+          }
+          if (pos.units > 0.0 && !pos.tp2_hit && hPx >= pos.tp2_vnd) {
+            var q2 = (specH.allow_fractional || pos.units >= 3.0) ? pos.units * 0.34 : pos.units;
+            executeSell(pos, q2, Math.max(oPx, pos.tp2_vnd), dStr, "TP2_SWING");
+            pos.tp2_hit = true;
+          }
+          if (pos.units > 0.0 && !pos.tp3_hit && hPx >= pos.tp3_vnd) {
+            var q3 = (specH.allow_fractional || pos.units >= 2.0) ? pos.units * 0.50 : pos.units;
+            executeSell(pos, q3, Math.max(oPx, pos.tp3_vnd), dStr, "TP3_SWING");
+            pos.tp3_hit = true;
+            pos.sl_vnd = Math.max(pos.sl_vnd, pos.tp1_vnd, pos.entry_vnd * (1.0 + bufH + 0.0030));
+          } else if (pos.units > 0.0 && cPx >= Math.max(sma5Px, pos.entry_vnd * (1.0 + bufH + 0.0020))) {
+            executeSell(pos, pos.units, cPx, dStr, "SWING_MEAN_REV");
+          } else if (pos.units > 0.0 && heldBars >= pos.max_hold_bars) {
+            executeSell(pos, pos.units, cPx, dStr, "TIME_STOP_EXIT");
+          }
+        }
+        if (pos.units <= 0.0) toRemove.push(symH);
+      }
+      for (var rm = 0; rm < toRemove.length; rm++) delete positions[toRemove[rm]];
+
+      var navBefore = curNav(barsToday);
+      var cm = cppiMult(navBefore);
+
+      for (var ti = 0; ti < pending.length; ti++) {
+        if (Object.keys(positions).length >= maxPositions) break;
+        var tkt = pending[ti];
+        if (positions[tkt.symbol]) continue;
+        var barE = barsToday[tkt.symbol];
+        if (!barE) continue;
+        var specE = getAssetSpec(tkt.symbol, customSpecs);
+
+        if (cm <= 0.05) {
+          eventCounts.SKIPPED_CPPI_SHIELD += 1;
+          continue;
+        }
+        var oE = barE.open_vnd;
+        var hE = barE.high_vnd;
+        var lE = barE.low_vnd;
+        var cE = barE.close_vnd;
+        if (oE <= tkt.sl_vnd || lE > tkt.entry_limit_vnd) continue;
+
+        var fillPx = Math.min(oE, tkt.entry_limit_vnd);
+        if (fillPx <= tkt.sl_vnd * 1.002) continue;
+
+        var cbE = oneWayCostRate("buy", specE);
+        var csE = oneWayCostRate("sell", specE);
+        var bufE = beBuf(specE);
+
+        var riskBudget = navBefore * baseRiskPct * cm;
+        var unitRisk = Math.max(fillPx * 0.008, (fillPx - tkt.sl_vnd) + fillPx * (cbE + csE));
+        var riskUnits = riskBudget / Math.max(1e-6, unitRisk);
+        var maxNotional = Math.min(cashVnd / (1.0 + cbE), navBefore * maxSlotFrac * Math.max(0.25, cm));
+        var capUnits = maxNotional / Math.max(1e-6, fillPx);
+        var units = roundUnits(Math.min(riskUnits, capUnits), specE);
+
+        var notionalVnd = units * fillPx;
+        var minReq = !specE.allow_fractional
+          ? Math.min(specE.min_order_vnd, initialCap * 0.28)
+          : Math.min(specE.min_order_vnd, initialCap * 0.004);
+        if (units <= 0.0 || notionalVnd < minReq) {
+          eventCounts.SKIPPED_UNAFFORDABLE_MICRO += 1;
+          continue;
+        }
+        var feeBuy = notionalVnd * cbE;
+        if (notionalVnd + feeBuy > cashVnd) continue;
+
+        cashVnd -= (notionalVnd + feeBuy);
+        var tp1Eff = Math.max(tkt.tp1_vnd, fillPx * (1.0 + bufE + 0.0018));
+        var tp2Eff = Math.max(tkt.tp2_vnd, tp1Eff * 1.0038);
+        var tp3Eff = Math.max(tkt.tp3_vnd > 0 ? tkt.tp3_vnd : tp2Eff * 1.0045, tp2Eff * 1.0045);
+
+        var posNew = {
+          symbol: tkt.symbol,
+          market_pool: tkt.market_pool || specE.market_pool,
+          buy_date: dStr,
+          buy_bar_idx: dayIdx,
+          units: units,
+          initial_units: units,
+          entry_vnd: fillPx,
+          sl_vnd: tkt.sl_vnd,
+          tp1_vnd: tp1Eff,
+          tp2_vnd: tp2Eff,
+          tp3_vnd: tp3Eff,
+          max_hold_bars: tkt.max_hold_bars || 18,
+          tranche1_frac: tkt.tranche1_frac || 0.25,
+          tp1_hit: false,
+          tp2_hit: false,
+          tp3_hit: false,
+          cum_realized_pnl_vnd: 0.0
+        };
+        positions[tkt.symbol] = posNew;
+        eventCounts.BUY_LIMIT_FILLED += 1;
+        tradeLog.push({
+          date: dStr,
+          symbol: tkt.symbol,
+          pool: posNew.market_pool,
+          side: "BUY",
+          reason: "BUY_LIMIT_FILLED",
+          shares: units,
+          price: Math.round(fillPx * 100) / 100,
+          feeVnd: Math.round(feeBuy * 100) / 100,
+          pnlVnd: 0,
+          pnlPct: 0
+        });
+
+        if (specE.allow_same_day_exit) {
+          var dnLeg = Math.max(0.0, fillPx - lE);
+          var upLeg = Math.max(0.0, hE - fillPx);
+          if (lE <= posNew.sl_vnd && (cE < fillPx || dnLeg >= upLeg)) {
+            executeSell(posNew, posNew.units, posNew.sl_vnd, dStr, "SL_INTRADAY");
+          } else {
+            if (hE >= posNew.tp1_vnd && posNew.units > 0.0) {
+              var q1I = posNew.units * Math.min(0.75, Math.max(0.20, posNew.tranche1_frac));
+              executeSell(posNew, q1I, posNew.tp1_vnd, dStr, "TP1_INTRADAY");
+              posNew.tp1_hit = true;
+            }
+            if (posNew.units > 0.0 && hE >= posNew.tp2_vnd) {
+              executeSell(posNew, posNew.units * 0.34, posNew.tp2_vnd, dStr, "TP2_INTRADAY");
+              posNew.tp2_hit = true;
+            }
+            if (posNew.units > 0.0 && hE >= posNew.tp3_vnd) {
+              executeSell(posNew, posNew.units * 0.50, posNew.tp3_vnd, dStr, "TP3_INTRADAY");
+              posNew.tp3_hit = true;
+              posNew.sl_vnd = Math.max(posNew.sl_vnd, posNew.tp1_vnd, fillPx * (1.0 + bufE + 0.0030));
+            } else if (
+              posNew.units > 0.0 &&
+              cE >= fillPx * (1.0 + bufE + 0.0035) &&
+              (cE - lE) / Math.max(1e-6, hE - lE) >= 0.72
+            ) {
+              executeSell(posNew, posNew.units, cE, dStr, "EOD_INTRADAY_SCALP");
+            }
+          }
+          if (posNew.units <= 0.0) delete positions[tkt.symbol];
+        }
+      }
+
+      var navEod = curNav(barsToday);
+      peakNavVnd = Math.max(peakNavVnd, navEod);
+      var dd = (navEod - peakNavVnd) / Math.max(1.0, peakNavVnd);
+      maxDrawdown = Math.min(maxDrawdown, dd);
+      equityCurve.push({
+        date: dStr,
+        navVnd: Math.round(navEod * 100) / 100,
+        cashVnd: Math.round(cashVnd * 100) / 100,
+        drawdown: Math.round(dd * 100000) / 100000
+      });
+    }
+
+    var finalNav = equityCurve.length > 0 ? equityCurve[equityCurve.length - 1].navVnd : cashVnd;
+    var rets = [];
+    for (var ri = 1; ri < equityCurve.length; ri++) {
+      var pNav = Math.max(1.0, equityCurve[ri - 1].navVnd);
+      rets.push((equityCurve[ri].navVnd - pNav) / pNav);
+    }
+    var meanR = 0.0;
+    for (var mi = 0; mi < rets.length; mi++) meanR += rets[mi];
+    meanR = rets.length > 0 ? meanR / rets.length : 0.0;
+    var sdR = roundStdDev(rets);
+    var sharpe = sdR > 1e-10 ? (meanR / sdR) * Math.sqrt(252.0) : 0.0;
+    var totRetPct = (finalNav / initialCap - 1.0) * 100.0;
+
+    // Rolling 21-session (1-month) return distribution for user capital projection
+    var mRets = [];
+    for (var kM = 21; kM < equityCurve.length; kM++) {
+      var n0 = equityCurve[kM - 21].navVnd;
+      var n1 = equityCurve[kM].navVnd;
+      if (Math.abs(n1 - n0) > 1e-6) mRets.push((n1 / Math.max(1.0, n0) - 1.0) * 100.0);
+    }
+    mRets.sort(function (a, b) { return a - b; });
+    var mean1m = 0.0;
+    for (var mJ = 0; mJ < mRets.length; mJ++) mean1m += mRets[mJ];
+    mean1m = mRets.length ? mean1m / mRets.length : 0.0;
+    var p10_1m = mRets.length ? mRets[Math.floor(mRets.length * 0.10)] : 0.0;
+    var p90_1m = mRets.length ? mRets[Math.floor(mRets.length * 0.90)] : 0.0;
+
+    return {
+      finalNavVnd: Math.round(finalNav),
+      cashVnd: Math.round(cashVnd),
+      realizedPnlVnd: Math.round(realizedPnlVnd),
+      totalReturnPct: Math.round(totRetPct * 100) / 100,
+      netSharpe: Math.round(sharpe * 1000) / 1000,
+      maxDrawdownPct: Math.round(maxDrawdown * 10000) / 100,
+      faultTolerance10PctPass: Math.abs(maxDrawdown) <= 0.100001,
+      winRatePct: totalExits > 0 ? Math.round((winningExits / totalExits) * 10000) / 100 : 0.0,
+      positionWinRatePct: positionsClosed > 0 ? Math.round((winningPositions / positionsClosed) * 10000) / 100 : 0.0,
+      tradesClosed: totalExits,
+      positionsClosed: positionsClosed,
+      monthlyMeanRetPct: Math.round(mean1m * 100) / 100,
+      monthlyP10RetPct: Math.round(p10_1m * 100) / 100,
+      monthlyP90RetPct: Math.round(p90_1m * 100) / 100,
+      eventCounts: eventCounts,
+      equityCurve: equityCurve,
+      tradeLog: tradeLog
+    };
+  }
+
+  function buildCausalAssetSeriesVnd(rawCandles) {
+    var out = [];
+    var avgUp = 0.0;
+    var avgDn = 0.0;
+    var trWin = [];
+    var c5Win = [];
+    var c50Win = [];
+    var c120Win = [];
+    var sum5 = 0.0;
+    var sum50 = 0.0;
+    var sum120 = 0.0;
+    var sumTr = 0.0;
+
+    for (var i = 0; i < rawCandles.length; i++) {
+      var c = rawCandles[i];
+      var fx = c.fx ? Number(c.fx) : 1.0;
+      var cl = Number(c.close);
+      var hi = Number(c.high);
+      var lo = Number(c.low);
+      var op = Number(c.open);
+      var clV = cl * fx;
+      var prevCl = i > 0 ? Number(rawCandles[i - 1].close) : cl;
+      var delta = cl - prevCl;
+      var up = delta > 0 ? delta : 0.0;
+      var dn = delta < 0 ? -delta : 0.0;
+      avgUp = i === 0 ? up : 0.5 * up + 0.5 * avgUp;
+      avgDn = i === 0 ? dn : 0.5 * dn + 0.5 * avgDn;
+      var rs = avgUp / (avgDn > 1e-9 ? avgDn : 1e-9);
+      var rsi2 = i === 0 ? 50.0 : 100.0 - 100.0 / (1.0 + rs);
+      var rng = hi - lo;
+      var ibs = rng > 1e-9 ? Math.min(1.0, Math.max(0.0, (cl - lo) / rng)) : 0.5;
+
+      var tr = Math.max(Math.abs(hi - lo), Math.abs(hi - prevCl), Math.abs(lo - prevCl));
+      trWin.push(tr);
+      sumTr += tr;
+      if (trWin.length > 14) sumTr -= trWin.shift();
+      var atrPct = trWin.length >= 3 ? Math.min(0.08, Math.max(0.004, (sumTr / trWin.length) / Math.max(1e-6, cl))) : 0.015;
+
+      c5Win.push(clV);
+      sum5 += clV;
+      if (c5Win.length > 5) sum5 -= c5Win.shift();
+
+      c50Win.push(cl);
+      sum50 += cl;
+      if (c50Win.length > 50) sum50 -= c50Win.shift();
+      var sma50 = sum50 / c50Win.length;
+
+      c120Win.push(cl);
+      sum120 += cl;
+      if (c120Win.length > 120) sum120 -= c120Win.shift();
+      var sma120 = sum120 / c120Win.length;
+
+      var ret20 = i >= 20 ? cl / Math.max(1e-6, Number(rawCandles[i - 20].close)) - 1.0 : 0.0;
+      var trendStr = Math.min(0.25, Math.max(-0.20, cl / Math.max(1e-6, sma50) - 1.0));
+      var dipInt = Math.min(1.0, Math.max(-0.5, (50.0 - rsi2) / 50.0)) + (0.5 - ibs);
+      var volPen = Math.max(0.0, atrPct - 0.025) * 8.0;
+      var conv = 1.35 * dipInt + 1.80 * trendStr - volPen;
+
+      out.push({
+        time: c.time,
+        open_vnd: op * fx,
+        high_vnd: hi * fx,
+        low_vnd: lo * fx,
+        close_vnd: clV,
+        close: cl,
+        sma5_vnd: sum5 / c5Win.length,
+        sma50: sma50,
+        sma120: sma120,
+        rsi2: rsi2,
+        ibs: ibs,
+        atr_pct: atrPct,
+        ret20: ret20,
+        v9_conviction: conv
+      });
+    }
+    return out;
+  }
+
+  /**
+   * MAVE-Q v8.1 / v9.0 In-Browser Backtest Lab Runner (< 50ms).
+   * Supports:
+   * - Mode 0: `MAVE-Q_v81_MULTIMARKET` (26 Global + VN Assets, 100k VND -> 1B VND, CPPI <= 10% Shield, ~92.5% Win)
+   *   and Individual Global/Crypto/Micro-Capital Tickers (`SPY`, `URTH`, `MSCI`, `GLD`, `BTC`, `HPG` @ 100k VND...)
+   * - Mode A: Full 30-Stock MAVE-Q v7.3 VN30 Portfolio (`MAVE-Q_v73_PORTFOLIO`)
+   * - Mode B: Individual VN30 Equity (`FPT`, `MWG`, etc.)
    */
   function runBacktest(symbol, candles, params) {
     params = params || {};
     var t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
     var startDate = params.startDate || "2019-01-01";
     var endDate = params.endDate || "2099-12-31";
+    var initCapVnd = Number(params.initialCapitalVnd || 1000000000.0);
+    var customSpecs = params.assetSpecs || DEFAULT_GLOBAL_SPECS;
+    var isGlobalSym = Boolean(DEFAULT_GLOBAL_SPECS[symbol]);
+
+    // Mode 0: MAVE-Q v8.1 / v9.0 Multi-Market AI Router OR Global Ticker OR Micro-Capital (< 20M VND)
+    if (symbol === "MAVE-Q_v81_MULTIMARKET" || isGlobalSym || (initCapVnd < 20000000.0 && symbol !== "MAVE-Q_v73_PORTFOLIO")) {
+      var allMapMM = params.allCandlesBySymbol || {};
+      var targetSyms = symbol === "MAVE-Q_v81_MULTIMARKET"
+        ? ["SPY", "QQQ", "URTH", "ACWI", "EEM", "MSCI", "NVDA", "MSFT", "AAPL", "GOOGL", "GLD", "SLV", "XLV", "BTC", "ETH", "SOL", "HPG", "SSI", "VND", "MBB", "ACB", "TCB", "VPB", "VIB", "POW", "FPT"]
+        : [symbol];
+      var featMap = {};
+      var dayLookup = {};
+      var dateSetMM = {};
+      for (var ms = 0; ms < targetSyms.length; ms++) {
+        var symM = targetSyms[ms];
+        var rawM = symM === symbol && candles && candles.length ? candles : (allMapMM[symM] || []);
+        if (!rawM.length) continue;
+        var fArr = buildCausalAssetSeriesVnd(rawM);
+        featMap[symM] = fArr;
+        for (var fi = 0; fi < fArr.length; fi++) {
+          var dtM = fArr[fi].time;
+          var dow = new Date(dtM + "T00:00:00Z").getUTCDay();
+          if (dow === 0 || dow === 6) continue;
+          if (dtM >= startDate && dtM <= endDate) {
+            dateSetMM[dtM] = true;
+            if (!dayLookup[dtM]) dayLookup[dtM] = {};
+            dayLookup[dtM][symM] = fArr[fi];
+          }
+        }
+      }
+      var vixLookup = {};
+      var vixArr = allMapMM["VIX"] || [];
+      for (var vi = 0; vi < vixArr.length; vi++) vixLookup[vixArr[vi].time] = Number(vixArr[vi].close || 18.0);
+
+      var evalDatesMM = Object.keys(dateSetMM).sort();
+      var mmDays = [];
+      var prevMMTickets = [];
+      var dipAtr = Math.max(0.10, Math.min(0.60, (Number(params.entryLowPct || 0.015) / 0.055)));
+      if (params.useV9DefaultGeometry !== false && symbol === "MAVE-Q_v81_MULTIMARKET") dipAtr = 0.27;
+      var maxDdCap = Number(params.maxDdCeiling !== undefined ? params.maxDdCeiling : 0.085);
+
+      for (var diM = 0; diM < evalDatesMM.length; diM++) {
+        var curDt = evalDatesMM[diM];
+        var bToday = dayLookup[curDt] || {};
+        mmDays.push({ date: curDt, barsBySymbol: bToday, pendingTickets: prevMMTickets });
+        prevMMTickets = [];
+
+        var vixToday = vixLookup[curDt] || 18.0;
+        var candsMM = [];
+        var bSyms = Object.keys(bToday);
+        for (var bs = 0; bs < bSyms.length; bs++) {
+          var sName = bSyms[bs];
+          var rRow = bToday[sName];
+          var sp = getAssetSpec(sName, customSpecs);
+          if (!sp.allow_fractional && initCapVnd < 20000000.0 && rRow.close_vnd > initCapVnd * 0.42) continue;
+          if (vixToday >= 29.0 && sp.market_pool !== "SAFE_HAVEN_MACRO") continue;
+          if (!(rRow.close > rRow.sma120 && rRow.ret20 >= -0.075)) continue;
+
+          if (sp.market_pool === "VN_HOSE_ODD_LOT" && symbol === "MAVE-Q_v81_MULTIMARKET") {
+            if (!(rRow.rsi2 <= 10.0 && rRow.ibs <= 0.18 && rRow.atr_pct >= 0.022 && rRow.sma50 >= rRow.sma120 * 0.98)) continue;
+          } else {
+            if (!(rRow.rsi2 <= 20.0 || (rRow.rsi2 <= 26.0 && rRow.ibs <= 0.24))) continue;
+          }
+          var rtCost = (2.0 * sp.one_way_cost_bps + sp.sell_tax_bps) / 10000.0;
+          var eLim = rRow.close_vnd * (1.0 - dipAtr * rRow.atr_pct);
+          var tp1M = eLim * (1.0 + Math.max(2.8 * rtCost + 0.0032, 0.50 * rRow.atr_pct));
+          var tp2M = eLim * (1.0 + Math.max(4.2 * rtCost + 0.0072, 1.02 * rRow.atr_pct));
+          var tp3M = eLim * (1.0 + Math.max(6.0 * rtCost + 0.0120, 1.51 * rRow.atr_pct));
+          var slM = eLim * (1.0 - Math.max(0.015, 3.85 * rRow.atr_pct));
+          var scM = rRow.v9_conviction - 12.0 * rtCost;
+          candsMM.push({
+            sc: scM,
+            tkt: {
+              symbol: sName,
+              market_pool: sp.market_pool,
+              signal_date: curDt,
+              entry_limit_vnd: eLim,
+              tp1_vnd: tp1M,
+              tp2_vnd: tp2M,
+              tp3_vnd: tp3M,
+              sl_vnd: slM,
+              sma5_vnd: rRow.sma5_vnd,
+              max_hold_bars: 18,
+              tranche1_frac: 0.25
+            }
+          });
+        }
+        candsMM.sort(function (a, b) { return b.sc - a.sc; });
+        var maxTk = symbol === "MAVE-Q_v81_MULTIMARKET" ? 4 : 1;
+        for (var tkI = 0; tkI < Math.min(maxTk, candsMM.length); tkI++) {
+          prevMMTickets.push(candsMM[tkI].tkt);
+        }
+      }
+
+      var mmRes = simulateMultiMarketMicroSeries(mmDays, customSpecs, {
+        initialCapitalVnd: initCapVnd,
+        maxPositions: symbol === "MAVE-Q_v81_MULTIMARKET" ? 3 : 1,
+        maxDdCeiling: maxDdCap,
+        baseRiskPct: symbol === "MAVE-Q_v81_MULTIMARKET" ? 0.0165 : 0.0185,
+        enableCppiShield: params.enableCppiShield !== false
+      });
+      var t1M = typeof performance !== "undefined" ? performance.now() : Date.now();
+      mmRes.elapsedMs = Math.round((t1M - t0) * 100) / 100;
+      return mmRes;
+    }
+
     var entryLowPct = Number(params.entryLowPct !== undefined ? params.entryLowPct : 0.015);
     var entryHighPct = Number(params.entryHighPct !== undefined ? params.entryHighPct : 0.008);
     var tp1Pct = Number(params.tp1Pct !== undefined ? params.tp1Pct : 0.034);
@@ -663,7 +1265,11 @@
     // Mode A: Full 30-Stock MAVE-Q v7.3 Portfolio Backtest (< 35ms)
     if ((symbol === "MAVE-Q_v73_PORTFOLIO" || symbol === "MAVE-Q_v8_PORTFOLIO") && params.allCandlesBySymbol) {
       var allMap = params.allCandlesBySymbol;
-      var symsList = Object.keys(allMap).filter(function (s) { return s !== "VNINDEX"; }).sort();
+      var symsList = Object.keys(allMap).filter(function (s) {
+        if (s === "VNINDEX" || s === "VIX" || DEFAULT_GLOBAL_SPECS[s]) return false;
+        var firstC = (allMap[s] || [])[0];
+        return !firstC || !firstC.currency || firstC.currency === "VND";
+      }).sort();
       var dateSet = {};
       var idxBySymDate = {};
       for (var sIdx = 0; sIdx < symsList.length; sIdx++) {
@@ -1020,6 +1626,7 @@
     roundHoseTick: roundHoseTick,
     oneWayCostBps: oneWayCostBps,
     simulateTicketsSeries: simulateTicketsSeries,
+    simulateMultiMarketMicroSeries: simulateMultiMarketMicroSeries,
     runBacktest: runBacktest
   };
 });

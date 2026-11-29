@@ -20,6 +20,20 @@ from vn_rsi.v7_production.market_calendar import MODE_TRADING_DAY, VNMarketCalen
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def _sync_v81_multimarket(weekend_mode: bool = False) -> dict[str, object]:
+    """Run Production v8.1 Multi-Market + Live News (MSCI/SPY) + 100k VND Micro-Autopilot alongside VN30 Arena."""
+    try:
+        import sys
+
+        if str(REPO_ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        from run_v81_multimarket_autopilot import run_v81_cycle
+
+        return run_v81_cycle(sync_live_bars=False, recompute_cpcv=weekend_mode)
+    except Exception as exc:
+        return {"status": "WARN", "error": str(exc)}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="MAVE-Q v7 Circadian Production Runner")
     parser.add_argument("--snapshot-id", default="vn_real_v7_snapshot")
@@ -50,12 +64,14 @@ def main() -> None:
     as_of_d = datetime.fromisoformat(args.as_of).date() if args.as_of else None
     if args.force_weekend_improve:
         res = orch.run_weekend_self_improvement_cycle(snap, as_of_date=as_of_d)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
+        v81 = _sync_v81_multimarket(weekend_mode=True)
+        print(json.dumps({"v7_arena": res, "v81_multimarket": v81}, indent=2, ensure_ascii=False))
         return
 
     if args.force_daily_trade:
         res = orch.run_trading_day_cycle(snap, as_of_date=as_of_d)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
+        v81 = _sync_v81_multimarket(weekend_mode=False)
+        print(json.dumps({"v7_arena": res, "v81_multimarket": v81}, indent=2, ensure_ascii=False))
         return
 
     cal = VNMarketCalendar()
@@ -63,9 +79,17 @@ def main() -> None:
     st = cal.get_status(latest_bar_date=latest_bar_d)
     if st.operating_mode == MODE_TRADING_DAY:
         res = orch.run_trading_day_cycle(snap, as_of_date=as_of_d)
+        v81 = _sync_v81_multimarket(weekend_mode=False)
     else:
         res = orch.run_weekend_self_improvement_cycle(snap, as_of_date=as_of_d)
-    print(json.dumps({"calendar_status": st.operating_mode, "reason": st.reason, "result": res}, indent=2, ensure_ascii=False))
+        v81 = _sync_v81_multimarket(weekend_mode=True)
+    print(
+        json.dumps(
+            {"calendar_status": st.operating_mode, "reason": st.reason, "result": res, "v81_multimarket": v81},
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":
