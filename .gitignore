@@ -42,17 +42,25 @@ tasks*.txt
 AUTONOMOUS_STATE*.md
 .current_task_blueprint.md
 
-# Ignore all Markdown documentation except the root README.md
+# Ignore Markdown scratch/internal files except public Research Topic reports
 *.md
 !/README.md
+!/ARCHITECTURE_EVOLUTION_AND_PROOFS.md
+!/TECHNICAL_REPORT_VI.md
+!/VERSION_EVOLUTION_LOG.md
 
-# Ignore LaTeX / PDF / generated report files on GitHub (kept locally)
+# Ignore legacy paper/ folder on GitHub; track Research Topic LaTeX/PDF under /topic/
+/paper/
 *.tex
 *.bib
-paper/main.pdf
-paper/tables/
-paper/figures/
-paper/generated_provenance.json
+!/topic/
+!/topic/**
+!/topic/*.tex
+!/topic/*.bib
+!/topic/*.pdf
+!/topic/tables/*.tex
+!/topic/figures/*.pdf
+!/topic/figures/*.svg
 
 # IDE settings
 .vscode/

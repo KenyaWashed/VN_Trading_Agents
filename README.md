@@ -1,15 +1,15 @@
 <div align="center">
 
-# MAVE-Q v8.0 (`production`): Chronos-Apex Asymmetric Pyramid (`Win > 81%`), Intraday Sniper & TradingView Terminal
+# MAVE-Q v8.0 (`main` & `production`): Chronos-Apex Asymmetric Pyramid (`Win > 81%`), Intraday v7.2 Sniper & TradingView Terminal
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-00C853?style=for-the-badge)](LICENSE)
-[![Branch: production](https://img.shields.io/badge/Branch-production%20v8.0-0EA5E9?style=for-the-badge)](#quickstart)
+[![Release](https://img.shields.io/badge/Version-v8.0%20Chronos--Apex%20%2B%20v7.2%20Intraday-0EA5E9?style=for-the-badge)](#quickstart)
 [![Win Rate](https://img.shields.io/badge/Verified%20Win%20Rate-81.25%25%20--%2091.11%25-10B981?style=for-the-badge)](#verified-real-vietnam-market--backtester-results-20192026)
 [![CPCV PBO](https://img.shields.io/badge/CPCV%20PBO-0.1333%20(%3C%200.15)-7C3AED?style=for-the-badge)](#whats-inside-mave-q-v80-production)
 [![Research Topic](https://img.shields.io/badge/Scope-Research%20Topic%20%7C%201B%20VND%20Paper%20Trading-DC2626?style=for-the-badge)](#disclaimer--tuyên-bố-pháp-lý--khoa-học)
 
-**Research Topic / Đề tài nghiên cứu & Production Paper-Trading Prototype**: *MAVE-Q v8.0 (Chronos-Apex Asymmetric `25%/35%/40%` Fee-Covered Breakeven Pyramid, Dual-Mode Intraday T+0 / VSDC T+2.5 Execution, & 8-Unit Attention-NAS under Real Vietnamese Microstructure `2019–2026`)*  
-**Author**: **Tran Duy Khang** ([@KenyaWashed](https://github.com/KenyaWashed)) | **Research Branch**: [`main` (v6 ATMOS-NAS)](https://github.com/KenyaWashed/VN_Trading_Agents/tree/main) | **Live Pages**: `https://kenyawashed.github.io/VN_Trading_Agents/v8/` & `/v7/`
+**Research Topic / Đề tài nghiên cứu & Production Paper-Trading Prototype (Chưa nộp bài báo / Not a Submitted Paper)**: *MAVE-Q (`v0 → v8.0`): Chronos-Apex Asymmetric `25%/35%/40%` Fee-Covered Breakeven Pyramid, Intraday `v7.2` Same-Day ATC Autopilot, & 8-Unit Attention-NAS under Real Vietnamese Microstructure `2019–2026`*  
+**Author**: **Tran Duy Khang** ([@KenyaWashed](https://github.com/KenyaWashed)) | **Live GitHub Pages**: [`https://kenyawashed.github.io/VN_Trading_Agents/`](https://kenyawashed.github.io/VN_Trading_Agents/) *(aliases: `/v8/` & `/v7/`)* | **Topic Reports**: [`ARCHITECTURE_EVOLUTION_AND_PROOFS.md`](ARCHITECTURE_EVOLUTION_AND_PROOFS.md) · [`TECHNICAL_REPORT_VI.md`](TECHNICAL_REPORT_VI.md) · [`topic/main.pdf`](topic/main.pdf)
 
 </div>
 

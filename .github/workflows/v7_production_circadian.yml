@@ -1,8 +1,9 @@
-name: MAVE-Q v7 Production Circadian Pipeline & GitHub Pages
+name: MAVE-Q v8.0 Production Circadian Pipeline & GitHub Pages
 
 on:
   push:
     branches:
+      - main
       - production
     paths:
       - "site/**"
@@ -43,10 +44,10 @@ jobs:
   circadian-and-build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout production branch
+      - name: Checkout target branch
         uses: actions/checkout@v4
         with:
-          ref: production
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Python 3.12
@@ -80,9 +81,9 @@ jobs:
           python scripts/export_v7_site_data.py
           python scripts/serve_v7_dashboard.py --check
 
-      - name: Commit updated virtual paper-trading & web state back to production
+      - name: Commit updated virtual paper-trading & web state back to branch
         run: |
-          git config user.name "maveq-v7-circadian-bot"
+          git config user.name "maveq-v8-circadian-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           shopt -s nullglob
           for p in artifacts/v7_state/*.json logs/v7_live_signals_ledger.jsonl site/data; do
@@ -91,10 +92,10 @@ jobs:
             fi
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(v7-circadian): automated daily/weekend paper-trading & web state sync [skip ci]"
-            git push origin production
+            git commit -m "chore(v8-circadian): automated daily/weekend paper-trading & web state sync [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           else
-            echo "No v7 state changes to commit."
+            echo "No v8 state changes to commit."
           fi
 
       - name: Configure GitHub Pages
@@ -102,21 +103,11 @@ jobs:
         with:
           enablement: true
 
-      - name: Checkout main site bundle for dual-site Pages output
-        uses: actions/checkout@v4
-        continue-on-error: true
-        with:
-          ref: main
-          path: _main_ref
-          sparse-checkout: site
-
-      - name: Assemble dual Pages bundle (/ for main, /v7/ & /v8/ for production v8.0)
+      - name: Assemble unified v8.0 Pages bundle (root /, /v8/, and /v7/)
         run: |
           rm -rf _pages_dist
           mkdir -p _pages_dist _pages_dist/v7 _pages_dist/v8
-          if [ -d "_main_ref/site" ]; then
-            cp -r _main_ref/site/* _pages_dist/
-          fi
+          cp -r site/* _pages_dist/
           cp -r site/* _pages_dist/v7/
           cp -r site/* _pages_dist/v8/
 
