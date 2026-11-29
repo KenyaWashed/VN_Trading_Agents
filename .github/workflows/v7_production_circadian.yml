@@ -102,10 +102,27 @@ jobs:
         with:
           enablement: true
 
+      - name: Checkout main site bundle for dual-site Pages output
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: main
+          path: _main_ref
+          sparse-checkout: site
+
+      - name: Assemble dual Pages bundle (/ for v6.1, /v7/ for v7.1)
+        run: |
+          rm -rf _pages_dist
+          mkdir -p _pages_dist _pages_dist/v7
+          if [ -d "_main_ref/site" ]; then
+            cp -r _main_ref/site/* _pages_dist/
+          fi
+          cp -r site/* _pages_dist/v7/
+
       - name: Upload site artifact for GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "site"
+          path: "_pages_dist"
 
   deploy-pages:
     needs: circadian-and-build
