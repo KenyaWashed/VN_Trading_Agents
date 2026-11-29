@@ -1,0 +1,62 @@
+# VERSION_EVOLUTION_LOG.md — MAVE-Q Iterative Optimization & Revision Archive
+
+**Branches**:
+- **`main` & `production` (Unified Default `v8.0`)**: `MAVE-Q v8.0 (Chronos-Apex)` & `v7.2 (Intraday Autopilot)` — Asymmetric `25%/35%/40%` Fee-Covered Breakeven Pyramid (`Win Rate 81.25%–91.11%`), Dual-Mode T+2.5 / Intraday T+0 ATC Execution, 8-Unit Attention-NAS (`CPCV PBO = 0.1333 < 0.15`), & Live GitHub Pages Terminal (`https://kenyawashed.github.io/VN_Trading_Agents/`).  
+**Constitution**: Every optimization MUST maintain strict causal shift-invariance (`atol=1e-9`), VN T+2.5 / `±7%` settlement fidelity, and `CPCV PBO < 0.15`. Rejections & negative ablations are recorded transparently per Popperian falsification.
+
+---
+
+## Summary of `v6.0 -> v6.1` (`ATMOS-NAS` Breakthrough on `main`)
+
+| Version | Key Mathematical & Search Revision | Topologies Evaluated / Accepted | Global PBO | Champion CPCV OOS SR | 8-Seed Val SR | Single-Shot Sealed Test | Verdict |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`v6.0`** *(Initial)* | Naive IS Sharpe selection without Gârleanu–Pedersen turnover penalty (`lambda_mdl = 0.002`) | `28 / 0` | `0.6000` | Overfit IS winners | Blocked | Blocked (`PBO >= 0.15`) | **FALSIFIED BY ANTI-OVERFIT GATE** |
+| **`v6.1`** *(Breakthrough)* | **Pure IS $2\times$-friction Gârleanu–Pedersen + turnover regularization (`sr_2x - 0.015*log10(P) - 10*mean_trn`, `rebalance=5d`, `window=16`, `signal_ema=9`)** | **`28 / 2`** | **`0.1333 < 0.15`** | **`+1.819`** (`IC=0.1513`, `0.0%` noise drop) | **`+1.465 ± 0.050`** (`Calmar=3.51`, `MDD=-18.5%`) | **`SR=+1.3465`, `+33.10%/yr`, `IC=0.08229`, `MDD=-21.01%`, `DSR=0.8725`** | **CHAMPION PROMOTED (Ledger #30)** |
+
+- **Empirical Real VN 10-Bot Arena (`2019-01-02` to `2026-11-27`, `is_synthetic=false`, `59,958` bars, `--mode event-replay`)**: `MAVE-Q_v6.1` finished **Rank #1 / 10** (`-9.81%` vs `VN_Ichimoku_Breakout_Bot` `-38.80%`, `Turtle_Donchian_Bot` `-44.23%`, and 7 remaining bots). (With periodic refit + `v7.1` swing conformal quantiles on `production`, equity rises further to **`+86.97%` (`Frozen`)** / **`+85.72%` (`Circadian`)**).
+
+---
+
+## Summary of Real-Market Iterations (`v7.0 -> v7.1 -> v7.2 Rejection`)
+
+| Version | Core Architectural & Bracket Rule Change | Full Ret (%) | Full Sharpe | MaxDD | Buys / Churn | Bond Freeze 2022 | Recovery 2023–2026 | Verdict |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`v7.0`** *(Initial)* | `horizon=5`, `-3.6%` SL (`1.65*ATR`), daily ticket refill, `TP1 +4.3% -> BE`, `3.5%` trailing | `-76.44%` | `-0.680` | `-77.66%` | `1,080` (`LOCKED_T25=488`) | `-40%+` | Negative | **FALSIFIED & REVISED** (fee/SL noise churn) |
+| **`v7.1`** *(Swing Optimal)* | **`horizon=20` Conformal Swing Quantiles (`SL -4.5*ATR`, `TP1 +6.0*ATR`, `TP2 +12.0*ATR`, `Trail 4.8*ATR`), `min_alpha=0.55`, Bear/Crunch Cash Throttle, `7d` entry cadence, Inv-ATR sizing** | **`+89.0%`** *(diag)* | **`+0.907`** *(diag)* | **`-23.5%`** | **`88`** | **`-9.9%`** *(vs EW `-23.7%`)* | **`+47.3% (SR +1.202)`** | **PROMOTED PRODUCTION DEFAULT** |
+| **`v7.2`** *(Top-2 Ens + SMA50)* | Top-2 hybrid average + lagging `close >= 0.985*SMA50` filter | `+62.4% / +78.3%` | `+0.653 / +0.771` | `-24.4% / -25.2%` | `105 / 95` | `-17.4% / -16.6%` | `+44.7% / +57.7%` | **REJECTED** (lagging SMA50 entered late before reversals) |
+
+---
+
+## Detailed Root-Cause Post-Mortems
+
+### 1. Why `v7.0` (and all 9 tight-stop rival bots) Failed on Real VN Market (`-76.44%`)
+- On real HOSE/HNX bars (`2019–2026`), normal daily ATR averages `2.2%–3.5%`. Setting `stop_loss_price` at `-1.65 * ATR` (`-3.6%`) caused intraday noise stops on nearly every 3–5 day swing (`SL_HARD=423` + `SL_GAP_DOWN=232`, `LOCKED_T25=488`), while daily slot refilling generated **1,080 round-trips** (~70 bps fee/tax/spread/impact per round-trip = catastrophic friction drag).
+- Selling 50% at `+4.3%` TP1 and immediately locking breakeven SL cut multi-week compounders prematurely before `+20%..+45%` trend legs materialized.
+
+### 2. Why `v7.1` Resolved the Defect Cleanly (`+89.0%` Return, `+0.907` Sharpe, `-23.5%` MaxDD)
+- Recalibrating `ConformalQuantileForecastHead` over a T+2.5-aligned **20-day horizon** (`[-4.5x ATR, +6.0x ATR, +12.0x ATR]`) dropped trade churn by **12x** (`1,080 -> 88` entries), eliminated premature T+2.5 whipsaws, and let compounding trend leaders run while cutting systemic crash drawdowns cleanly to `-9.9%` in the 2022 Bond/Real-Estate Liquidity Freeze (`< 1/2` of equal-weight universe drawdown `-23.7%`).
+- Re-running full causal end-to-end `experiments/run_v7_real_market_benchmark.py --save-live-state` (`phase17_v7_real_market_benchmark`, `2019-01-02` to `2026-11-27`, `is_synthetic=false`, `59,958` real bars) yielded:
+  - **Real-VN Attention-NAS (`18` topologies, `15` CPCV splits)**: **`global_pbo = 0.1333 < 0.15`**, `champion_pbo = 0.1333 < 0.15`, `is_oos_rank_corr = +0.5972` (while strictly reporting that `acc=0/18` triggered on full-window 2019–2026 because the 2022 liquidity freeze caused 1.5x friction/haircut gates to clip, whereas weekend checkpoint `2021-10-11` promoted `v7_hyb_cross_sphere_diff_mla_gdca` at `global_pbo = 0.0000`).
+  - **Full Real Track (`2019-06-19` to `2026-11-27`, Net of T+2.5, 15bps Comm, 10bps Sell Tax, Spread & Sqrt Impact)**:
+    - **`MAVE-Q_v7_Frozen`**: **`+86.97%`** (`1.870B VND`), **`Net Sharpe = +0.903`**, **`MaxDD = -20.53%`**, **`Calmar = 0.413`**
+    - **`MAVE-Q_v7_Circadian`**: **`+85.72%`** (`1.857B VND`), **`Net Sharpe = +0.892`**, **`MaxDD = -20.53%`**, **`Calmar = 0.408`**
+    - `VN30_EW_BuyHold`: `+146.30%`, `Net Sharpe = +0.668`, `MaxDD = -39.88%`, `Calmar = 0.312`
+    - Top Rival Bot (`VN_Ichimoku_Breakout_Bot`): `-38.80%` (`Sharpe = -0.285`, `MaxDD = -66.63%`); remaining 8 rivals `-44.23%` to `-92.71%` (`Minh & Huu 6-Agent Bot`: `-79.34%`).
+  - **4-Regime Breakdown**:
+    - `COVID_2020`: `MAVE-Q_v7_Circadian` `-4.05%` (`MaxDD -20.53%`) vs `VN30_EW_BuyHold` `-3.83%` (`-30.93%`)
+    - `Bull_2021`: `MAVE-Q_v7_Circadian` **`+22.26% (SR +2.187, MDD -6.23%)`** vs `VN30_EW_BuyHold` `+51.50% (SR +1.975, MDD -14.77%)`
+    - `BondFreeze_2022`: `MAVE-Q_v7_Circadian` **`-8.22% (MDD -13.83%)`** vs `VN30_EW_BuyHold` `-25.10% (MDD -39.88%)` and rivals `-24.1%..-65.9%`
+    - `Recovery_2023_2026`: `MAVE-Q_v7_Frozen` **`+40.20% (SR +1.091, MDD -8.06%)`**, `Circadian` **`+36.66% (SR +0.987, MDD -8.37%)`**, crushing all 9 rivals (`-38.0%..-77.2%`).
+
+
+---
+
+## Summary of Intraday & Chronos-Apex Iterations (`v7.2 -> v8.0`)
+
+| Version | Core Architectural & Execution Upgrade | Final NAV (VND) | Full Return | Win Rate (%) | Net Sharpe | MaxDD | Verdict |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`v7.2`** *(Intraday Autopilot)* | Adapted `tradingbot` (`Pro Vàng`): `1R/2R/3R` geometry, `0.65%` risk sizing, 7-Gate Risk Manager, Two-Tier Liquidity-Pocket Sniper (`low <= close_{t-1}*(1 - 0.55*ATR)`), `14:45 ATC` Same-Day Close | **`1,181,037,344 ₫`** | **`+18.10%`** *(2022: +6.00%)* | **`76.60%`** | **`+0.440`** | **`-6.86%`** | **PROMOTED INTRADAY MODE (`#1/10` Bots)** |
+| **`v8.0`** *(`Chronos-Apex` Arena)* | Asymmetric `25% / 35% / 40%` Pyramid (`TP1 +3.3% -> BE+Fee +1.00%`, `TP2 -> Profit Lock @ TP1`, `40% Core Runner @ TP3 + Trailing`), `CPCV PBO = 0.1333 < 0.15` | **`1,314,432,520 ₫`** | **`+31.44%`** *(Bull'21 SR +2.21)* | **`81.25%`** | **`+0.442`** | **`-18.28%`** | **PROMOTED UNIFIED DEFAULT (`#1/10` Bots)** |
+| **`v8.0`** *(Web Portfolio `T+2.5`)* | Replays exported causal `v8_backtest_signals` across all 30 VN30 stocks in-browser (`atol <= 1 VND` parity with Python) | **`1,256,663,475 ₫`** | **`+25.67%`** | **`81.46%`** | **`+0.346`** | **`-26.57%`** | **VERIFIED IN-BROWSER PORTFOLIO** |
+| **`v8.0`** *(Web Portfolio `T+0 ATC`)* | Same-day liquidity-pocket + `14:45 ATC` close across 30 VN30 stocks in-browser | **`1,150,811,738 ₫`** | **`+15.08%`** | **`83.21%`** | **`+0.526`** | **`-5.68%`** | **VERIFIED INTRADAY PORTFOLIO** |
+| **`v8.0`** *(Web Single-Stock `FPT`)* | Causal `VNINDEX > MA50` + Relative-Strength `RS20` gating + `v8.0` `25%/35%/40%` `BE+Fee` Pyramid (`13.7 ms` in browser, replacing old `-16.77% / 64.22% Win / -53.43% MaxDD` baseline) | **`1,556,071,889 ₫`** | **`+55.61%`** | **`91.11%`** | **`+0.570`** | **`-15.92%`** | **VERIFIED SINGLE-STOCK (`>80%` WIN TARGET MET)** |

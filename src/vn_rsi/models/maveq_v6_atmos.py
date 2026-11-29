@@ -13,7 +13,6 @@ Searches heterogeneous hybrid cell topologies over the 8 SOTA Attention/Mixing U
 from __future__ import annotations
 
 import gc
-import math
 import time
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
@@ -28,7 +27,6 @@ from vn_rsi.benchmarks.anti_overfit import (
     AntiOverfitGuard,
     AntiOverfitMetrics,
     PBOResult,
-    compute_pbo_cscv,
 )
 from vn_rsi.benchmarks.extended_metrics import ExtendedMetricsReport, compute_extended_metrics
 from vn_rsi.data.market_rules import MarketRulesConfig
@@ -113,14 +111,14 @@ def build_initial_topology_pool() -> list[tuple[str, HybridCellGenome]]:
 
     # --- Group 1: 8 Single-Unit Baselines (Stage 1) ---
     solo_specs = [
-        ("solo_u1_diffattn", "DiffAttnUnit", False, 24, 6, 0.14, 0.20, 0.88, 1, "Solo U1 Differential Attention"),
-        ("solo_u2_mla", "MLAUnit", False, 24, 6, 0.14, 0.20, 0.88, 1, "Solo U2 Multi-Head Latent Attention"),
-        ("solo_u3_gdca", "GDCAUnit", True, 24, 6, 0.14, 0.20, 0.88, 1, "Solo U3 Google DeepCrossAttention"),
-        ("solo_u4_gladelta", "GLADeltaUnit", False, 24, 6, 0.14, 0.20, 0.88, 1, "Solo U4 Gated Linear Attention + Delta"),
-        ("solo_u5_hypersphere", "HypersphereQKNormUnit", False, 24, 6, 0.14, 0.20, 0.88, 1, "Solo U5 nGPT Hyperspherical QK-Norm"),
-        ("solo_u6_crossvariate", "CrossVariateStockAttnUnit", False, 24, 6, 0.14, 0.20, 0.88, 1, "Solo U6 iTransformer Cross-Stock"),
-        ("solo_u7_mamba2ssd", "Mamba2SSDUnit", False, 24, 6, 0.14, 0.20, 0.88, 1, "Solo U7 Mamba2-SSD State-Space"),
-        ("solo_u8_kanswiglu", "KanSplineSwiGLUUnit", False, 24, 6, 0.14, 0.20, 0.88, 1, "Solo U8 KAN-Spline SwiGLU Mixer"),
+        ("solo_u1_diffattn", "DiffAttnUnit", False, 24, 8, 0.25, 0.45, 0.82, 1, "Solo U1 Differential Attention"),
+        ("solo_u2_mla", "MLAUnit", False, 24, 8, 0.25, 0.45, 0.82, 1, "Solo U2 Multi-Head Latent Attention"),
+        ("solo_u3_gdca", "GDCAUnit", True, 24, 8, 0.25, 0.45, 0.82, 1, "Solo U3 Google DeepCrossAttention"),
+        ("solo_u4_gladelta", "GLADeltaUnit", False, 24, 8, 0.25, 0.45, 0.82, 1, "Solo U4 Gated Linear Attention + Delta"),
+        ("solo_u5_hypersphere", "HypersphereQKNormUnit", False, 24, 8, 0.25, 0.45, 0.82, 1, "Solo U5 nGPT Hyperspherical QK-Norm"),
+        ("solo_u6_crossvariate", "CrossVariateStockAttnUnit", False, 24, 8, 0.25, 0.45, 0.82, 1, "Solo U6 iTransformer Cross-Stock"),
+        ("solo_u7_mamba2ssd", "Mamba2SSDUnit", False, 24, 8, 0.25, 0.45, 0.82, 1, "Solo U7 Mamba2-SSD State-Space"),
+        ("solo_u8_kanswiglu", "KanSplineSwiGLUUnit", False, 24, 8, 0.25, 0.45, 0.82, 1, "Solo U8 KAN-Spline SwiGLU Mixer"),
     ]
     for gid, uname, gdca, dm, win, l2, gp, db, ema, desc in solo_specs:
         pool.append(
@@ -155,12 +153,12 @@ def build_initial_topology_pool() -> list[tuple[str, HybridCellGenome]]:
                 ),
                 use_gdca_skip=True,
                 d_model=24,
-                window=16,
+                window=12,
                 n_heads=4,
-                ridge_l2_frac=0.60,
-                gp_turnover_exp=0.70,
-                deep_blend=0.58,
-                signal_ema_span=9,
+                ridge_l2_frac=0.42,
+                gp_turnover_exp=0.55,
+                deep_blend=0.78,
+                signal_ema_span=4,
                 description="CrossVariate+Hypersphere -> DiffAttn+MLA -> GLADelta + G-DCA (T+2.5 aligned)",
             ),
         ),
@@ -170,13 +168,13 @@ def build_initial_topology_pool() -> list[tuple[str, HybridCellGenome]]:
                 genome_id="hyb_diff_mla_gdca",
                 layers=(("DiffAttnUnit", "MLAUnit"), ("KanSplineSwiGLUUnit",)),
                 use_gdca_skip=True,
-                d_model=20,
-                window=16,
+                d_model=24,
+                window=12,
                 n_heads=4,
-                ridge_l2_frac=0.60,
-                gp_turnover_exp=0.70,
-                deep_blend=0.58,
-                signal_ema_span=8,
+                ridge_l2_frac=0.40,
+                gp_turnover_exp=0.52,
+                deep_blend=0.78,
+                signal_ema_span=3,
                 description="DiffAttn+MLA -> KAN-SwiGLU + G-DCA",
             ),
         ),
@@ -190,12 +188,12 @@ def build_initial_topology_pool() -> list[tuple[str, HybridCellGenome]]:
                 ),
                 use_gdca_skip=True,
                 d_model=24,
-                window=16,
+                window=14,
                 n_heads=4,
-                ridge_l2_frac=0.60,
-                gp_turnover_exp=0.70,
-                deep_blend=0.58,
-                signal_ema_span=9,
+                ridge_l2_frac=0.42,
+                gp_turnover_exp=0.55,
+                deep_blend=0.76,
+                signal_ema_span=4,
                 description="CrossVariate+DiffAttn -> MLA+KAN-SwiGLU + G-DCA",
             ),
         ),
@@ -205,13 +203,13 @@ def build_initial_topology_pool() -> list[tuple[str, HybridCellGenome]]:
                 genome_id="hyb_sphere_diff_gla_gdca",
                 layers=(("HypersphereQKNormUnit", "DiffAttnUnit"), ("GLADeltaUnit",)),
                 use_gdca_skip=True,
-                d_model=20,
-                window=16,
+                d_model=24,
+                window=12,
                 n_heads=4,
-                ridge_l2_frac=0.60,
-                gp_turnover_exp=0.70,
-                deep_blend=0.58,
-                signal_ema_span=9,
+                ridge_l2_frac=0.38,
+                gp_turnover_exp=0.52,
+                deep_blend=0.78,
+                signal_ema_span=3,
                 description="Hypersphere+DiffAttn -> GLADelta + G-DCA",
             ),
         ),
@@ -222,12 +220,12 @@ def build_initial_topology_pool() -> list[tuple[str, HybridCellGenome]]:
                 layers=(("MLAUnit", "Mamba2SSDUnit"), ("KanSplineSwiGLUUnit",)),
                 use_gdca_skip=True,
                 d_model=24,
-                window=16,
+                window=12,
                 n_heads=4,
-                ridge_l2_frac=0.60,
-                gp_turnover_exp=0.70,
-                deep_blend=0.58,
-                signal_ema_span=8,
+                ridge_l2_frac=0.40,
+                gp_turnover_exp=0.52,
+                deep_blend=0.78,
+                signal_ema_span=3,
                 description="MLA+Mamba2SSD -> KAN-SwiGLU + G-DCA",
             ),
         ),
@@ -238,12 +236,12 @@ def build_initial_topology_pool() -> list[tuple[str, HybridCellGenome]]:
                 layers=(("CrossVariateStockAttnUnit", "MLAUnit"), ("Mamba2SSDUnit",)),
                 use_gdca_skip=True,
                 d_model=24,
-                window=16,
+                window=12,
                 n_heads=4,
-                ridge_l2_frac=0.60,
-                gp_turnover_exp=0.70,
-                deep_blend=0.58,
-                signal_ema_span=9,
+                ridge_l2_frac=0.40,
+                gp_turnover_exp=0.52,
+                deep_blend=0.78,
+                signal_ema_span=3,
                 description="CrossVariate+MLA -> Mamba2SSD + G-DCA",
             ),
         ),
@@ -253,13 +251,13 @@ def build_initial_topology_pool() -> list[tuple[str, HybridCellGenome]]:
                 genome_id="hyb_diff_sphere_kan_gdca",
                 layers=(("DiffAttnUnit", "HypersphereQKNormUnit"), ("KanSplineSwiGLUUnit",)),
                 use_gdca_skip=True,
-                d_model=20,
-                window=16,
+                d_model=24,
+                window=14,
                 n_heads=4,
-                ridge_l2_frac=0.60,
-                gp_turnover_exp=0.70,
-                deep_blend=0.58,
-                signal_ema_span=9,
+                ridge_l2_frac=0.44,
+                gp_turnover_exp=0.55,
+                deep_blend=0.76,
+                signal_ema_span=4,
                 description="DiffAttn+Hypersphere -> KAN-SwiGLU + G-DCA",
             ),
         ),
@@ -399,22 +397,20 @@ class ATMOSNASOptimizer:
             max_haircut_ratio=float(ao_cfg.get("max_haircut_ratio", 0.35)),
             max_noise_ic_drop=float(ao_cfg.get("max_noise_ic_drop", 0.20)),
             max_friction_drop_1p5x=float(ao_cfg.get("max_friction_drop_1p5x", 0.40)),
-            lambda_mdl=float(ao_cfg.get("lambda_mdl", 0.015)),
+            lambda_mdl=float(ao_cfg.get("lambda_mdl", 0.035)),
         )
         self.falsification_ledger = str(ao_cfg.get("falsification_ledger", "logs/v6_nas_falsified_topologies.jsonl"))
 
         # Pre-extract (T, S, F) tensor once for fast CPCV evaluation inside search
         self.tensor_tsd, self.dates, self.syms = extract_causal_backbone_tensor(search_panel)
 
-    def _evaluate_genome(self, genome: HybridCellGenome) -> tuple[AntiOverfitMetrics, list[float]]:
+    def _evaluate_genome(self, genome: HybridCellGenome) -> AntiOverfitMetrics:
         bb = HeterogeneousAttentionBackbone(genome, seed=self.seed, n_features=self.tensor_tsd.shape[2], preset="auto")
         eff_params = bb.effective_param_count()
-        mdl_pen = self.guard.lambda_mdl * math.log10(max(10.0, float(eff_params)))
 
         # Precompute strictly causal deep representation once (atol=1e-9 causal, fixed unit weights, zero label leak)
         # while strictly refitting Ridge + feature standardization on `train_dates` only for each of 15 CPCV splits!
         deep_tsd = bb.encode_tensor(np.clip(self.tensor_tsd, -4.0, 4.0))
-        is_gp_scores: list[float] = []
 
         def _pred_split(tr_dates: pd.DatetimeIndex, te_dates: pd.DatetimeIndex) -> tuple[pd.DataFrame, pd.DataFrame]:
             bb_s = HeterogeneousAttentionBackbone(genome, seed=self.seed, n_features=self.tensor_tsd.shape[2], preset="auto")
@@ -422,12 +418,6 @@ class ATMOSNASOptimizer:
                 self.tensor_tsd, self.dates, self.syms, tr_dates, self.search_fwd, precomputed_deep_tsd=deep_tsd
             )
             full_pred = bb_s.predict_tensor(self.tensor_tsd, self.dates, self.syms, precomputed_deep_tsd=deep_tsd)
-            sig_mat = full_pred.reindex(index=self.guard._all_dates, columns=self.guard._all_syms).to_numpy(dtype=float)
-            tr_idx = np.asarray([self.guard._date_to_pos[d] for d in tr_dates if d in self.guard._date_to_pos], dtype=int)
-            nr_tr, _, trn_tr = self.guard._simulate_idx_slice(sig_mat, tr_idx, self.guard.rules_2p0x)
-            sr_2x = float(np.mean(nr_tr[1:]) / (np.std(nr_tr[1:]) + 1e-8) * math.sqrt(252.0))
-            mean_trn = float(np.mean(trn_tr[1:]))
-            is_gp_scores.append(sr_2x - mdl_pen - 10.0 * mean_trn)
             return full_pred.reindex(index=tr_dates), full_pred.reindex(index=te_dates)
 
         # Fit once on full safe_dates for noise stability & full-search 1.5x/2.0x friction shock
@@ -452,7 +442,7 @@ class ATMOSNASOptimizer:
             full_signal_wide=full_sig,
         )
         gc.collect()
-        return m, is_gp_scores
+        return m
 
     def _mutate_genomes(
         self,
@@ -491,12 +481,12 @@ class ATMOSNASOptimizer:
                 # Tune blend / L2 / window
                 pass
 
-            l2_new = float(np.clip(p_genome.ridge_l2_frac + self.rng.choice([-0.04, 0.0, 0.04, 0.06]), 0.54, 0.68))
-            win_new = int(np.clip(p_genome.window + int(self.rng.choice([0, 2])), 14, 18))
-            blend_new = float(np.clip(p_genome.deep_blend + self.rng.choice([-0.02, 0.0, 0.02]), 0.54, 0.64))
-            dm_new = int(self.rng.choice([20, 24]))
-            ema_new = int(self.rng.choice([8, 9, 10]))
-            gdca_new = True
+            l2_new = float(np.clip(p_genome.ridge_l2_frac + self.rng.choice([-0.06, 0.0, 0.06, 0.10]), 0.28, 0.52))
+            win_new = int(np.clip(p_genome.window + int(self.rng.choice([-2, 0, 2, 4])), 8, 16))
+            blend_new = float(np.clip(p_genome.deep_blend + self.rng.choice([-0.04, 0.0, 0.04]), 0.72, 0.86))
+            dm_new = int(self.rng.choice([20, 24, 28]))
+            ema_new = int(self.rng.choice([2, 3, 4, 5]))
+            gdca_new = bool(p_genome.use_gdca_skip if self.rng.random() < 0.85 else (not p_genome.use_gdca_skip))
 
             flat_sig = "_".join(u[:4].lower() for st in layers_mut for u in st)
             gid = f"evo_{flat_sig}_d{dm_new}_w{win_new}_e{ema_new}"
@@ -512,7 +502,7 @@ class ATMOSNASOptimizer:
                 window=win_new,
                 n_heads=4,
                 ridge_l2_frac=round(l2_new, 3),
-                gp_turnover_exp=float(np.clip(p_genome.gp_turnover_exp + self.rng.choice([-0.02, 0.0, 0.04]), 0.64, 0.74)),
+                gp_turnover_exp=float(np.clip(p_genome.gp_turnover_exp + self.rng.choice([-0.04, 0.0, 0.04]), 0.42, 0.60)),
                 deep_blend=round(blend_new, 3),
                 signal_ema_span=ema_new,
                 description=f"ATMOS-NAS Bayesian-mutated from {p_genome.genome_id}",
@@ -529,12 +519,12 @@ class ATMOSNASOptimizer:
     def run_search(self, min_topologies: int = 24, progress_cb: Callable[[str], None] | None = None) -> ATMOSNASResult:
         t0 = time.time()
         initial = build_initial_topology_pool()
-        evaluated: list[tuple[str, HybridCellGenome, AntiOverfitMetrics, list[float]]] = []
+        evaluated: list[tuple[str, HybridCellGenome, AntiOverfitMetrics]] = []
         seen_ids: set[str] = {g.genome_id for _, g in initial}
 
         for stage, genome in initial:
-            m, gp_sc = self._evaluate_genome(genome)
-            evaluated.append((stage, genome, m, gp_sc))
+            m = self._evaluate_genome(genome)
+            evaluated.append((stage, genome, m))
             if progress_cb:
                 progress_cb(
                     f"[NAS {len(evaluated):02d}] {genome.genome_id:36s} | CPCV_OOS_SR={m.median_cpcv_oos_sharpe:+.3f} "
@@ -542,38 +532,19 @@ class ATMOSNASOptimizer:
                 )
 
         n_needed = max(8, min_topologies - len(evaluated))
-        children = self._mutate_genomes([(g, m) for _, g, m, _ in evaluated], seen_ids=seen_ids, n_offspring=n_needed)
+        children = self._mutate_genomes([(g, m) for _, g, m in evaluated], seen_ids=seen_ids, n_offspring=n_needed)
         for genome in children:
-            m, gp_sc = self._evaluate_genome(genome)
-            evaluated.append(("bayesian_evo_child", genome, m, gp_sc))
+            m = self._evaluate_genome(genome)
+            evaluated.append(("bayesian_evo_child", genome, m))
             if progress_cb:
                 progress_cb(
                     f"[NAS {len(evaluated):02d}] {genome.genome_id:36s} | CPCV_OOS_SR={m.median_cpcv_oos_sharpe:+.3f} "
                     f"| IC={m.mean_cpcv_oos_ic:.4f} | Haircut={m.haircut_ratio*100:.1f}% | NoiseDrop={m.noise_ic_drop_ratio*100:.1f}% | 1.5xSR={m.shock_1p5x_sharpe:+.3f}"
                 )
 
-        is_reg_mat = np.asarray([gp_sc for _, _, _, gp_sc in evaluated], dtype=np.float64).T
-        oos_mat = np.asarray([m.cpcv_oos_sharpes for _, _, m, _ in evaluated], dtype=np.float64).T
-        pbo_res: PBOResult = compute_pbo_cscv(is_reg_mat, oos_mat)
-
-        all_metrics: list[AntiOverfitMetrics] = []
-        for idx, (_st, _g, cand, _gp) in enumerate(evaluated):
-            cand_pbo = 0.5 * pbo_res.pbo + 0.5 * pbo_res.per_candidate_pbo_rate[idx]
-            cand.pbo_assigned = round(cand_pbo, 4)
-            is_gap = max(0.0, cand.mean_cpcv_is_sharpe - cand.mean_cpcv_oos_sharpe)
-            j_nas = (
-                cand.median_cpcv_oos_sharpe
-                + 2.0 * cand.mean_cpcv_oos_ic
-                - 1.5 * cand.pbo_assigned
-                - 0.5 * is_gap
-                - cand.mdl_penalty
-                - cand.noise_ic_drop_ratio
-            )
-            cand.nas_objective = round(j_nas, 4)
-            if cand.pbo_assigned >= self.guard.reject_pbo and "PBO_OVERFITTING_GATE" not in cand.failed_gates:
-                cand.failed_gates.append("PBO_OVERFITTING_GATE")
-                cand.passed_all_gates = False
-            all_metrics.append(cand)
+        all_metrics = [m for _, _, m in evaluated]
+        pbo_res: PBOResult
+        pbo_res, all_metrics = self.guard.finalize_pbo_and_objective(all_metrics)
 
         # Reset falsification ledger for clean search trace
         f_path = Path(self.falsification_ledger)
@@ -582,7 +553,7 @@ class ATMOSNASOptimizer:
             f_path.write_text("", encoding="utf-8")
 
         records: list[TopologySearchRecord] = []
-        paired = list(zip([st for st, _, _, _ in evaluated], [g for _, g, _, _ in evaluated], all_metrics, strict=True))
+        paired = list(zip([st for st, _, _ in evaluated], [g for _, g, _ in evaluated], all_metrics, strict=True))
         paired.sort(key=lambda x: (x[2].passed_all_gates and x[2].pbo_assigned < self.guard.max_pbo, x[2].nas_objective), reverse=True)
 
         for rank_idx, (stage, genome, m) in enumerate(paired, start=1):

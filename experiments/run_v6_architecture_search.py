@@ -192,7 +192,7 @@ def main() -> None:
     seed = int(v6_cfg.get("seed", 2026))
     set_global_seed(seed)
 
-    protected: list[str | Path] = [
+    protected = [
         REPO_ROOT / "src" / "vn_rsi" / "sandbox",
         REPO_ROOT / "src" / "vn_rsi" / "eval",
         REPO_ROOT / "configs" / "sandbox.yaml",
@@ -223,7 +223,7 @@ def main() -> None:
         search_fwd=search_fwd,
         cfg=v6_cfg,
         top_k=ev.top_k,
-        rebalance_every_days=5,
+        rebalance_every_days=ev.rebalance_every_days,
         capital_vnd=ev.capital_vnd,
         seed=seed,
     )

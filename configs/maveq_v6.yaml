@@ -16,7 +16,7 @@ anti_overfit:
   max_haircut_ratio: 0.35
   max_noise_ic_drop: 0.2
   max_friction_drop_1p5x: 0.4
-  lambda_mdl: 0.015
+  lambda_mdl: 0.035
   falsification_ledger: logs/v6_nas_falsified_topologies.jsonl
 attention_nas:
   min_topologies_to_search: 24
@@ -30,21 +30,20 @@ attention_nas:
   - Mamba2SSDUnit
   - KanSplineSwiGLUUnit
 champion_genome:
-  genome_id: hyb_cross_diff_mla_kan_gdca
+  genome_id: evo_diff_mlau_hype_d24_w12_e5
   layers:
-  - - CrossVariateStockAttnUnit
-    - DiffAttnUnit
-  - - MLAUnit
-    - KanSplineSwiGLUUnit
+  - - DiffAttnUnit
+    - MLAUnit
+  - - HypersphereQKNormUnit
   use_gdca_skip: true
   d_model: 24
-  window: 16
+  window: 12
   n_heads: 4
-  ridge_l2_frac: 0.6
-  gp_turnover_exp: 0.7
-  deep_blend: 0.58
-  signal_ema_span: 9
-  description: CrossVariate+DiffAttn -> MLA+KAN-SwiGLU + G-DCA
+  ridge_l2_frac: 0.34
+  gp_turnover_exp: 0.48000000000000004
+  deep_blend: 0.74
+  signal_ema_span: 5
+  description: ATMOS-NAS Bayesian-mutated from hyb_diff_mla_gdca
 evolution:
   rounds: 3
   latent_candidates_per_round: 28

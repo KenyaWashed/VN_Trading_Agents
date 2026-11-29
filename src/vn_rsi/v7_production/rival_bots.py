@@ -21,8 +21,8 @@ from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
 
-from vn_rsi.models.maveq_v7_engine import round_hose_tick
-from vn_rsi.v7_production.paper_broker import DayBar, SignalTicket
+from vn_rsi.models.maveq_v7_engine import risk_reward_intraday_take_profits, round_hose_tick
+from vn_rsi.v7_production.paper_broker import DayBar, SignalTicket, compute_vn_risk_shares
 
 
 def _causal_atr_pct(panel: dict[str, pd.DataFrame], window: int = 14) -> pd.DataFrame:
@@ -59,13 +59,14 @@ class BaseBracketBot(ABC):
         atr_row: pd.Series,
         bars_today: dict[str, DayBar],
         signal_date: str,
-        top_k: int = 6,
+        top_k: int = 4,
         capital_vnd: float = 1_000_000_000.0,
+        intraday_same_day: bool = True,
     ) -> list[SignalTicket]:
         valid = [
             (str(sym), float(val))
             for sym, val in score_row.items()
-            if np.isfinite(val) and float(val) > 0.0 and str(sym) in bars_today and not bars_today[str(sym)].is_halted
+            if np.isfinite(val) and float(val) > 0.15 and str(sym) in bars_today and not bars_today[str(sym)].is_halted
         ]
         valid.sort(key=lambda x: x[1], reverse=True)
         chosen = valid[:top_k]
@@ -73,16 +74,47 @@ class BaseBracketBot(ABC):
         tickets: list[SignalTicket] = []
         for sym, sc in chosen:
             bar = bars_today[sym]
-            atr = float(np.clip(atr_row.get(sym, 0.024), 0.012, 0.060))
+            atr = float(np.clip(atr_row.get(sym, 0.022), 0.012, 0.048))
             close_px = bar.close
-            e_low = round_hose_tick(max(bar.floor_price, close_px * (1.0 - 0.40 * atr)))
-            e_high = round_hose_tick(min(bar.ceiling_price * 0.994, max(e_low, close_px * (1.0 + 0.25 * atr))))
-            sl_px = round_hose_tick(min(e_low * 0.985, close_px * (1.0 - 1.75 * atr)))
-            tp1_px = round_hose_tick(max(e_high * 1.035, close_px * (1.0 + 2.0 * atr)))
-            tp2_px = round_hose_tick(max(tp1_px * 1.035, close_px * (1.0 + 3.4 * atr)))
-            mid = 0.5 * (e_low + e_high)
-            rr = round(max(100.0, (0.5 * tp1_px + 0.5 * tp2_px) - mid) / max(100.0, mid - sl_px), 2)
-            shares = (int(math.floor((capital_vnd / float(top_k)) / max(mid, 1000.0))) // 100) * 100
+            nxt_flr = round_hose_tick(close_px * 0.93)
+            nxt_ceil = round_hose_tick(close_px * 1.07)
+            if intraday_same_day:
+                e_low = round_hose_tick(max(nxt_flr * 1.005, close_px * (1.0 - float(np.clip(0.25 * atr, 0.0035, 0.0085)))))
+                e_high = round_hose_tick(min(nxt_ceil * 0.985, max(e_low, close_px * (1.0 + float(np.clip(0.15 * atr, 0.0020, 0.0050))))))
+                mid = 0.5 * (e_low + e_high)
+                sl_dist_pct = float(np.clip(0.75 * atr, 0.0120, 0.0220))
+                sl_px = round_hose_tick(max(nxt_flr, mid * (1.0 - sl_dist_pct)))
+                if sl_px >= e_low:
+                    sl_px = round_hose_tick(max(nxt_flr, e_low * 0.988))
+                tp1_px, tp2_px, tp3_px = risk_reward_intraday_take_profits(
+                    planned_entry=mid,
+                    stop_loss=sl_px,
+                    ceiling_price=nxt_ceil,
+                    levels=(1.15, 2.15, 3.10),
+                )
+                rr = round(max(50.0, (0.50 * tp1_px + 0.30 * tp2_px + 0.20 * tp3_px) - mid) / max(50.0, mid - sl_px), 2)
+                shares = compute_vn_risk_shares(
+                    equity_vnd=capital_vnd,
+                    risk_pct=0.0085,
+                    entry_price=mid,
+                    stop_loss_price=sl_px,
+                )
+                trail_pct = round(float(np.clip(0.50 * atr, 0.008, 0.015)), 4)
+                lock_note = "T+0 Intraday: Khớp trong phiên, dời SL Hòa vốn @TP1 (1R), khóa lãi @TP2 (2R), tất toán ATC"
+                exec_style = "INTRADAY_SAME_DAY"
+            else:
+                e_low = round_hose_tick(max(nxt_flr, close_px * (1.0 - 0.40 * atr)))
+                e_high = round_hose_tick(min(nxt_ceil * 0.994, max(e_low, close_px * (1.0 + 0.25 * atr))))
+                sl_px = round_hose_tick(min(e_low * 0.985, close_px * (1.0 - 1.75 * atr)))
+                tp1_px = round_hose_tick(max(e_high * 1.035, close_px * (1.0 + 2.0 * atr)))
+                tp2_px = round_hose_tick(max(tp1_px * 1.035, close_px * (1.0 + 3.4 * atr)))
+                tp3_px = tp2_px
+                mid = 0.5 * (e_low + e_high)
+                rr = round(max(100.0, (0.5 * tp1_px + 0.5 * tp2_px) - mid) / max(100.0, mid - sl_px), 2)
+                shares = (int(math.floor((capital_vnd / float(top_k)) / max(mid, 1000.0))) // 100) * 100
+                trail_pct = round(float(np.clip(1.5 * atr, 0.035, 0.080)), 4)
+                lock_note = "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)"
+                exec_style = "SWING_T25"
 
             tickets.append(
                 SignalTicket(
@@ -93,13 +125,16 @@ class BaseBracketBot(ABC):
                     entry_high=e_high,
                     tp1_price=tp1_px,
                     tp2_price=tp2_px,
-                    trailing_stop_pct=round(float(np.clip(1.5 * atr, 0.035, 0.080)), 4),
+                    trailing_stop_pct=trail_pct,
                     stop_loss_price=sl_px,
                     risk_reward_ratio=rr,
                     position_size_shares=max(100, shares),
                     confidence_pct=round(float(np.clip(52.0 + 20.0 * math.tanh(sc), 50.0, 90.0)), 1),
-                    veteran_rationale_vi=f"[{self.bot_name}] {self.rationale_template} (ATR={atr*100:.1f}%).",
+                    veteran_rationale_vi=f"[{self.bot_name}] {self.rationale_template} (Intraday 1R/2R/3R, ATR={atr*100:.1f}%).",
+                    t25_lock_note=lock_note,
                     bot_name=self.bot_name,
+                    tp3_price=tp3_px,
+                    execution_style=exec_style,
                 )
             )
         return tickets

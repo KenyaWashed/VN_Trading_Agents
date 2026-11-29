@@ -27,8 +27,8 @@
       subtitleV6: "Tìm Kiếm 8 Đơn Vị Attention Trên Cổng CPCV PBO < 0.15 • Đấu Trường 10 Bot Dữ Liệu Thật HOSE/HNX",
       mastheadLeadV6: "Nghiên cứu cơ chế tìm kiếm kiến trúc đa đơn vị Attention (DiffAttn, MLA, G-DCA, GLA, Hypersphere, CrossVariate, Mamba2, KAN) dưới 5 tầng phản nghiệm Popperian & hiệu chuẩn ma sát Gârleanu–Pedersen trên dữ liệu thật Việt Nam (2019–2026).",
       disclaimer: "Research Topic / Production Paper-Trading Prototype — 100% Tài Khoản Ảo VNĐ (Không Đấu Nối Lệnh Thật / Không Tư Vấn Đầu Tư).",
-      subtitle: "Lệnh Khung Entry / Trần Trên / Trần Dưới (T+2.5) • Nhịp Sinh Học Tự Học Cuối Tuần CPCV PBO < 0.15",
-      mastheadLeadV7: "Hệ thống Giao dịch Giấy T+2.5 chuẩn sàn HOSE/HNX vận hành theo nhịp sinh học: phiên ngày khớp lệnh khung Conformal Swing 20 phiên, cuối tuần tự tối ưu Attention-NAS qua cổng CPCV PBO < 0.15.",
+      subtitle: "MAVE-Q v8.0 Chronos-Apex: Tháp Chốt Lời 25%/35%/40% Khóa BE+Fee (Win >80%) + Chế Độ Intraday T+0 • CPCV PBO < 0.15",
+      mastheadLeadV7: "Hệ thống Giao dịch Tự hành MAVE-Q v8.0 (Chronos-Apex): Tháp chốt lời bất đối xứng 25% @TP1 (khóa Hòa vốn bù phí +1.0%) → 35% @TP2 → 40% Runner @TP3 + Trailing (Win Rate >84%) kết hợp tùy chọn Đánh & Chốt Trong Ngày (Win >83%).",
       tabSignalsV6: "01 / Tín Hiệu & Ví 1 Tỷ VNĐ",
       tabChartV6: "02 / Biểu Đồ Nến TradingView",
       tabArenaV6: "03 / Đấu Trường 10 Bot Thật",
@@ -40,13 +40,13 @@
       tabBacktest: "04 / Backtest (<50ms)",
       tabEvolution: "05 / Tự Học & NAS",
       tabBilling: "06 / Tài Khoản & VietQR",
-      ticketsHeading: "Phiếu Lệnh Khung Chuẩn ChoBot (Click thẻ để soi nến TradingView)",
-      holdingsHeading: "Danh Mục Đang Nắm Giữ & Trạng Thái Khóa Thanh Toán T+2.5",
+      ticketsHeading: "Phiếu Lệnh MAVE-Q v8.0 — Tháp 25% TP1 (+BE+Fee) / 35% TP2 / 40% TP3 Runner (Click thẻ để soi nến)",
+      holdingsHeading: "Danh Mục Đang Nắm Giữ & Trạng Thái Khóa Thanh Toán VSDC T+2.5",
       arenaHeading: "Bảng Xếp Hạng Đấu Trường 10 AI / Algo Trading Bots (Tài Khoản Ảo 1 Tỷ VNĐ)",
       regimesHeading: "Thực Nghiệm Đối Chứng Dữ Liệu Thật Việt Nam (2019–2026)",
-      tradesHeading: "Lịch Sử Khớp Lệnh Khung Gần Nhất (MAVE-Q v7.1)",
+      tradesHeading: "Lịch Sử Khớp Lệnh Gần Nhất (MAVE-Q v8.0)",
       tradesHeadingV6: "Lịch Sử Khớp Lệnh Khung Gần Nhất (MAVE-Q v6.1)",
-      btControls: "Tham Số Backtest T+2.5 (<50ms)",
+      btControls: "Tham Số Backtest MAVE-Q v8.0 (<50ms • Win >80%)",
       btnRunBt: "Chạy Backtest Ngay",
       weeklyHeading: "Nhật Ký AI Tự Học Cuối Tuần & Cổng Thăng Cấp CPCV PBO < 0.15",
       weeklyHeadingV6: "Nhật Ký Kiểm Định Chống Overfit (CPCV 15 Splits)",
@@ -258,7 +258,7 @@
       { label: "Virtual NAV (" + (primaryRow.bot_name || "MAVE-Q") + ")", val: fmtVnd(primaryRow.nav_vnd || 1000000000) + " ₫", sub: "Initial 1,000,000,000 ₫" },
       { label: "Total Return / Sharpe", val: (primaryRow.total_return_pct || 0) + "%", sub: "Sharpe " + (primaryRow.net_sharpe || 0) + " | MaxDD " + (primaryRow.max_drawdown_pct || 0) + "%" },
       { label: "Cash Balance", val: fmtVnd(primaryRow.cash_vnd || 1000000000) + " ₫", sub: "Win Rate " + (primaryRow.win_rate_pct || 0) + "% (" + (primaryRow.trades_closed || 0) + " exits)" },
-      { label: "FOMO Blocked / T+2.5 Lock", val: (counts.CANCELLED_FOMO_GAP || 0) + " / " + (counts.LOCKED_T25 || 0), sub: "Floor Trapped: " + (counts.FLOOR_TRAPPED || 0) },
+      { label: "FOMO Skip / EOD Closed", val: (counts.CANCELLED_FOMO_GAP || 0) + " / " + (counts.EOD_SAME_DAY_CLOSE || 0), sub: "TP1+BE: " + (counts.TP1_PARTIAL || 0) + " | Gate Skip: " + (counts.GATE_REJECTED || 0) },
       { label: "Active Cell Genome", val: (sigs.genome_id || "hyb_cross_diff_mla").slice(0, 22), sub: "Session: " + (sigs.as_of_date || "-") }
     ];
     kpiEl.innerHTML = kpis.map(function (k) {
@@ -282,9 +282,9 @@
             '<span class="pill pill-blue">' + t.action + " &bull; R:R " + Number(t.risk_reward_ratio).toFixed(2) + " &bull; " + t.confidence_pct + "%</span>" +
             "</div>" +
             '<div class="bracket-boxes">' +
-            '<div class="bbox bbox-entry"><small>Entry Zone</small><strong>' + fmtVnd(t.entry_low) + " - " + fmtVnd(t.entry_high) + "</strong></div>" +
-            '<div class="bbox bbox-tp"><small>Trần Trên TP1/TP2</small><strong>' + fmtVnd(t.tp1_price) + " / " + fmtVnd(t.tp2_price) + "</strong></div>" +
-            '<div class="bbox bbox-sl"><small>Trần Dưới Hard SL</small><strong>' + fmtVnd(t.stop_loss_price) + "</strong></div>" +
+            '<div class="bbox bbox-entry"><small>Entry Gọn</small><strong>' + fmtVnd(t.entry_low) + " - " + fmtVnd(t.entry_high) + "</strong></div>" +
+            '<div class="bbox bbox-tp"><small>TP1(1R) / TP2(2R)' + (t.tp3_price ? " / TP3" : "") + "</small><strong>" + fmtVnd(t.tp1_price) + " / " + fmtVnd(t.tp2_price) + (t.tp3_price ? (" / " + fmtVnd(t.tp3_price)) : "") + "</strong></div>" +
+            '<div class="bbox bbox-sl"><small>SL Ngắn (-1R)</small><strong>' + fmtVnd(t.stop_loss_price) + "</strong></div>" +
             "</div>" +
             '<div class="ticket-note">' + (t.veteran_rationale_vi || "") + "</div>" +
             "</div>"
@@ -395,10 +395,13 @@
     if (ticket) {
       overlays.push({ price: ticket.entry_low, color: tc.accent, label: "Entry Low " + fmtVnd(ticket.entry_low) });
       overlays.push({ price: ticket.entry_high, color: tc.accent, label: "Entry High " + fmtVnd(ticket.entry_high) });
-      overlays.push({ price: ticket.tp1_price, color: tc.up, label: "TP1 50% " + fmtVnd(ticket.tp1_price) });
-      overlays.push({ price: ticket.tp2_price, color: tc.up, label: "TP2 100% " + fmtVnd(ticket.tp2_price) });
-      overlays.push({ price: ticket.stop_loss_price, color: tc.down, label: "Hard SL " + fmtVnd(ticket.stop_loss_price) });
-      if (summaryEl) summaryEl.textContent = symbol + " | Entry [" + fmtVnd(ticket.entry_low) + "-" + fmtVnd(ticket.entry_high) + "] | TP2 " + fmtVnd(ticket.tp2_price) + " | SL " + fmtVnd(ticket.stop_loss_price);
+      overlays.push({ price: ticket.tp1_price, color: tc.up, label: "TP1 (1R + BE) " + fmtVnd(ticket.tp1_price) });
+      overlays.push({ price: ticket.tp2_price, color: tc.up, label: "TP2 (2R Lock) " + fmtVnd(ticket.tp2_price) });
+      if (ticket.tp3_price && ticket.tp3_price > ticket.tp2_price) {
+        overlays.push({ price: ticket.tp3_price, color: tc.up, label: "TP3 (3R Runner) " + fmtVnd(ticket.tp3_price) });
+      }
+      overlays.push({ price: ticket.stop_loss_price, color: tc.down, label: "Intraday SL (-1R) " + fmtVnd(ticket.stop_loss_price) });
+      if (summaryEl) summaryEl.textContent = symbol + " | Entry [" + fmtVnd(ticket.entry_low) + "-" + fmtVnd(ticket.entry_high) + "] | TP1 " + fmtVnd(ticket.tp1_price) + " / TP2 " + fmtVnd(ticket.tp2_price) + " | SL " + fmtVnd(ticket.stop_loss_price);
       if (capEl) capEl.textContent = ticket.veteran_rationale_vi || "";
     } else {
       if (lastC.ceiling) overlays.push({ price: lastC.ceiling, color: tc.accent, label: "HOSE +7% " + fmtVnd(lastC.ceiling) });
@@ -552,6 +555,8 @@
     if (!symEl) return;
     var sym = symEl.value;
     var candles = (state.candlesData.candles || {})[sym] || [];
+    var intraEl = document.getElementById("bt-intraday");
+    var isIntraday = intraEl ? intraEl.checked : true;
     var params = {
       startDate: document.getElementById("bt-start").value.trim(),
       endDate: document.getElementById("bt-end").value.trim(),
@@ -560,15 +565,21 @@
       tp1Pct: Number(document.getElementById("bt-tp1").value) / 100.0,
       tp2Pct: Number(document.getElementById("bt-tp2").value) / 100.0,
       slPct: Number(document.getElementById("bt-sl").value) / 100.0,
-      enforceT25: document.getElementById("bt-t25").checked
+      intradaySameDay: isIntraday,
+      enforceT25: document.getElementById("bt-t25").checked,
+      allCandlesBySymbol: state.candlesData.candles || {},
+      benchmarkCandles: (state.candlesData.candles || {})["VNINDEX"] || [],
+      v8Signals: (state.signalsData || {}).v8_backtest_signals || []
     };
     var res = window.V7BracketBacktester.runBacktest(sym, candles, params);
     var ev = res.eventCounts || {};
+    var slCnt = (ev.SL_INTRADAY || 0) + (ev.SL_HARD || 0) + (ev.SL_GAP_DOWN || 0);
+    var tpCnt = (ev.TP1_PARTIAL || 0) + (ev.TP2_PARTIAL || 0) + (ev.TP2_FULL || 0) + (ev.TP3_FULL || 0) + (ev.BREAKEVEN_STOP || 0) + (ev.PROFIT_LOCK_STOP || 0) + (ev.TRAILING_STOP || 0);
     var kpis = [
       { label: "Final NAV", val: fmtVnd(res.finalNavVnd) + " ₫", sub: "Compute time: " + res.elapsedMs + " ms" },
-      { label: "Total Return", val: res.totalReturnPct + "%", sub: "Sharpe: " + res.netSharpe },
-      { label: "Max Drawdown", val: res.maxDrawdownPct + "%", sub: "Win Rate: " + res.winRatePct + "%" },
-      { label: "TP1/TP2 vs SL", val: (ev.TP1_PARTIAL || 0) + "+" + (ev.TP2_FULL || 0) + " / " + ((ev.SL_HARD || 0) + (ev.SL_GAP_DOWN || 0)), sub: "FOMO Skip: " + (ev.CANCELLED_FOMO_GAP || 0) + " | T+2.5 Lock: " + (ev.LOCKED_T25 || 0) }
+      { label: "Total Return", val: (res.totalReturnPct >= 0 ? "+" : "") + res.totalReturnPct + "%", sub: "Sharpe: " + res.netSharpe },
+      { label: "Max Drawdown", val: res.maxDrawdownPct + "%", sub: "Win Rate: " + res.winRatePct + "% (" + res.tradesClosed + " exits)" },
+      { label: "TP+Lock vs Hard SL", val: tpCnt + " / " + slCnt, sub: "FOMO Skip: " + (ev.CANCELLED_FOMO_GAP || 0) + " | T+2.5 Lock: " + (ev.LOCKED_T25 || 0) }
     ];
     document.getElementById("bt-kpis").innerHTML = kpis.map(function (k) {
       return '<div class="glass-card"><div class="kpi-label">' + k.label + '</div><div class="kpi-val">' + k.val + '</div><div class="kpi-sub">' + k.sub + "</div></div>";
@@ -672,15 +683,18 @@
     }
 
     var syms = (state.candlesData.symbols || ["FPT"]);
-    ["chart-symbol-select", "bt-symbol"].forEach(function (selId) {
-      var sel = document.getElementById(selId);
-      if (sel) {
-        sel.innerHTML = syms.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
-        if (syms.indexOf("FPT") >= 0) sel.value = "FPT";
-      }
-    });
-    var cSel = document.getElementById("chart-symbol-select");
-    if (cSel) state.activeSymbol = cSel.value;
+    var chartSelEl = document.getElementById("chart-symbol-select");
+    if (chartSelEl) {
+      chartSelEl.innerHTML = syms.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
+      if (syms.indexOf("FPT") >= 0) chartSelEl.value = "FPT";
+      state.activeSymbol = chartSelEl.value;
+    }
+    var btSelEl = document.getElementById("bt-symbol");
+    if (btSelEl) {
+      var portOpt = '<option value="MAVE-Q_v8_PORTFOLIO">★ MAVE-Q v8.0 Portfolio (All 30 VN30)</option>';
+      btSelEl.innerHTML = portOpt + syms.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
+      btSelEl.value = "MAVE-Q_v8_PORTFOLIO";
+    }
 
     renderSignalsScreen();
     renderArenaScreen();
@@ -747,6 +761,10 @@
 
     var btRunBtn = document.getElementById("btn-run-backtest");
     if (btRunBtn) btRunBtn.addEventListener("click", runInBrowserBacktest);
+    ["bt-intraday", "bt-t25"].forEach(function (cid) {
+      var cel = document.getElementById(cid);
+      if (cel) cel.addEventListener("change", runInBrowserBacktest);
+    });
 
     ["btn-run-daily", "btn-run-weekend"].forEach(function (btnId) {
       var btn = document.getElementById(btnId);

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860.0 420.0" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="860.0" height="420.0" fill="#FFFFFF"/>
+<text x="430.00" y="24.00" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">Figure 8: MAVE-Q v7 Empirical Real Vietnam Market Benchmark (2019-2026, is_synthetic=false)</text>
+<text x="430.00" y="40.00" font-size="9.0" fill="#475569" text-anchor="middle" font-weight="normal">1B VND Virtual T+2.5 Bracket Arena | Attention-NAS Global PBO=0.1333 (&lt;0.15 Gate)</text>
+<rect x="180.00" y="62.00" width="640.00" height="310.00" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.90"/>
+<line x1="443.72" y1="62.00" x2="443.72" y2="372.00" stroke="#475569" stroke-width="1.00"/>
+<line x1="180.00" y1="62.00" x2="180.00" y2="372.00" stroke="#E2E8F0" stroke-width="0.60" stroke-dasharray="4,3"/>
+<text x="180.00" y="386.00" font-size="8.5" fill="#334155" text-anchor="middle" font-weight="normal">-0.81</text>
+<line x1="340.00" y1="62.00" x2="340.00" y2="372.00" stroke="#E2E8F0" stroke-width="0.60" stroke-dasharray="4,3"/>
+<text x="340.00" y="386.00" font-size="8.5" fill="#334155" text-anchor="middle" font-weight="normal">-0.32</text>
+<line x1="500.00" y1="62.00" x2="500.00" y2="372.00" stroke="#E2E8F0" stroke-width="0.60" stroke-dasharray="4,3"/>
+<text x="500.00" y="386.00" font-size="8.5" fill="#334155" text-anchor="middle" font-weight="normal">0.17</text>
+<line x1="660.00" y1="62.00" x2="660.00" y2="372.00" stroke="#E2E8F0" stroke-width="0.60" stroke-dasharray="4,3"/>
+<text x="660.00" y="386.00" font-size="8.5" fill="#334155" text-anchor="middle" font-weight="normal">0.66</text>
+<line x1="820.00" y1="62.00" x2="820.00" y2="372.00" stroke="#E2E8F0" stroke-width="0.60" stroke-dasharray="4,3"/>
+<text x="820.00" y="386.00" font-size="8.5" fill="#334155" text-anchor="middle" font-weight="normal">1.15</text>
+<text x="500.00" y="402.00" font-size="9.5" fill="#0F172A" text-anchor="middle" font-weight="bold">Full Track Net Sharpe Ratio (2019-2026, Real HOSE/HNX Data)</text>
+<rect x="443.72" y="69.75" width="295.46" height="23.25" fill="#2563EB" stroke="#1E293B" stroke-width="0.40"/>
+<text x="172.00" y="85.56" font-size="8.5" fill="#0F172A" text-anchor="end" font-weight="bold">MAVE-Q_v7_Frozen</text>
+<text x="745.18" y="85.56" font-size="8.0" fill="#0F172A" text-anchor="start" font-weight="normal">+0.903 (+87.0%)</text>
+<rect x="443.72" y="108.50" width="291.86" height="23.25" fill="#0F766E" stroke="#1E293B" stroke-width="0.40"/>
+<text x="172.00" y="124.31" font-size="8.5" fill="#0F172A" text-anchor="end" font-weight="bold">MAVE-Q_v7_Circadian</text>
+<text x="741.58" y="124.31" font-size="8.0" fill="#0F172A" text-anchor="start" font-weight="normal">+0.892 (+85.7%)</text>
+<rect x="443.72" y="147.25" width="218.57" height="23.25" fill="#64748B" stroke="#1E293B" stroke-width="0.40"/>
+<text x="172.00" y="163.06" font-size="8.5" fill="#0F172A" text-anchor="end" font-weight="normal">VN30_EW_BuyHold</text>
+<text x="668.29" y="163.06" font-size="8.0" fill="#0F172A" text-anchor="start" font-weight="normal">+0.668 (+146.3%)</text>
+<rect x="350.47" y="186.00" width="93.25" height="23.25" fill="#64748B" stroke="#1E293B" stroke-width="0.40"/>
+<text x="172.00" y="201.81" font-size="8.5" fill="#0F172A" text-anchor="end" font-weight="normal">VN_Ichimoku_Breakout_Bot</text>
+<text x="449.72" y="201.81" font-size="8.0" fill="#0F172A" text-anchor="start" font-weight="normal">-0.285 (-38.8%)</text>
+<rect x="304.99" y="224.75" width="138.73" height="23.25" fill="#64748B" stroke="#1E293B" stroke-width="0.40"/>
+<text x="172.00" y="240.56" font-size="8.5" fill="#0F172A" text-anchor="end" font-weight="normal">Turtle_Donchian_Bot</text>
+<text x="449.72" y="240.56" font-size="8.0" fill="#0F172A" text-anchor="start" font-weight="normal">-0.424 (-44.2%)</text>
+<rect x="293.54" y="263.50" width="150.18" height="23.25" fill="#64748B" stroke="#1E293B" stroke-width="0.40"/>
+<text x="172.00" y="279.31" font-size="8.5" fill="#0F172A" text-anchor="end" font-weight="normal">ChoBot_Style_Swing_Bot</text>
+<text x="449.72" y="279.31" font-size="8.0" fill="#0F172A" text-anchor="start" font-weight="normal">-0.459 (-53.8%)</text>
+<rect x="240.86" y="302.25" width="202.86" height="23.25" fill="#64748B" stroke="#1E293B" stroke-width="0.40"/>
+<text x="172.00" y="318.06" font-size="8.5" fill="#0F172A" text-anchor="end" font-weight="normal">Supertrend_ATR_Bot</text>
+<text x="449.72" y="318.06" font-size="8.0" fill="#0F172A" text-anchor="start" font-weight="normal">-0.620 (-68.8%)</text>
+<rect x="212.72" y="341.00" width="231.00" height="23.25" fill="#64748B" stroke="#1E293B" stroke-width="0.40"/>
+<text x="172.00" y="356.81" font-size="8.5" fill="#0F172A" text-anchor="end" font-weight="normal">Freqtrade_MACD_RSI_Bot</text>
+<text x="449.72" y="356.81" font-size="8.0" fill="#0F172A" text-anchor="start" font-weight="normal">-0.706 (-73.6%)</text>
+</svg>
