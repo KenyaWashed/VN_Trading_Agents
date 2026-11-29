@@ -1,11 +1,11 @@
 {
-  "fetched_at_utc": "2026-11-29T08:29:45.057277+00:00",
+  "fetched_at_utc": "2026-11-29T08:52:49.264191+00:00",
   "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0497,
+  "global_msci_spy_sentiment": 0.093,
   "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0433,
+  "safe_haven_demand": 0.0483,
   "rumor_traps_discounted": 0,
-  "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
+  "news_regime_tone": "RISK_ON_SELECTIVE",
   "fetch_warnings": [],
   "top_headlines": [
     {
@@ -151,40 +151,40 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Why the S&P 500 had its best month in over 5 years despite Middle East uncertainty - Chase Bank",
-      "published": "Wed, 06 May 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZ0V4WHY2Mm9HbnpKUFFLc0dTVVZYb3ZGNUdjcmdac21WeG9BLS1iYU1TRzdZVXBacDlkenYxY0lhN3QyaFFlaUlxZVk2bHZzTmdlOGkwcGhYRno5cmtNWm9jRXZKbTZNTnFJaW50THZfMGlQQTMxV2RZaDIxYU9yaUliS1lKeFNxLUFtcVpwSDRZREViZWlJWmRVVDRZMldXbjh3ekJhcEt4STNBRldBRm55T2cxbjl1NTI3X3JqNmJLUQ?oc=5",
-      "sentiment_score": 0.0,
+      "title": "S&P 500 Climbs Above 7,000 as Stocks Rally Broadens Beyond Tech - Bloomberg.com",
+      "published": "Wed, 28 Jan 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHZPWExnaHdES0RJYkUtM1hGdXI5Q3ZGb1NxWTR0eVVPU1dwNjhTU3JXVjJrVkdlYXhGbDIteDNab3NVVldpdWIyeG5OQXpIdE8xcEQxY0V4MjFQTkhnRDVqVWVDNmdNM0VQTFR5T0k4b2ZlRjZjTjlBRFJDcjVqazhrbEJnekJsa056a3JwMngwbjNNaFZ3SGw3aVp3cTF5WFRjUFVKREo2SkJzRy1zTWs3b3EzZ0NN?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 Performance After The FOMC Raises Interest Rates By 25 Bps Since 1990 (SPY) - Seeking Alpha",
-      "published": "Wed, 09 Sep 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOGtHQ19GR3U2NXJZSkdDZ0RXVGpuVHB2VDFqRHNRcTNzVFRmTjBGLUM1NHpCR0IwSndwMmRTbjVzVG95eUFlMUk2Ymw5MlJCbC1DZHdOTFc2Q285ZWxyemxSTnFBZi14WHh3bFVaUnRieXdFd1N5Q2F1bHd4Z2JvYUxIV1FtTUQybmhXOXE1bkpCUzdqcDNBZ3dyOEZIYjl4NUloYVpjNWN6MEZwZUY2YS1B?oc=5",
-      "sentiment_score": 0.0,
+      "title": "Will The Fed Kill The S&P 500’s Relief Rally? - Trefis",
+      "published": "Tue, 16 Jun 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNeFJzWnV4WFhvcVV1cDAzcFpHTnN1NEpUcTNMbEpUcVZ2T016WkNKMkx4QW5FejBVcmF0ZFV3cHZLRlBUWG9wMnlNSzVhMnhUM0NMMG5wdjc0d0VYZE8wMVJ4dC04RTUzMzV1Rm9mMG5qdDE1UjY1aElPZEFpcHo4QTV6SVhNVDdmSjdoenRkR1F6RGFkLUg2c2o2RGZWY1NHOWJYZA?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Inflation Is Back: Why the S&P 500 Is Vulnerable - Trefis",
-      "published": "Thu, 24 Sep 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPd3FQWWlEX1oyMGdSU3BpWlE1cFdhM0tmMGdzZ2xGZDNRNDdtSi1mcGtBSDE3a25lYko5TDNFRW5XM1BwZUhzVE1UZVJ5dThuX0Z0VzFZQ2h4akM4N3hBNVg3SFY0QjQ1NXE0OG9MTjNGYzdxazRkSW5lNVFpWWc2S0hiS19pVk1IcUZfTlhmMjhZRU8xQkhuV2xXVWZlU2FoMnJYc041M25HUQ?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
+      "title": "The S&P 500 Is Expected to Rally 12% This Year - Goldman Sachs",
+      "published": "Fri, 09 Jan 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN3dVZDg0RlRZT0w3SlJBSExoNXkwejluTGk2ekd6MkVnNVRHQmx0REo2MVpybzRaMWY4M1VlclpfWllGbXM0V19hc2RCX0V5N2RiRXRKWU55eEp5ZE1hTUctOFlLTWhBS05kdk9NZjhJY3ZhbnBiQ2k0eXZjMFQ4cDB5bVVsblJWUnRscjNjbDZtdw?oc=5",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.4,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "The S&P 500 Just Had Its Biggest Reversal Since March 2020 - 24/7 Wall St.",
-      "published": "Fri, 20 Nov 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPN2E0WXNLQXRYNllYcXZiYk5lZE5CSkFBWjNFQzh5bWhkcXhQcERZUWg5cFpsUnZMdXVfY0lBZEFsU0c2cktiaGNtQUF0enFIc0F2MXNYX0EwYVhCaHFyVUtkTHlkdW1vYUdKc3h3MHJpUElEc0JldmRlTlMyVXh5N2s2RWNRaTNKdHBzYkF3YWdoa2FqT1o3RlZSdzExZ0x2SUFJ?oc=5",
-      "sentiment_score": 0.0,
+      "title": "After The Rate Cut: Investing Beyond U.S. Markets - J.P. Morgan",
+      "published": "Fri, 19 Sep 2025 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQTkdFLV9LUWdfdE5mYlN4UkxBNHUzZVRzYVFIcDFFSndJQ2NNT2FENnZBZk1LdG05dm1vYkJaQzV2YmNVeW9tbkNLZkJ3ZGVZdGVqTFNEQzVIczdzSVl5LW9kaUJnVjd2aE9UdXRJVE9SbjMzSVFRdGxacGVqa3hhQnVlMUFMRnZmaC16ZHV5T3NKWWZuUnlXTk9wcFY3dklnS2xvMGpnZ0pCU0t0TklfX01IcFAzZ2o1anBJZUFIQnZVX1k?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     }
