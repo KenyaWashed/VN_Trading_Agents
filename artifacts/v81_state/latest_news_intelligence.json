@@ -1,11 +1,11 @@
 {
-  "fetched_at_utc": "2026-11-29T08:56:10.734309+00:00",
+  "fetched_at_utc": "2026-11-29T13:33:38.812477+00:00",
   "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0497,
+  "global_msci_spy_sentiment": 0.1356,
   "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0433,
-  "rumor_traps_discounted": 0,
-  "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
+  "safe_haven_demand": 0.0483,
+  "rumor_traps_discounted": 1,
+  "news_regime_tone": "RISK_ON_SELECTIVE",
   "fetch_warnings": [],
   "top_headlines": [
     {
@@ -37,6 +37,26 @@
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "SharpLink CEO Expects Ethereum, Bitcoin Rally After Anthropic IPO, Points To 40% ETH Jump That Followed SpaceX Listing",
+      "published": "Sun, 29 Nov 2026 11:10:56 +0000",
+      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/sharp-link-ceo-expects-ethereum-bitcoin-rally-after-anthropic-ipo-points-to-40-eth-jump-that-followed-space-x-listing/cNR5dmAR9nk?.tsrc=rss",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Coinbase Says Client Assets Are Safe Amid 'Rumors' That AI Cracked Modern Encryption",
+      "published": "Sun, 29 Nov 2026 10:23:46 +0000",
+      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/coinbase-says-client-assets-are-safe-amid-rumors-that-ai-cracked-modern-encryption/cNR5POBR9nj?.tsrc=rss",
+      "sentiment_score": -0.15,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": true
     },
     {
       "source": "Yahoo_Macro_SPY_MSCI",
@@ -89,26 +109,6 @@
       "rumor_discounted": false
     },
     {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bitcoin Price Prediction: BTC Risks Dropping to $50K as Whales Capitulate",
-      "published": "Sat, 28 Nov 2026 18:04:44 +0000",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-price-prediction-btc-risks-180444756.html?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
-      "published": "Sat, 28 Nov 2026 17:01:02 +0000",
-      "link": "https://decrypt.co/384221/bank-of-japan-stablecoins-tokenized-finance-banking?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
       "title": "JPMorgan Says the Biggest Risk to Stocks in 2027 Is the Fed - Yahoo Finance",
@@ -141,49 +141,49 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Stock Market Today: Dow, S&P 500, Nasdaq Futures Fall as Traders Bet on December Fed Hike; Trump Tells Hu - Benzinga",
-      "published": "Wed, 25 Nov 2026 13:41:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxNMzFGWHF5OVhuNTdCU2FNeHdKNXdGWklxaXpGMVlDNUp0TVJLbHM4RGZ0aElBbnF6dVJRTVZ5cnFDZ3FRZWg1b3Y4cGNRcWM5MnBROFFkWjBfRThmSmtad0JjcW5HNFRLLXhRLUdCWlRNQ2Q2bU16QjB0Rmg5ejBFSjd5MW04S3M2a00zQzhYbGI0Tkd4Vk9wTXJTUGc5bUZnOHdxNjU3TUJmTnR6NURUbElnZF9pbVduYmNWdFZac0wyTnRVWmVWX2t2ZUVUYVQwWUpuTkdPMEprZ2dEWkxXQ0VCbUdVOEhHNm05bTJaQzRUYzBwWElDbDJocVRrU0czUTVSd1FhQk5sWDZhdkJIZWdtQV90Y0VUU29EZzJsOU9rZGdaQTVnVUFxZ05vdkk?oc=5",
-      "sentiment_score": 0.0,
+      "title": "S&P 500 Climbs Above 7,000 as Stocks Rally Broadens Beyond Tech - Bloomberg.com",
+      "published": "Wed, 28 Jan 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHZPWExnaHdES0RJYkUtM1hGdXI5Q3ZGb1NxWTR0eVVPU1dwNjhTU3JXVjJrVkdlYXhGbDIteDNab3NVVldpdWIyeG5OQXpIdE8xcEQxY0V4MjFQTkhnRDVqVWVDNmdNM0VQTFR5T0k4b2ZlRjZjTjlBRFJDcjVqazhrbEJnekJsa056a3JwMngwbjNNaFZ3SGw3aVp3cTF5WFRjUFVKREo2SkJzRy1zTWs3b3EzZ0NN?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Why the S&P 500 had its best month in over 5 years despite Middle East uncertainty - Chase Bank",
-      "published": "Wed, 06 May 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZ0V4WHY2Mm9HbnpKUFFLc0dTVVZYb3ZGNUdjcmdac21WeG9BLS1iYU1TRzdZVXBacDlkenYxY0lhN3QyaFFlaUlxZVk2bHZzTmdlOGkwcGhYRno5cmtNWm9jRXZKbTZNTnFJaW50THZfMGlQQTMxV2RZaDIxYU9yaUliS1lKeFNxLUFtcVpwSDRZREViZWlJWmRVVDRZMldXbjh3ekJhcEt4STNBRldBRm55T2cxbjl1NTI3X3JqNmJLUQ?oc=5",
-      "sentiment_score": 0.0,
+      "title": "Will The Fed Kill The S&P 500’s Relief Rally? - Trefis",
+      "published": "Tue, 16 Jun 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNeFJzWnV4WFhvcVV1cDAzcFpHTnN1NEpUcTNMbEpUcVZ2T016WkNKMkx4QW5FejBVcmF0ZFV3cHZLRlBUWG9wMnlNSzVhMnhUM0NMMG5wdjc0d0VYZE8wMVJ4dC04RTUzMzV1Rm9mMG5qdDE1UjY1aElPZEFpcHo4QTV6SVhNVDdmSjdoenRkR1F6RGFkLUg2c2o2RGZWY1NHOWJYZA?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 Performance After The FOMC Raises Interest Rates By 25 Bps Since 1990 (SPY) - Seeking Alpha",
-      "published": "Wed, 09 Sep 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOGtHQ19GR3U2NXJZSkdDZ0RXVGpuVHB2VDFqRHNRcTNzVFRmTjBGLUM1NHpCR0IwSndwMmRTbjVzVG95eUFlMUk2Ymw5MlJCbC1DZHdOTFc2Q285ZWxyemxSTnFBZi14WHh3bFVaUnRieXdFd1N5Q2F1bHd4Z2JvYUxIV1FtTUQybmhXOXE1bkpCUzdqcDNBZ3dyOEZIYjl4NUloYVpjNWN6MEZwZUY2YS1B?oc=5",
-      "sentiment_score": 0.0,
+      "title": "The S&P 500 Is Expected to Rally 12% This Year - Goldman Sachs",
+      "published": "Fri, 09 Jan 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN3dVZDg0RlRZT0w3SlJBSExoNXkwejluTGk2ekd6MkVnNVRHQmx0REo2MVpybzRaMWY4M1VlclpfWllGbXM0V19hc2RCX0V5N2RiRXRKWU55eEp5ZE1hTUctOFlLTWhBS05kdk9NZjhJY3ZhbnBiQ2k0eXZjMFQ4cDB5bVVsblJWUnRscjNjbDZtdw?oc=5",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.4,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "After The Rate Cut: Investing Beyond U.S. Markets - J.P. Morgan",
+      "published": "Fri, 19 Sep 2025 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQTkdFLV9LUWdfdE5mYlN4UkxBNHUzZVRzYVFIcDFFSndJQ2NNT2FENnZBZk1LdG05dm1vYkJaQzV2YmNVeW9tbkNLZkJ3ZGVZdGVqTFNEQzVIczdzSVl5LW9kaUJnVjd2aE9UdXRJVE9SbjMzSVFRdGxacGVqa3hhQnVlMUFMRnZmaC16ZHV5T3NKWWZuUnlXTk9wcFY3dklnS2xvMGpnZ0pCU0t0TklfX01IcFAzZ2o1anBJZUFIQnZVX1k?oc=5",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Inflation Is Back: Why the S&P 500 Is Vulnerable - Trefis",
-      "published": "Thu, 24 Sep 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPd3FQWWlEX1oyMGdSU3BpWlE1cFdhM0tmMGdzZ2xGZDNRNDdtSi1mcGtBSDE3a25lYko5TDNFRW5XM1BwZUhzVE1UZVJ5dThuX0Z0VzFZQ2h4akM4N3hBNVg3SFY0QjQ1NXE0OG9MTjNGYzdxazRkSW5lNVFpWWc2S0hiS19pVk1IcUZfTlhmMjhZRU8xQkhuV2xXVWZlU2FoMnJYc041M25HUQ?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "The S&P 500 Just Had Its Biggest Reversal Since March 2020 - 24/7 Wall St.",
-      "published": "Fri, 20 Nov 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPN2E0WXNLQXRYNllYcXZiYk5lZE5CSkFBWjNFQzh5bWhkcXhQcERZUWg5cFpsUnZMdXVfY0lBZEFsU0c2cktiaGNtQUF0enFIc0F2MXNYX0EwYVhCaHFyVUtkTHlkdW1vYUdKc3h3MHJpUElEc0JldmRlTlMyVXh5N2s2RWNRaTNKdHBzYkF3YWdoa2FqT1o3RlZSdzExZ0x2SUFJ?oc=5",
+      "title": "Stock market after midterm elections: What S&P 500 history shows - CNBC",
+      "published": "Mon, 02 Nov 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZDV6NFVqYi14Um96RGV0c1dLZVhhMC1KQVVVUVNscnotVDFUWWJyVnVNWHhZUU1VZVhaZUJFQ19ONTRRVE9lUUJoMFB3d0ZrU19jaWZZZnlZUTM0TTl1NlF5d0ZzbzlmYjdLSjdQQVU4UlBLTk81Y2Q1WFFaODdPXzEtOXp5dF8zX0psTTJoeWNNQdIBlwFBVV95cUxNUVY5akw2aDVVZGhIOEhhZ1MwNTVZX0ZqSTdaeDdFVEV2OFQ1c0VUWGFkaHNtbWFTMElkMktPX3BuLTJPUXJuZVlqNEFtcFpsY2Q1clZ6Sk5sSFVXSmxqSGc5ekRxR2w5aDVIMU1hdW83X2YzWXB4dVkzOXNObkxqR0trSnQxU1A5dGRId2NRd0pnM0hmYXRV?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false

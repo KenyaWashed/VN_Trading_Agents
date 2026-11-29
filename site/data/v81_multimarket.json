@@ -1,14 +1,14 @@
 {
-  "updated_at_utc": "2026-11-29T13:27:18.721464+00:00",
+  "updated_at_utc": "2026-11-29T13:33:43.209430+00:00",
   "production_version": "v8.1",
   "research_version": "v9.0",
   "as_of_date": "2026-11-27",
-  "sha256_seal": "0f1aaffdaf6b89e9049047cd8e84e15a54656e85665c5153bd891fa9b41aa5da",
+  "sha256_seal": "c75287666619616b4fedbc04a56f4693809fdde6344fd77c052f49194ec51ca3",
   "is_synthetic": false,
   "cpcv_pbo": 0.1333,
   "pbo_gate_passed": true,
   "news_intelligence": {
-    "fetched_at_utc": "2026-11-29T13:26:58.172451+00:00",
+    "fetched_at_utc": "2026-11-29T13:33:38.812477+00:00",
     "headlines_count": 30,
     "global_msci_spy_sentiment": 0.1356,
     "vietnam_macro_sentiment": 0.0,
@@ -412,7 +412,7 @@
       "stage": "v9_omni_candidate",
       "pool_skills": {
         "US_MACRO_MSCI": 0.0852,
-        "SAFE_HAVEN_MACRO": 0.0418,
+        "SAFE_HAVEN_MACRO": 0.0419,
         "CRYPTO_SPOT_24_7": -1.031,
         "VN_HOSE_ODD_LOT": 0.0088
       },
@@ -431,7 +431,7 @@
     },
     "10000000": {
       "initial_capital_vnd": 10000000.0,
-      "final_nav_vnd": 13994787.0,
+      "final_nav_vnd": 13994786.0,
       "total_return_pct": 39.95,
       "ann_return_pct": 4.48,
       "net_sharpe": 0.892,
@@ -487,7 +487,7 @@
     },
     "1000000000": {
       "initial_capital_vnd": 1000000000.0,
-      "final_nav_vnd": 1427491418.0,
+      "final_nav_vnd": 1427493303.0,
       "total_return_pct": 42.75,
       "ann_return_pct": 4.75,
       "net_sharpe": 0.92,
@@ -632,7 +632,7 @@
       "position_win_rate_pct": 84.89,
       "total_exits": 1516,
       "positions_closed": 642,
-      "final_nav_vnd": 142207.0,
+      "final_nav_vnd": 142208.0,
       "monthly_mean_ret_pct": 0.4
     },
     {
@@ -670,7 +670,7 @@
       "position_win_rate_pct": 76.28,
       "total_exits": 1540,
       "positions_closed": 999,
-      "final_nav_vnd": 131761.0,
+      "final_nav_vnd": 131759.0,
       "monthly_mean_ret_pct": 0.3
     },
     {
@@ -691,7 +691,7 @@
       "position_win_rate_pct": 75.0,
       "total_exits": 416,
       "positions_closed": 200,
-      "final_nav_vnd": 113094.0,
+      "final_nav_vnd": 113095.0,
       "monthly_mean_ret_pct": 0.16
     },
     {
@@ -712,7 +712,7 @@
       "position_win_rate_pct": 62.12,
       "total_exits": 1022,
       "positions_closed": 726,
-      "final_nav_vnd": 139435.0,
+      "final_nav_vnd": 139434.0,
       "monthly_mean_ret_pct": 1.17
     },
     {
@@ -746,7 +746,7 @@
         "AdversarialControlRejected"
       ],
       "median_cpcv_oos_sharpe": 0.369,
-      "total_return_pct": 100.86,
+      "total_return_pct": 100.87,
       "ann_return_pct": 9.51,
       "net_sharpe": 0.481,
       "max_drawdown_pct": -55.32,
@@ -754,7 +754,7 @@
       "position_win_rate_pct": 66.76,
       "total_exits": 2612,
       "positions_closed": 1736,
-      "final_nav_vnd": 200864.0,
+      "final_nav_vnd": 200866.0,
       "monthly_mean_ret_pct": 1.27
     },
     {
@@ -848,7 +848,7 @@
       "split": 7,
       "best_is_genome": "v9_omni_unrouted_equal_pool",
       "best_is_score": 0.398,
-      "winner_oos_sharpe": 2.069,
+      "winner_oos_sharpe": 2.07,
       "winner_oos_rel_rank": 0.7273
     },
     {
@@ -927,7 +927,7 @@
     },
     {
       "date": "2019-07-11",
-      "nav_vnd": 101161.36,
+      "nav_vnd": 101161.37,
       "cash_vnd": 68690.45,
       "drawdown": -0.00343,
       "cppi_mult": 0.9209,
@@ -943,8 +943,8 @@
     },
     {
       "date": "2019-07-23",
-      "nav_vnd": 101216.62,
-      "cash_vnd": 94863.73,
+      "nav_vnd": 101216.63,
+      "cash_vnd": 94863.74,
       "drawdown": -0.00289,
       "cppi_mult": 0.9332,
       "open_positions": 1
@@ -959,16 +959,16 @@
     },
     {
       "date": "2019-08-02",
-      "nav_vnd": 101393.82,
-      "cash_vnd": 25096.8,
+      "nav_vnd": 101393.83,
+      "cash_vnd": 25096.81,
       "drawdown": -0.00626,
       "cppi_mult": 0.8582,
       "open_positions": 3
     },
     {
       "date": "2019-08-08",
-      "nav_vnd": 99818.88,
-      "cash_vnd": 99818.88,
+      "nav_vnd": 99818.87,
+      "cash_vnd": 99818.87,
       "drawdown": -0.02169,
       "cppi_mult": 0.5547,
       "open_positions": 0
@@ -992,7 +992,7 @@
     {
       "date": "2019-08-26",
       "nav_vnd": 100174.01,
-      "cash_vnd": 77252.16,
+      "cash_vnd": 77252.17,
       "drawdown": -0.01821,
       "cppi_mult": 0.6174,
       "open_positions": 2
@@ -1023,88 +1023,88 @@
     },
     {
       "date": "2019-09-17",
-      "nav_vnd": 102585.57,
-      "cash_vnd": 85993.88,
+      "nav_vnd": 102585.58,
+      "cash_vnd": 85993.89,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2019-09-23",
-      "nav_vnd": 101787.69,
-      "cash_vnd": 48573.6,
+      "nav_vnd": 101787.7,
+      "cash_vnd": 48573.52,
       "drawdown": -0.00817,
       "cppi_mult": 0.817,
       "open_positions": 3
     },
     {
       "date": "2019-09-27",
-      "nav_vnd": 100915.32,
-      "cash_vnd": 45782.47,
+      "nav_vnd": 100915.36,
+      "cash_vnd": 45782.5,
       "drawdown": -0.01667,
       "cppi_mult": 0.6462,
       "open_positions": 3
     },
     {
       "date": "2019-10-03",
-      "nav_vnd": 98853.69,
-      "cash_vnd": 86052.52,
+      "nav_vnd": 98853.71,
+      "cash_vnd": 86052.54,
       "drawdown": -0.03676,
       "cppi_mult": 0.3221,
       "open_positions": 1
     },
     {
       "date": "2019-10-09",
-      "nav_vnd": 99338.4,
-      "cash_vnd": 99338.4,
+      "nav_vnd": 99338.41,
+      "cash_vnd": 99338.41,
       "drawdown": -0.03204,
       "cppi_mult": 0.3882,
       "open_positions": 0
     },
     {
       "date": "2019-10-15",
-      "nav_vnd": 99299.7,
-      "cash_vnd": 85860.47,
+      "nav_vnd": 99299.71,
+      "cash_vnd": 85860.49,
       "drawdown": -0.03241,
       "cppi_mult": 0.3827,
       "open_positions": 1
     },
     {
       "date": "2019-10-21",
-      "nav_vnd": 99317.03,
-      "cash_vnd": 85860.47,
+      "nav_vnd": 99317.04,
+      "cash_vnd": 85860.49,
       "drawdown": -0.03225,
       "cppi_mult": 0.3852,
       "open_positions": 1
     },
     {
       "date": "2019-10-25",
-      "nav_vnd": 99569.3,
-      "cash_vnd": 99569.3,
+      "nav_vnd": 99569.31,
+      "cash_vnd": 99569.31,
       "drawdown": -0.02979,
       "cppi_mult": 0.4219,
       "open_positions": 0
     },
     {
       "date": "2019-10-31",
-      "nav_vnd": 99764.88,
-      "cash_vnd": 95953.79,
+      "nav_vnd": 99764.9,
+      "cash_vnd": 95953.8,
       "drawdown": -0.02788,
       "cppi_mult": 0.4516,
       "open_positions": 1
     },
     {
       "date": "2019-11-06",
-      "nav_vnd": 99767.22,
-      "cash_vnd": 99767.22,
+      "nav_vnd": 99767.23,
+      "cash_vnd": 99767.23,
       "drawdown": -0.02786,
       "cppi_mult": 0.4519,
       "open_positions": 0
     },
     {
       "date": "2019-11-12",
-      "nav_vnd": 99127.4,
-      "cash_vnd": 60448.85,
+      "nav_vnd": 99127.41,
+      "cash_vnd": 60448.01,
       "drawdown": -0.03409,
       "cppi_mult": 0.3587,
       "open_positions": 3
@@ -1112,7 +1112,7 @@
     {
       "date": "2019-11-18",
       "nav_vnd": 98768.72,
-      "cash_vnd": 63760.46,
+      "cash_vnd": 63759.62,
       "drawdown": -0.03759,
       "cppi_mult": 0.3111,
       "open_positions": 3
@@ -1120,63 +1120,63 @@
     {
       "date": "2019-11-22",
       "nav_vnd": 99316.06,
-      "cash_vnd": 64238.42,
+      "cash_vnd": 64237.58,
       "drawdown": -0.03226,
       "cppi_mult": 0.3851,
       "open_positions": 3
     },
     {
       "date": "2019-11-28",
-      "nav_vnd": 99990.03,
-      "cash_vnd": 73856.14,
+      "nav_vnd": 99990.05,
+      "cash_vnd": 73855.3,
       "drawdown": -0.02569,
       "cppi_mult": 0.4869,
       "open_positions": 2
     },
     {
       "date": "2019-12-04",
-      "nav_vnd": 99091.7,
-      "cash_vnd": 99091.7,
+      "nav_vnd": 99091.69,
+      "cash_vnd": 99091.69,
       "drawdown": -0.03444,
       "cppi_mult": 0.3538,
       "open_positions": 0
     },
     {
       "date": "2019-12-10",
-      "nav_vnd": 99091.7,
-      "cash_vnd": 99091.7,
+      "nav_vnd": 99091.69,
+      "cash_vnd": 99091.69,
       "drawdown": -0.03444,
       "cppi_mult": 0.3538,
       "open_positions": 0
     },
     {
       "date": "2019-12-16",
-      "nav_vnd": 99180.38,
-      "cash_vnd": 99180.38,
+      "nav_vnd": 99180.37,
+      "cash_vnd": 99180.37,
       "drawdown": -0.03358,
       "cppi_mult": 0.366,
       "open_positions": 0
     },
     {
       "date": "2019-12-20",
-      "nav_vnd": 99253.43,
-      "cash_vnd": 99253.43,
+      "nav_vnd": 99253.42,
+      "cash_vnd": 99253.42,
       "drawdown": -0.03287,
       "cppi_mult": 0.3762,
       "open_positions": 0
     },
     {
       "date": "2019-12-26",
-      "nav_vnd": 99253.43,
-      "cash_vnd": 99253.43,
+      "nav_vnd": 99253.42,
+      "cash_vnd": 99253.42,
       "drawdown": -0.03287,
       "cppi_mult": 0.3762,
       "open_positions": 0
     },
     {
       "date": "2020-01-01",
-      "nav_vnd": 99323.77,
-      "cash_vnd": 77750.5,
+      "nav_vnd": 99323.76,
+      "cash_vnd": 77750.49,
       "drawdown": -0.03218,
       "cppi_mult": 0.3861,
       "open_positions": 2
@@ -1207,16 +1207,16 @@
     },
     {
       "date": "2020-01-23",
-      "nav_vnd": 99777.43,
-      "cash_vnd": 99777.43,
+      "nav_vnd": 99777.42,
+      "cash_vnd": 99777.42,
       "drawdown": -0.02776,
       "cppi_mult": 0.4535,
       "open_positions": 0
     },
     {
       "date": "2020-01-29",
-      "nav_vnd": 100459.34,
-      "cash_vnd": 48951.54,
+      "nav_vnd": 100459.33,
+      "cash_vnd": 48951.53,
       "drawdown": -0.02112,
       "cppi_mult": 0.5649,
       "open_positions": 3
@@ -1231,472 +1231,472 @@
     },
     {
       "date": "2020-02-10",
-      "nav_vnd": 101208.0,
-      "cash_vnd": 101208.0,
+      "nav_vnd": 101207.99,
+      "cash_vnd": 101207.99,
       "drawdown": -0.01382,
       "cppi_mult": 0.7013,
       "open_positions": 0
     },
     {
       "date": "2020-02-14",
-      "nav_vnd": 101208.0,
-      "cash_vnd": 101208.0,
+      "nav_vnd": 101207.99,
+      "cash_vnd": 101207.99,
       "drawdown": -0.01382,
       "cppi_mult": 0.7013,
       "open_positions": 0
     },
     {
       "date": "2020-02-20",
-      "nav_vnd": 101208.0,
-      "cash_vnd": 101208.0,
+      "nav_vnd": 101207.99,
+      "cash_vnd": 101207.99,
       "drawdown": -0.01382,
       "cppi_mult": 0.7013,
       "open_positions": 0
     },
     {
       "date": "2020-02-26",
-      "nav_vnd": 100254.05,
-      "cash_vnd": 41709.03,
+      "nav_vnd": 100254.04,
+      "cash_vnd": 41709.01,
       "drawdown": -0.02312,
       "cppi_mult": 0.5301,
       "open_positions": 3
     },
     {
       "date": "2020-03-03",
-      "nav_vnd": 97351.29,
-      "cash_vnd": 97351.29,
+      "nav_vnd": 97351.28,
+      "cash_vnd": 97351.28,
       "drawdown": -0.0514,
       "cppi_mult": 0.1563,
       "open_positions": 0
     },
     {
       "date": "2020-03-09",
-      "nav_vnd": 97351.29,
-      "cash_vnd": 97351.29,
+      "nav_vnd": 97351.28,
+      "cash_vnd": 97351.28,
       "drawdown": -0.0514,
       "cppi_mult": 0.1563,
       "open_positions": 0
     },
     {
       "date": "2020-03-13",
-      "nav_vnd": 97176.9,
-      "cash_vnd": 94164.75,
+      "nav_vnd": 97176.89,
+      "cash_vnd": 94164.74,
       "drawdown": -0.0531,
-      "cppi_mult": 0.1409,
+      "cppi_mult": 0.1408,
       "open_positions": 1
     },
     {
       "date": "2020-03-19",
-      "nav_vnd": 97055.78,
-      "cash_vnd": 97055.78,
+      "nav_vnd": 97055.77,
+      "cash_vnd": 97055.77,
       "drawdown": -0.05428,
       "cppi_mult": 0.1306,
       "open_positions": 0
     },
     {
       "date": "2020-03-25",
-      "nav_vnd": 97055.78,
-      "cash_vnd": 97055.78,
+      "nav_vnd": 97055.77,
+      "cash_vnd": 97055.77,
       "drawdown": -0.05428,
       "cppi_mult": 0.1306,
       "open_positions": 0
     },
     {
       "date": "2020-03-31",
-      "nav_vnd": 97055.78,
-      "cash_vnd": 97055.78,
+      "nav_vnd": 97055.77,
+      "cash_vnd": 97055.77,
       "drawdown": -0.05428,
       "cppi_mult": 0.1306,
       "open_positions": 0
     },
     {
       "date": "2020-04-06",
-      "nav_vnd": 97055.78,
-      "cash_vnd": 97055.78,
+      "nav_vnd": 97055.77,
+      "cash_vnd": 97055.77,
       "drawdown": -0.05428,
       "cppi_mult": 0.1306,
       "open_positions": 0
     },
     {
       "date": "2020-04-10",
-      "nav_vnd": 97055.78,
-      "cash_vnd": 97055.78,
+      "nav_vnd": 97055.77,
+      "cash_vnd": 97055.77,
       "drawdown": -0.05428,
       "cppi_mult": 0.1306,
       "open_positions": 0
     },
     {
       "date": "2020-04-16",
-      "nav_vnd": 97055.78,
-      "cash_vnd": 97055.78,
+      "nav_vnd": 97055.77,
+      "cash_vnd": 97055.77,
       "drawdown": -0.05428,
       "cppi_mult": 0.1306,
       "open_positions": 0
     },
     {
       "date": "2020-04-22",
-      "nav_vnd": 97187.37,
-      "cash_vnd": 97187.37,
+      "nav_vnd": 97187.35,
+      "cash_vnd": 97187.35,
       "drawdown": -0.053,
       "cppi_mult": 0.1418,
       "open_positions": 0
     },
     {
       "date": "2020-04-28",
-      "nav_vnd": 97187.37,
-      "cash_vnd": 97187.37,
+      "nav_vnd": 97187.35,
+      "cash_vnd": 97187.35,
       "drawdown": -0.053,
       "cppi_mult": 0.1418,
       "open_positions": 0
     },
     {
       "date": "2020-05-04",
-      "nav_vnd": 97237.19,
-      "cash_vnd": 94571.45,
+      "nav_vnd": 97237.18,
+      "cash_vnd": 94571.44,
       "drawdown": -0.05251,
       "cppi_mult": 0.1461,
       "open_positions": 1
     },
     {
       "date": "2020-05-08",
-      "nav_vnd": 97280.35,
-      "cash_vnd": 97280.35,
+      "nav_vnd": 97280.34,
+      "cash_vnd": 97280.34,
       "drawdown": -0.05209,
       "cppi_mult": 0.1499,
       "open_positions": 0
     },
     {
       "date": "2020-05-14",
-      "nav_vnd": 97280.35,
-      "cash_vnd": 97280.35,
+      "nav_vnd": 97280.34,
+      "cash_vnd": 97280.34,
       "drawdown": -0.05209,
       "cppi_mult": 0.1499,
       "open_positions": 0
     },
     {
       "date": "2020-05-20",
-      "nav_vnd": 97280.35,
-      "cash_vnd": 97280.35,
+      "nav_vnd": 97280.34,
+      "cash_vnd": 97280.34,
       "drawdown": -0.05209,
       "cppi_mult": 0.1499,
       "open_positions": 0
     },
     {
       "date": "2020-05-26",
-      "nav_vnd": 97255.96,
-      "cash_vnd": 94441.4,
+      "nav_vnd": 97255.95,
+      "cash_vnd": 94441.38,
       "drawdown": -0.05233,
       "cppi_mult": 0.1477,
       "open_positions": 2
     },
     {
       "date": "2020-06-01",
-      "nav_vnd": 97533.3,
-      "cash_vnd": 97533.3,
+      "nav_vnd": 97533.28,
+      "cash_vnd": 97533.28,
       "drawdown": -0.04963,
       "cppi_mult": 0.1732,
       "open_positions": 0
     },
     {
       "date": "2020-06-05",
-      "nav_vnd": 97694.35,
-      "cash_vnd": 97213.34,
+      "nav_vnd": 97694.34,
+      "cash_vnd": 97213.32,
       "drawdown": -0.04806,
       "cppi_mult": 0.1889,
       "open_positions": 1
     },
     {
       "date": "2020-06-11",
-      "nav_vnd": 97694.42,
-      "cash_vnd": 97694.42,
+      "nav_vnd": 97694.4,
+      "cash_vnd": 97694.4,
       "drawdown": -0.04806,
       "cppi_mult": 0.1889,
       "open_positions": 0
     },
     {
       "date": "2020-06-17",
-      "nav_vnd": 97694.42,
-      "cash_vnd": 97694.42,
+      "nav_vnd": 97694.4,
+      "cash_vnd": 97694.4,
       "drawdown": -0.04806,
       "cppi_mult": 0.1889,
       "open_positions": 0
     },
     {
       "date": "2020-06-23",
-      "nav_vnd": 97694.42,
-      "cash_vnd": 97694.42,
+      "nav_vnd": 97694.4,
+      "cash_vnd": 97694.4,
       "drawdown": -0.04806,
       "cppi_mult": 0.1889,
       "open_positions": 0
     },
     {
       "date": "2020-06-29",
-      "nav_vnd": 97743.26,
-      "cash_vnd": 97743.26,
+      "nav_vnd": 97743.24,
+      "cash_vnd": 97743.24,
       "drawdown": -0.04758,
       "cppi_mult": 0.1938,
       "open_positions": 0
     },
     {
       "date": "2020-07-03",
-      "nav_vnd": 97743.26,
-      "cash_vnd": 97743.26,
+      "nav_vnd": 97743.24,
+      "cash_vnd": 97743.24,
       "drawdown": -0.04758,
       "cppi_mult": 0.1938,
       "open_positions": 0
     },
     {
       "date": "2020-07-09",
-      "nav_vnd": 97743.26,
-      "cash_vnd": 97743.26,
+      "nav_vnd": 97743.24,
+      "cash_vnd": 97743.24,
       "drawdown": -0.04758,
       "cppi_mult": 0.1938,
       "open_positions": 0
     },
     {
       "date": "2020-07-15",
-      "nav_vnd": 97848.98,
-      "cash_vnd": 97848.98,
+      "nav_vnd": 97848.96,
+      "cash_vnd": 97848.96,
       "drawdown": -0.04655,
       "cppi_mult": 0.2046,
       "open_positions": 0
     },
     {
       "date": "2020-07-21",
-      "nav_vnd": 97935.82,
-      "cash_vnd": 97935.82,
+      "nav_vnd": 97935.8,
+      "cash_vnd": 97935.8,
       "drawdown": -0.0457,
       "cppi_mult": 0.2137,
       "open_positions": 0
     },
     {
       "date": "2020-07-27",
-      "nav_vnd": 98212.45,
-      "cash_vnd": 89190.44,
+      "nav_vnd": 98212.44,
+      "cash_vnd": 89190.43,
       "drawdown": -0.04301,
       "cppi_mult": 0.244,
       "open_positions": 3
     },
     {
       "date": "2020-07-31",
-      "nav_vnd": 98195.68,
-      "cash_vnd": 98195.68,
+      "nav_vnd": 98195.67,
+      "cash_vnd": 98195.67,
       "drawdown": -0.04317,
       "cppi_mult": 0.2422,
       "open_positions": 0
     },
     {
       "date": "2020-08-06",
-      "nav_vnd": 98301.62,
-      "cash_vnd": 98301.62,
+      "nav_vnd": 98301.61,
+      "cash_vnd": 98301.61,
       "drawdown": -0.04214,
-      "cppi_mult": 0.2543,
+      "cppi_mult": 0.2542,
       "open_positions": 0
     },
     {
       "date": "2020-08-12",
-      "nav_vnd": 98460.68,
-      "cash_vnd": 94843.02,
+      "nav_vnd": 98460.67,
+      "cash_vnd": 94843.01,
       "drawdown": -0.04059,
       "cppi_mult": 0.273,
       "open_positions": 2
     },
     {
       "date": "2020-08-18",
-      "nav_vnd": 98600.26,
-      "cash_vnd": 98208.32,
+      "nav_vnd": 98600.25,
+      "cash_vnd": 98208.31,
       "drawdown": -0.03923,
       "cppi_mult": 0.2899,
       "open_positions": 1
     },
     {
       "date": "2020-08-24",
-      "nav_vnd": 98792.65,
-      "cash_vnd": 88691.11,
+      "nav_vnd": 98792.64,
+      "cash_vnd": 88691.1,
       "drawdown": -0.03736,
       "cppi_mult": 0.3142,
       "open_positions": 2
     },
     {
       "date": "2020-08-28",
-      "nav_vnd": 98920.96,
-      "cash_vnd": 96608.2,
+      "nav_vnd": 98920.95,
+      "cash_vnd": 96608.18,
       "drawdown": -0.03611,
       "cppi_mult": 0.3309,
       "open_positions": 1
     },
     {
       "date": "2020-09-03",
-      "nav_vnd": 98549.4,
-      "cash_vnd": 98549.4,
+      "nav_vnd": 98549.39,
+      "cash_vnd": 98549.39,
       "drawdown": -0.03973,
       "cppi_mult": 0.2837,
       "open_positions": 0
     },
     {
       "date": "2020-09-09",
-      "nav_vnd": 98635.5,
-      "cash_vnd": 98635.5,
+      "nav_vnd": 98635.48,
+      "cash_vnd": 98635.48,
       "drawdown": -0.03889,
       "cppi_mult": 0.2943,
       "open_positions": 0
     },
     {
       "date": "2020-09-15",
-      "nav_vnd": 98635.5,
-      "cash_vnd": 98635.5,
+      "nav_vnd": 98635.48,
+      "cash_vnd": 98635.48,
       "drawdown": -0.03889,
       "cppi_mult": 0.2943,
       "open_positions": 0
     },
     {
       "date": "2020-09-21",
-      "nav_vnd": 98530.03,
-      "cash_vnd": 89363.88,
+      "nav_vnd": 98530.02,
+      "cash_vnd": 89363.87,
       "drawdown": -0.03991,
       "cppi_mult": 0.2813,
       "open_positions": 3
     },
     {
       "date": "2020-09-25",
-      "nav_vnd": 98487.95,
-      "cash_vnd": 80140.97,
+      "nav_vnd": 98487.93,
+      "cash_vnd": 80140.96,
       "drawdown": -0.04032,
       "cppi_mult": 0.2762,
       "open_positions": 3
     },
     {
       "date": "2020-10-01",
-      "nav_vnd": 98856.41,
-      "cash_vnd": 89867.3,
+      "nav_vnd": 98856.4,
+      "cash_vnd": 89867.29,
       "drawdown": -0.03673,
       "cppi_mult": 0.3224,
       "open_positions": 1
     },
     {
       "date": "2020-10-07",
-      "nav_vnd": 98959.34,
-      "cash_vnd": 92264.36,
+      "nav_vnd": 98959.32,
+      "cash_vnd": 92264.35,
       "drawdown": -0.03573,
       "cppi_mult": 0.336,
       "open_positions": 1
     },
     {
       "date": "2020-10-13",
-      "nav_vnd": 99098.98,
-      "cash_vnd": 99098.98,
+      "nav_vnd": 99098.97,
+      "cash_vnd": 99098.97,
       "drawdown": -0.03437,
       "cppi_mult": 0.3548,
       "open_positions": 0
     },
     {
       "date": "2020-10-19",
-      "nav_vnd": 98964.07,
-      "cash_vnd": 85878.83,
+      "nav_vnd": 98964.06,
+      "cash_vnd": 85878.82,
       "drawdown": -0.03569,
       "cppi_mult": 0.3366,
       "open_positions": 3
     },
     {
       "date": "2020-10-23",
-      "nav_vnd": 98978.4,
-      "cash_vnd": 85878.83,
+      "nav_vnd": 98978.39,
+      "cash_vnd": 85878.82,
       "drawdown": -0.03555,
       "cppi_mult": 0.3385,
       "open_positions": 3
     },
     {
       "date": "2020-10-29",
-      "nav_vnd": 98666.03,
-      "cash_vnd": 85878.83,
+      "nav_vnd": 98666.02,
+      "cash_vnd": 85878.82,
       "drawdown": -0.03859,
       "cppi_mult": 0.2981,
       "open_positions": 3
     },
     {
       "date": "2020-11-04",
-      "nav_vnd": 99073.12,
-      "cash_vnd": 89665.5,
+      "nav_vnd": 99073.1,
+      "cash_vnd": 89665.49,
       "drawdown": -0.03462,
       "cppi_mult": 0.3513,
       "open_positions": 2
     },
     {
       "date": "2020-11-10",
-      "nav_vnd": 99344.43,
-      "cash_vnd": 99344.43,
+      "nav_vnd": 99344.42,
+      "cash_vnd": 99344.42,
       "drawdown": -0.03198,
       "cppi_mult": 0.3891,
       "open_positions": 0
     },
     {
       "date": "2020-11-16",
-      "nav_vnd": 99415.66,
-      "cash_vnd": 99415.66,
+      "nav_vnd": 99415.65,
+      "cash_vnd": 99415.65,
       "drawdown": -0.03128,
       "cppi_mult": 0.3994,
       "open_positions": 0
     },
     {
       "date": "2020-11-20",
-      "nav_vnd": 99460.57,
-      "cash_vnd": 85705.32,
+      "nav_vnd": 99460.56,
+      "cash_vnd": 85705.31,
       "drawdown": -0.03085,
       "cppi_mult": 0.4059,
       "open_positions": 2
     },
     {
       "date": "2020-11-26",
-      "nav_vnd": 99522.15,
-      "cash_vnd": 77868.58,
+      "nav_vnd": 99522.14,
+      "cash_vnd": 77868.57,
       "drawdown": -0.03025,
       "cppi_mult": 0.4149,
       "open_positions": 3
     },
     {
       "date": "2020-12-02",
-      "nav_vnd": 100178.19,
-      "cash_vnd": 100178.19,
+      "nav_vnd": 100178.18,
+      "cash_vnd": 100178.18,
       "drawdown": -0.02385,
       "cppi_mult": 0.5175,
       "open_positions": 0
     },
     {
       "date": "2020-12-08",
-      "nav_vnd": 100178.19,
-      "cash_vnd": 100178.19,
+      "nav_vnd": 100178.18,
+      "cash_vnd": 100178.18,
       "drawdown": -0.02385,
       "cppi_mult": 0.5175,
       "open_positions": 0
     },
     {
       "date": "2020-12-14",
-      "nav_vnd": 101122.81,
-      "cash_vnd": 71880.8,
+      "nav_vnd": 101122.8,
+      "cash_vnd": 71880.79,
       "drawdown": -0.01465,
       "cppi_mult": 0.685,
       "open_positions": 3
     },
     {
       "date": "2020-12-18",
-      "nav_vnd": 101198.61,
-      "cash_vnd": 93024.95,
+      "nav_vnd": 101198.6,
+      "cash_vnd": 93024.94,
       "drawdown": -0.01391,
       "cppi_mult": 0.6995,
       "open_positions": 1
     },
     {
       "date": "2020-12-24",
-      "nav_vnd": 101838.49,
-      "cash_vnd": 74647.03,
+      "nav_vnd": 101838.48,
+      "cash_vnd": 74647.02,
       "drawdown": -0.00768,
       "cppi_mult": 0.8275,
       "open_positions": 2
     },
     {
       "date": "2020-12-30",
-      "nav_vnd": 102385.96,
-      "cash_vnd": 102385.96,
+      "nav_vnd": 102385.95,
+      "cash_vnd": 102385.95,
       "drawdown": -0.00234,
       "cppi_mult": 0.9457,
       "open_positions": 0
@@ -1704,15 +1704,15 @@
     {
       "date": "2021-01-05",
       "nav_vnd": 102482.6,
-      "cash_vnd": 84825.19,
+      "cash_vnd": 84825.18,
       "drawdown": -0.0014,
       "cppi_mult": 0.9673,
       "open_positions": 1
     },
     {
       "date": "2021-01-11",
-      "nav_vnd": 102411.38,
-      "cash_vnd": 68546.9,
+      "nav_vnd": 102411.37,
+      "cash_vnd": 68546.89,
       "drawdown": -0.00211,
       "cppi_mult": 0.9509,
       "open_positions": 2
@@ -1720,46 +1720,46 @@
     {
       "date": "2021-01-15",
       "nav_vnd": 102559.08,
-      "cash_vnd": 64555.51,
+      "cash_vnd": 64555.8,
       "drawdown": -0.00712,
       "cppi_mult": 0.8394,
       "open_positions": 3
     },
     {
       "date": "2021-01-21",
-      "nav_vnd": 103831.63,
-      "cash_vnd": 91583.28,
+      "nav_vnd": 103831.62,
+      "cash_vnd": 91583.26,
       "drawdown": -0.00155,
       "cppi_mult": 0.9639,
       "open_positions": 1
     },
     {
       "date": "2021-01-27",
-      "nav_vnd": 104109.29,
-      "cash_vnd": 92477.88,
+      "nav_vnd": 104109.28,
+      "cash_vnd": 92477.87,
       "drawdown": -0.00618,
       "cppi_mult": 0.86,
       "open_positions": 1
     },
     {
       "date": "2021-02-02",
-      "nav_vnd": 104665.94,
-      "cash_vnd": 104665.94,
+      "nav_vnd": 104665.93,
+      "cash_vnd": 104665.93,
       "drawdown": -0.00086,
       "cppi_mult": 0.9798,
       "open_positions": 0
     },
     {
       "date": "2021-02-08",
-      "nav_vnd": 104665.94,
-      "cash_vnd": 104665.94,
+      "nav_vnd": 104665.93,
+      "cash_vnd": 104665.93,
       "drawdown": -0.00086,
       "cppi_mult": 0.9798,
       "open_positions": 0
     },
     {
       "date": "2021-02-12",
-      "nav_vnd": 104992.35,
+      "nav_vnd": 104992.34,
       "cash_vnd": 92890.74,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
@@ -1767,8 +1767,8 @@
     },
     {
       "date": "2021-02-18",
-      "nav_vnd": 104539.0,
-      "cash_vnd": 92943.37,
+      "nav_vnd": 104538.99,
+      "cash_vnd": 92943.36,
       "drawdown": -0.00432,
       "cppi_mult": 0.901,
       "open_positions": 1
@@ -1783,7 +1783,7 @@
     },
     {
       "date": "2021-03-02",
-      "nav_vnd": 104380.5,
+      "nav_vnd": 104380.49,
       "cash_vnd": 78035.42,
       "drawdown": -0.00583,
       "cppi_mult": 0.8676,
@@ -1791,3000 +1791,3000 @@
     },
     {
       "date": "2021-03-08",
-      "nav_vnd": 103311.29,
-      "cash_vnd": 80523.83,
+      "nav_vnd": 103311.28,
+      "cash_vnd": 80523.82,
       "drawdown": -0.01601,
       "cppi_mult": 0.6587,
       "open_positions": 2
     },
     {
       "date": "2021-03-12",
-      "nav_vnd": 104073.99,
-      "cash_vnd": 104073.99,
+      "nav_vnd": 104073.98,
+      "cash_vnd": 104073.98,
       "drawdown": -0.00875,
       "cppi_mult": 0.8048,
       "open_positions": 0
     },
     {
       "date": "2021-03-18",
-      "nav_vnd": 104338.25,
-      "cash_vnd": 104338.25,
+      "nav_vnd": 104338.24,
+      "cash_vnd": 104338.24,
       "drawdown": -0.00623,
       "cppi_mult": 0.8588,
       "open_positions": 0
     },
     {
       "date": "2021-03-24",
-      "nav_vnd": 104502.79,
-      "cash_vnd": 44865.66,
+      "nav_vnd": 104502.78,
+      "cash_vnd": 44865.65,
       "drawdown": -0.00591,
       "cppi_mult": 0.8657,
       "open_positions": 3
     },
     {
       "date": "2021-03-30",
-      "nav_vnd": 107424.71,
-      "cash_vnd": 107424.71,
+      "nav_vnd": 107424.67,
+      "cash_vnd": 107424.67,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-04-05",
-      "nav_vnd": 107424.71,
-      "cash_vnd": 107424.71,
+      "nav_vnd": 107424.67,
+      "cash_vnd": 107424.67,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-04-09",
-      "nav_vnd": 107424.71,
-      "cash_vnd": 107424.71,
+      "nav_vnd": 107424.67,
+      "cash_vnd": 107424.67,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-04-15",
-      "nav_vnd": 107796.62,
-      "cash_vnd": 107796.62,
+      "nav_vnd": 107796.58,
+      "cash_vnd": 107796.58,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-04-21",
-      "nav_vnd": 109745.39,
-      "cash_vnd": 109745.39,
+      "nav_vnd": 109745.35,
+      "cash_vnd": 109745.35,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-04-27",
-      "nav_vnd": 109745.39,
-      "cash_vnd": 109745.39,
+      "nav_vnd": 109745.35,
+      "cash_vnd": 109745.35,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-05-03",
-      "nav_vnd": 109262.32,
-      "cash_vnd": 23865.49,
+      "nav_vnd": 109262.26,
+      "cash_vnd": 23865.44,
       "drawdown": -0.0044,
       "cppi_mult": 0.8991,
       "open_positions": 3
     },
     {
       "date": "2021-05-07",
-      "nav_vnd": 109961.0,
-      "cash_vnd": 63862.4,
+      "nav_vnd": 109960.94,
+      "cash_vnd": 63862.34,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 2
     },
     {
       "date": "2021-05-13",
-      "nav_vnd": 108096.17,
-      "cash_vnd": 58156.73,
+      "nav_vnd": 108096.12,
+      "cash_vnd": 58156.68,
       "drawdown": -0.01696,
       "cppi_mult": 0.6408,
       "open_positions": 3
     },
     {
       "date": "2021-05-19",
-      "nav_vnd": 109022.67,
-      "cash_vnd": 71178.52,
+      "nav_vnd": 109022.61,
+      "cash_vnd": 71178.47,
       "drawdown": -0.00853,
       "cppi_mult": 0.8093,
       "open_positions": 2
     },
     {
       "date": "2021-05-25",
-      "nav_vnd": 110141.81,
-      "cash_vnd": 110141.81,
+      "nav_vnd": 110141.75,
+      "cash_vnd": 110141.75,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-05-31",
-      "nav_vnd": 110292.34,
-      "cash_vnd": 90663.12,
+      "nav_vnd": 110292.28,
+      "cash_vnd": 90663.06,
       "drawdown": -0.00069,
       "cppi_mult": 0.9839,
       "open_positions": 1
     },
     {
       "date": "2021-06-04",
-      "nav_vnd": 110496.88,
-      "cash_vnd": 91035.93,
+      "nav_vnd": 110496.82,
+      "cash_vnd": 91035.87,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2021-06-10",
-      "nav_vnd": 111258.83,
-      "cash_vnd": 101298.68,
+      "nav_vnd": 111258.76,
+      "cash_vnd": 101298.61,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2021-06-16",
-      "nav_vnd": 110891.7,
-      "cash_vnd": 53398.93,
+      "nav_vnd": 110891.63,
+      "cash_vnd": 53398.87,
       "drawdown": -0.00793,
       "cppi_mult": 0.822,
       "open_positions": 2
     },
     {
       "date": "2021-06-22",
-      "nav_vnd": 108708.94,
-      "cash_vnd": 70222.75,
+      "nav_vnd": 108708.87,
+      "cash_vnd": 70222.69,
       "drawdown": -0.02746,
       "cppi_mult": 0.4582,
       "open_positions": 2
     },
     {
       "date": "2021-06-28",
-      "nav_vnd": 108506.05,
-      "cash_vnd": 70222.75,
+      "nav_vnd": 108505.98,
+      "cash_vnd": 70222.69,
       "drawdown": -0.02928,
       "cppi_mult": 0.4298,
       "open_positions": 2
     },
     {
       "date": "2021-07-02",
-      "nav_vnd": 109724.87,
-      "cash_vnd": 61588.4,
+      "nav_vnd": 109724.81,
+      "cash_vnd": 61588.33,
       "drawdown": -0.01837,
       "cppi_mult": 0.6144,
       "open_positions": 3
     },
     {
       "date": "2021-07-08",
-      "nav_vnd": 108871.65,
-      "cash_vnd": 108871.65,
+      "nav_vnd": 108871.58,
+      "cash_vnd": 108871.58,
       "drawdown": -0.02601,
       "cppi_mult": 0.4817,
       "open_positions": 0
     },
     {
       "date": "2021-07-14",
-      "nav_vnd": 108982.52,
-      "cash_vnd": 108982.52,
+      "nav_vnd": 108982.46,
+      "cash_vnd": 108982.46,
       "drawdown": -0.02501,
       "cppi_mult": 0.498,
       "open_positions": 0
     },
     {
       "date": "2021-07-20",
-      "nav_vnd": 108550.68,
-      "cash_vnd": 108550.68,
+      "nav_vnd": 108550.62,
+      "cash_vnd": 108550.62,
       "drawdown": -0.02888,
       "cppi_mult": 0.436,
       "open_positions": 0
     },
     {
       "date": "2021-07-26",
-      "nav_vnd": 108249.02,
-      "cash_vnd": 91511.16,
+      "nav_vnd": 108248.96,
+      "cash_vnd": 91511.1,
       "drawdown": -0.03158,
       "cppi_mult": 0.395,
       "open_positions": 1
     },
     {
       "date": "2021-07-30",
-      "nav_vnd": 108746.5,
-      "cash_vnd": 108746.5,
+      "nav_vnd": 108746.44,
+      "cash_vnd": 108746.44,
       "drawdown": -0.02712,
       "cppi_mult": 0.4636,
       "open_positions": 0
     },
     {
       "date": "2021-08-05",
-      "nav_vnd": 109048.09,
-      "cash_vnd": 109048.09,
+      "nav_vnd": 109048.03,
+      "cash_vnd": 109048.03,
       "drawdown": -0.02443,
       "cppi_mult": 0.5078,
       "open_positions": 0
     },
     {
       "date": "2021-08-11",
-      "nav_vnd": 108488.28,
-      "cash_vnd": 90590.04,
-      "drawdown": -0.02944,
+      "nav_vnd": 108488.22,
+      "cash_vnd": 90589.98,
+      "drawdown": -0.02943,
       "cppi_mult": 0.4273,
       "open_positions": 2
     },
     {
       "date": "2021-08-17",
-      "nav_vnd": 108937.13,
-      "cash_vnd": 103379.14,
+      "nav_vnd": 108937.07,
+      "cash_vnd": 103379.08,
       "drawdown": -0.02542,
       "cppi_mult": 0.4913,
       "open_positions": 2
     },
     {
       "date": "2021-08-23",
-      "nav_vnd": 109934.18,
-      "cash_vnd": 65180.88,
+      "nav_vnd": 109934.11,
+      "cash_vnd": 65180.82,
       "drawdown": -0.0165,
       "cppi_mult": 0.6495,
       "open_positions": 2
     },
     {
       "date": "2021-08-27",
-      "nav_vnd": 111668.65,
-      "cash_vnd": 64696.71,
+      "nav_vnd": 111668.59,
+      "cash_vnd": 64696.66,
       "drawdown": -0.00098,
       "cppi_mult": 0.977,
       "open_positions": 2
     },
     {
       "date": "2021-09-02",
-      "nav_vnd": 112079.99,
-      "cash_vnd": 112079.99,
+      "nav_vnd": 112079.94,
+      "cash_vnd": 112079.94,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-09-08",
-      "nav_vnd": 112632.93,
-      "cash_vnd": 46798.35,
+      "nav_vnd": 112632.87,
+      "cash_vnd": 46798.3,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 3
     },
     {
       "date": "2021-09-14",
-      "nav_vnd": 112641.43,
-      "cash_vnd": 33561.07,
+      "nav_vnd": 112641.38,
+      "cash_vnd": 33561.02,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 3
     },
     {
       "date": "2021-09-20",
-      "nav_vnd": 112350.04,
-      "cash_vnd": 71814.16,
+      "nav_vnd": 112350.01,
+      "cash_vnd": 71817.29,
       "drawdown": -0.01588,
       "cppi_mult": 0.6613,
       "open_positions": 3
     },
     {
       "date": "2021-09-24",
-      "nav_vnd": 113636.81,
-      "cash_vnd": 109632.58,
-      "drawdown": -0.0046,
+      "nav_vnd": 113636.7,
+      "cash_vnd": 109632.47,
+      "drawdown": -0.00461,
       "cppi_mult": 0.8946,
       "open_positions": 1
     },
     {
       "date": "2021-09-30",
-      "nav_vnd": 112329.72,
-      "cash_vnd": 46635.85,
+      "nav_vnd": 112329.61,
+      "cash_vnd": 46635.76,
       "drawdown": -0.01605,
       "cppi_mult": 0.6579,
       "open_positions": 3
     },
     {
       "date": "2021-10-06",
-      "nav_vnd": 114517.37,
-      "cash_vnd": 80765.75,
+      "nav_vnd": 114517.27,
+      "cash_vnd": 80765.65,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2021-10-12",
-      "nav_vnd": 114977.5,
-      "cash_vnd": 81384.58,
+      "nav_vnd": 114977.4,
+      "cash_vnd": 81384.48,
       "drawdown": -0.00131,
       "cppi_mult": 0.9695,
       "open_positions": 1
     },
     {
       "date": "2021-10-18",
-      "nav_vnd": 115886.07,
-      "cash_vnd": 81809.46,
+      "nav_vnd": 115885.97,
+      "cash_vnd": 81809.36,
       "drawdown": -0.002,
       "cppi_mult": 0.9536,
       "open_positions": 1
     },
     {
       "date": "2021-10-22",
-      "nav_vnd": 116804.56,
-      "cash_vnd": 116804.56,
+      "nav_vnd": 116804.46,
+      "cash_vnd": 116804.46,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-10-28",
-      "nav_vnd": 118024.61,
-      "cash_vnd": 118024.61,
+      "nav_vnd": 118024.52,
+      "cash_vnd": 118024.52,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-11-03",
-      "nav_vnd": 118024.61,
-      "cash_vnd": 118024.61,
+      "nav_vnd": 118024.52,
+      "cash_vnd": 118024.52,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-11-09",
-      "nav_vnd": 118024.61,
-      "cash_vnd": 118024.61,
+      "nav_vnd": 118024.52,
+      "cash_vnd": 118024.52,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-11-15",
-      "nav_vnd": 118515.46,
-      "cash_vnd": 118515.46,
+      "nav_vnd": 118515.36,
+      "cash_vnd": 118515.36,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-11-19",
-      "nav_vnd": 118173.87,
-      "cash_vnd": 102453.07,
+      "nav_vnd": 118173.78,
+      "cash_vnd": 102452.98,
       "drawdown": -0.00316,
       "cppi_mult": 0.927,
       "open_positions": 2
     },
     {
       "date": "2021-11-25",
-      "nav_vnd": 118418.05,
-      "cash_vnd": 69202.74,
+      "nav_vnd": 118417.95,
+      "cash_vnd": 69202.65,
       "drawdown": -0.0011,
       "cppi_mult": 0.9742,
       "open_positions": 3
     },
     {
       "date": "2021-12-01",
-      "nav_vnd": 118375.94,
-      "cash_vnd": 88650.37,
+      "nav_vnd": 118375.85,
+      "cash_vnd": 88650.28,
       "drawdown": -0.00146,
       "cppi_mult": 0.966,
       "open_positions": 3
     },
     {
       "date": "2021-12-07",
-      "nav_vnd": 117549.58,
-      "cash_vnd": 117549.58,
+      "nav_vnd": 117549.49,
+      "cash_vnd": 117549.49,
       "drawdown": -0.00843,
       "cppi_mult": 0.8115,
       "open_positions": 0
     },
     {
       "date": "2021-12-13",
-      "nav_vnd": 117134.37,
-      "cash_vnd": 108731.27,
+      "nav_vnd": 117134.28,
+      "cash_vnd": 108731.18,
       "drawdown": -0.01193,
       "cppi_mult": 0.739,
       "open_positions": 2
     },
     {
       "date": "2021-12-17",
-      "nav_vnd": 118874.34,
-      "cash_vnd": 115199.74,
+      "nav_vnd": 118874.26,
+      "cash_vnd": 115199.65,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2021-12-23",
-      "nav_vnd": 120136.2,
-      "cash_vnd": 120136.2,
+      "nav_vnd": 120136.1,
+      "cash_vnd": 120136.1,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2021-12-29",
-      "nav_vnd": 120136.2,
-      "cash_vnd": 120136.2,
+      "nav_vnd": 120136.1,
+      "cash_vnd": 120136.1,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2022-01-04",
-      "nav_vnd": 119681.67,
-      "cash_vnd": 42565.49,
+      "nav_vnd": 119681.57,
+      "cash_vnd": 42565.39,
       "drawdown": -0.00667,
       "cppi_mult": 0.8493,
       "open_positions": 3
     },
     {
       "date": "2022-01-10",
-      "nav_vnd": 115788.82,
-      "cash_vnd": 104925.73,
+      "nav_vnd": 115788.73,
+      "cash_vnd": 104925.64,
       "drawdown": -0.03898,
       "cppi_mult": 0.2932,
       "open_positions": 1
     },
     {
       "date": "2022-01-14",
-      "nav_vnd": 116639.81,
-      "cash_vnd": 86865.23,
+      "nav_vnd": 116639.73,
+      "cash_vnd": 86865.14,
       "drawdown": -0.03191,
       "cppi_mult": 0.3901,
       "open_positions": 2
     },
     {
       "date": "2022-01-20",
-      "nav_vnd": 115552.39,
-      "cash_vnd": 81389.3,
+      "nav_vnd": 115552.29,
+      "cash_vnd": 81389.21,
       "drawdown": -0.04094,
       "cppi_mult": 0.2687,
       "open_positions": 3
     },
     {
       "date": "2022-01-26",
-      "nav_vnd": 114721.28,
-      "cash_vnd": 114721.28,
+      "nav_vnd": 114721.19,
+      "cash_vnd": 114721.19,
       "drawdown": -0.04784,
       "cppi_mult": 0.1912,
       "open_positions": 0
     },
     {
       "date": "2022-02-01",
-      "nav_vnd": 114698.69,
-      "cash_vnd": 97808.15,
+      "nav_vnd": 114698.6,
+      "cash_vnd": 97808.06,
       "drawdown": -0.04802,
       "cppi_mult": 0.1892,
       "open_positions": 2
     },
     {
       "date": "2022-02-07",
-      "nav_vnd": 114910.99,
-      "cash_vnd": 114910.99,
+      "nav_vnd": 114910.91,
+      "cash_vnd": 114910.91,
       "drawdown": -0.04626,
       "cppi_mult": 0.2077,
       "open_positions": 0
     },
     {
       "date": "2022-02-11",
-      "nav_vnd": 114910.99,
-      "cash_vnd": 114910.99,
+      "nav_vnd": 114910.91,
+      "cash_vnd": 114910.91,
       "drawdown": -0.04626,
       "cppi_mult": 0.2077,
       "open_positions": 0
     },
     {
       "date": "2022-02-17",
-      "nav_vnd": 114942.12,
-      "cash_vnd": 114942.12,
+      "nav_vnd": 114942.03,
+      "cash_vnd": 114942.03,
       "drawdown": -0.046,
       "cppi_mult": 0.2105,
       "open_positions": 0
     },
     {
       "date": "2022-02-23",
-      "nav_vnd": 114796.08,
-      "cash_vnd": 111380.46,
+      "nav_vnd": 114795.99,
+      "cash_vnd": 111380.38,
       "drawdown": -0.04722,
       "cppi_mult": 0.1976,
       "open_positions": 1
     },
     {
       "date": "2022-03-01",
-      "nav_vnd": 114636.54,
-      "cash_vnd": 114636.54,
+      "nav_vnd": 114636.46,
+      "cash_vnd": 114636.46,
       "drawdown": -0.04854,
       "cppi_mult": 0.184,
       "open_positions": 0
     },
     {
       "date": "2022-03-07",
-      "nav_vnd": 114636.54,
-      "cash_vnd": 114636.54,
+      "nav_vnd": 114636.46,
+      "cash_vnd": 114636.46,
       "drawdown": -0.04854,
       "cppi_mult": 0.184,
       "open_positions": 0
     },
     {
       "date": "2022-03-11",
-      "nav_vnd": 114636.54,
-      "cash_vnd": 114636.54,
+      "nav_vnd": 114636.46,
+      "cash_vnd": 114636.46,
       "drawdown": -0.04854,
       "cppi_mult": 0.184,
       "open_positions": 0
     },
     {
       "date": "2022-03-17",
-      "nav_vnd": 114751.69,
-      "cash_vnd": 109152.19,
+      "nav_vnd": 114751.61,
+      "cash_vnd": 109152.11,
       "drawdown": -0.04758,
       "cppi_mult": 0.1938,
       "open_positions": 1
     },
     {
       "date": "2022-03-23",
-      "nav_vnd": 114738.56,
-      "cash_vnd": 114738.56,
+      "nav_vnd": 114738.48,
+      "cash_vnd": 114738.48,
       "drawdown": -0.04769,
       "cppi_mult": 0.1926,
       "open_positions": 0
     },
     {
       "date": "2022-03-29",
-      "nav_vnd": 114938.57,
-      "cash_vnd": 114938.57,
+      "nav_vnd": 114938.49,
+      "cash_vnd": 114938.49,
       "drawdown": -0.04603,
       "cppi_mult": 0.2102,
       "open_positions": 0
     },
     {
       "date": "2022-04-04",
-      "nav_vnd": 115228.54,
-      "cash_vnd": 109995.93,
+      "nav_vnd": 115228.45,
+      "cash_vnd": 109995.84,
       "drawdown": -0.04363,
       "cppi_mult": 0.2369,
       "open_positions": 1
     },
     {
       "date": "2022-04-08",
-      "nav_vnd": 114878.0,
-      "cash_vnd": 108510.53,
+      "nav_vnd": 114877.92,
+      "cash_vnd": 108510.44,
       "drawdown": -0.04654,
       "cppi_mult": 0.2048,
       "open_positions": 2
     },
     {
       "date": "2022-04-14",
-      "nav_vnd": 114599.58,
-      "cash_vnd": 111800.35,
+      "nav_vnd": 114599.49,
+      "cash_vnd": 111800.27,
       "drawdown": -0.04885,
       "cppi_mult": 0.1809,
       "open_positions": 1
     },
     {
       "date": "2022-04-20",
-      "nav_vnd": 114661.67,
-      "cash_vnd": 111800.35,
+      "nav_vnd": 114661.58,
+      "cash_vnd": 111800.27,
       "drawdown": -0.04833,
       "cppi_mult": 0.1861,
       "open_positions": 1
     },
     {
       "date": "2022-04-26",
-      "nav_vnd": 114379.62,
-      "cash_vnd": 99290.31,
+      "nav_vnd": 114379.54,
+      "cash_vnd": 99290.23,
       "drawdown": -0.05067,
       "cppi_mult": 0.1631,
       "open_positions": 2
     },
     {
       "date": "2022-05-02",
-      "nav_vnd": 113924.38,
-      "cash_vnd": 103841.53,
+      "nav_vnd": 113924.29,
+      "cash_vnd": 103841.44,
       "drawdown": -0.05445,
       "cppi_mult": 0.1292,
       "open_positions": 1
     },
     {
       "date": "2022-05-06",
-      "nav_vnd": 114025.22,
-      "cash_vnd": 103841.53,
+      "nav_vnd": 114025.13,
+      "cash_vnd": 103841.44,
       "drawdown": -0.05361,
       "cppi_mult": 0.1363,
       "open_positions": 1
     },
     {
       "date": "2022-05-12",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-05-18",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-05-24",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-05-30",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-06-03",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-06-09",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-06-15",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-06-21",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-06-27",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-07-01",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-07-07",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-07-13",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-07-19",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-07-25",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-07-29",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-08-04",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-08-10",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-08-16",
-      "nav_vnd": 113855.26,
-      "cash_vnd": 113855.26,
+      "nav_vnd": 113855.18,
+      "cash_vnd": 113855.18,
       "drawdown": -0.05502,
       "cppi_mult": 0.1244,
       "open_positions": 0
     },
     {
       "date": "2022-08-22",
-      "nav_vnd": 113627.15,
-      "cash_vnd": 107092.23,
+      "nav_vnd": 113627.07,
+      "cash_vnd": 107092.15,
       "drawdown": -0.05692,
       "cppi_mult": 0.1091,
       "open_positions": 3
     },
     {
       "date": "2022-08-26",
-      "nav_vnd": 113387.43,
-      "cash_vnd": 107092.23,
+      "nav_vnd": 113387.34,
+      "cash_vnd": 107092.15,
       "drawdown": -0.05891,
       "cppi_mult": 0.0942,
       "open_positions": 3
     },
     {
       "date": "2022-09-01",
-      "nav_vnd": 113269.99,
-      "cash_vnd": 110772.26,
+      "nav_vnd": 113269.9,
+      "cash_vnd": 110772.17,
       "drawdown": -0.05988,
       "cppi_mult": 0.0873,
       "open_positions": 1
     },
     {
       "date": "2022-09-07",
-      "nav_vnd": 113245.72,
-      "cash_vnd": 110772.26,
+      "nav_vnd": 113245.64,
+      "cash_vnd": 110772.17,
       "drawdown": -0.06008,
       "cppi_mult": 0.0859,
       "open_positions": 1
     },
     {
       "date": "2022-09-13",
-      "nav_vnd": 113363.78,
-      "cash_vnd": 113363.78,
+      "nav_vnd": 113363.7,
+      "cash_vnd": 113363.7,
       "drawdown": -0.0591,
       "cppi_mult": 0.0928,
       "open_positions": 0
     },
     {
       "date": "2022-09-19",
-      "nav_vnd": 113331.48,
-      "cash_vnd": 112165.75,
+      "nav_vnd": 113331.39,
+      "cash_vnd": 112165.67,
       "drawdown": -0.05937,
       "cppi_mult": 0.0909,
       "open_positions": 1
     },
     {
       "date": "2022-09-23",
-      "nav_vnd": 113258.76,
-      "cash_vnd": 112165.75,
+      "nav_vnd": 113258.67,
+      "cash_vnd": 112165.67,
       "drawdown": -0.05998,
       "cppi_mult": 0.0867,
       "open_positions": 1
     },
     {
       "date": "2022-09-29",
-      "nav_vnd": 113238.75,
-      "cash_vnd": 113238.75,
+      "nav_vnd": 113238.67,
+      "cash_vnd": 113238.67,
       "drawdown": -0.06014,
       "cppi_mult": 0.0855,
       "open_positions": 0
     },
     {
       "date": "2022-10-05",
-      "nav_vnd": 113238.75,
-      "cash_vnd": 113238.75,
+      "nav_vnd": 113238.67,
+      "cash_vnd": 113238.67,
       "drawdown": -0.06014,
       "cppi_mult": 0.0855,
       "open_positions": 0
     },
     {
       "date": "2022-10-11",
-      "nav_vnd": 113238.75,
-      "cash_vnd": 113238.75,
+      "nav_vnd": 113238.67,
+      "cash_vnd": 113238.67,
       "drawdown": -0.06014,
       "cppi_mult": 0.0855,
       "open_positions": 0
     },
     {
       "date": "2022-10-17",
-      "nav_vnd": 113238.75,
-      "cash_vnd": 113238.75,
+      "nav_vnd": 113238.67,
+      "cash_vnd": 113238.67,
       "drawdown": -0.06014,
       "cppi_mult": 0.0855,
       "open_positions": 0
     },
     {
       "date": "2022-10-21",
-      "nav_vnd": 113238.75,
-      "cash_vnd": 113238.75,
+      "nav_vnd": 113238.67,
+      "cash_vnd": 113238.67,
       "drawdown": -0.06014,
       "cppi_mult": 0.0855,
       "open_positions": 0
     },
     {
       "date": "2022-10-27",
-      "nav_vnd": 113238.75,
-      "cash_vnd": 113238.75,
+      "nav_vnd": 113238.67,
+      "cash_vnd": 113238.67,
       "drawdown": -0.06014,
       "cppi_mult": 0.0855,
       "open_positions": 0
     },
     {
       "date": "2022-11-02",
-      "nav_vnd": 113238.75,
-      "cash_vnd": 113238.75,
+      "nav_vnd": 113238.67,
+      "cash_vnd": 113238.67,
       "drawdown": -0.06014,
       "cppi_mult": 0.0855,
       "open_positions": 0
     },
     {
       "date": "2022-11-08",
-      "nav_vnd": 113317.61,
-      "cash_vnd": 113317.61,
+      "nav_vnd": 113317.59,
+      "cash_vnd": 113317.59,
       "drawdown": -0.05949,
       "cppi_mult": 0.0901,
       "open_positions": 0
     },
     {
       "date": "2022-11-14",
-      "nav_vnd": 113317.61,
-      "cash_vnd": 113317.61,
+      "nav_vnd": 113317.59,
+      "cash_vnd": 113317.59,
       "drawdown": -0.05949,
       "cppi_mult": 0.0901,
       "open_positions": 0
     },
     {
       "date": "2022-11-18",
-      "nav_vnd": 113321.36,
-      "cash_vnd": 112689.53,
+      "nav_vnd": 113321.34,
+      "cash_vnd": 112689.51,
       "drawdown": -0.05946,
       "cppi_mult": 0.0903,
       "open_positions": 1
     },
     {
       "date": "2022-11-24",
-      "nav_vnd": 113394.46,
-      "cash_vnd": 113394.46,
+      "nav_vnd": 113394.44,
+      "cash_vnd": 113394.44,
       "drawdown": -0.05885,
       "cppi_mult": 0.0947,
       "open_positions": 0
     },
     {
       "date": "2022-11-30",
-      "nav_vnd": 113451.03,
-      "cash_vnd": 112732.53,
+      "nav_vnd": 113451.02,
+      "cash_vnd": 112732.51,
       "drawdown": -0.05838,
       "cppi_mult": 0.0981,
       "open_positions": 1
     },
     {
       "date": "2022-12-06",
-      "nav_vnd": 113286.4,
-      "cash_vnd": 100637.69,
+      "nav_vnd": 113286.39,
+      "cash_vnd": 100637.68,
       "drawdown": -0.05975,
       "cppi_mult": 0.0883,
       "open_positions": 3
     },
     {
       "date": "2022-12-12",
-      "nav_vnd": 113199.67,
-      "cash_vnd": 100637.69,
+      "nav_vnd": 113199.66,
+      "cash_vnd": 100637.68,
       "drawdown": -0.06047,
       "cppi_mult": 0.0833,
       "open_positions": 3
     },
     {
       "date": "2022-12-16",
-      "nav_vnd": 112880.84,
-      "cash_vnd": 110564.62,
+      "nav_vnd": 112880.83,
+      "cash_vnd": 110564.61,
       "drawdown": -0.06311,
       "cppi_mult": 0.0663,
       "open_positions": 1
     },
     {
       "date": "2022-12-22",
-      "nav_vnd": 112924.24,
-      "cash_vnd": 112924.24,
+      "nav_vnd": 112924.23,
+      "cash_vnd": 112924.23,
       "drawdown": -0.06275,
       "cppi_mult": 0.0685,
       "open_positions": 0
     },
     {
       "date": "2022-12-28",
-      "nav_vnd": 112924.24,
-      "cash_vnd": 112924.24,
+      "nav_vnd": 112924.23,
+      "cash_vnd": 112924.23,
       "drawdown": -0.06275,
       "cppi_mult": 0.0685,
       "open_positions": 0
     },
     {
       "date": "2023-01-03",
-      "nav_vnd": 112924.24,
-      "cash_vnd": 112924.24,
+      "nav_vnd": 112924.23,
+      "cash_vnd": 112924.23,
       "drawdown": -0.06275,
       "cppi_mult": 0.0685,
       "open_positions": 0
     },
     {
       "date": "2023-01-09",
-      "nav_vnd": 112947.16,
-      "cash_vnd": 112947.16,
+      "nav_vnd": 112947.15,
+      "cash_vnd": 112947.15,
       "drawdown": -0.06256,
       "cppi_mult": 0.0697,
       "open_positions": 0
     },
     {
       "date": "2023-01-13",
-      "nav_vnd": 112947.16,
-      "cash_vnd": 112947.16,
+      "nav_vnd": 112947.15,
+      "cash_vnd": 112947.15,
       "drawdown": -0.06256,
       "cppi_mult": 0.0697,
       "open_positions": 0
     },
     {
       "date": "2023-01-19",
-      "nav_vnd": 112957.74,
-      "cash_vnd": 109102.97,
+      "nav_vnd": 112957.73,
+      "cash_vnd": 109102.96,
       "drawdown": -0.06247,
       "cppi_mult": 0.0702,
       "open_positions": 2
     },
     {
       "date": "2023-01-25",
-      "nav_vnd": 113037.65,
-      "cash_vnd": 113037.65,
+      "nav_vnd": 113037.63,
+      "cash_vnd": 113037.63,
       "drawdown": -0.06181,
       "cppi_mult": 0.0744,
       "open_positions": 0
     },
     {
       "date": "2023-01-31",
-      "nav_vnd": 113079.62,
-      "cash_vnd": 109663.68,
+      "nav_vnd": 113079.61,
+      "cash_vnd": 109663.66,
       "drawdown": -0.06146,
       "cppi_mult": 0.0767,
       "open_positions": 1
     },
     {
       "date": "2023-02-06",
-      "nav_vnd": 112978.42,
-      "cash_vnd": 105138.18,
+      "nav_vnd": 112978.41,
+      "cash_vnd": 105138.17,
       "drawdown": -0.0623,
       "cppi_mult": 0.0713,
       "open_positions": 3
     },
     {
       "date": "2023-02-10",
-      "nav_vnd": 112980.94,
-      "cash_vnd": 105138.18,
+      "nav_vnd": 112980.93,
+      "cash_vnd": 105138.17,
       "drawdown": -0.06228,
       "cppi_mult": 0.0714,
       "open_positions": 3
     },
     {
       "date": "2023-02-16",
-      "nav_vnd": 112893.95,
-      "cash_vnd": 105138.18,
+      "nav_vnd": 112893.94,
+      "cash_vnd": 105138.17,
       "drawdown": -0.063,
       "cppi_mult": 0.067,
       "open_positions": 3
     },
     {
       "date": "2023-02-22",
-      "nav_vnd": 112837.86,
-      "cash_vnd": 104713.04,
+      "nav_vnd": 112837.85,
+      "cash_vnd": 104713.03,
       "drawdown": -0.06347,
       "cppi_mult": 0.0642,
       "open_positions": 3
     },
     {
       "date": "2023-02-28",
-      "nav_vnd": 112783.16,
-      "cash_vnd": 106767.21,
+      "nav_vnd": 112783.15,
+      "cash_vnd": 106767.2,
       "drawdown": -0.06392,
       "cppi_mult": 0.0615,
       "open_positions": 3
     },
     {
       "date": "2023-03-06",
-      "nav_vnd": 112823.47,
-      "cash_vnd": 111609.81,
+      "nav_vnd": 112823.46,
+      "cash_vnd": 111609.79,
       "drawdown": -0.06359,
       "cppi_mult": 0.0635,
       "open_positions": 2
     },
     {
       "date": "2023-03-10",
-      "nav_vnd": 112642.71,
-      "cash_vnd": 109767.94,
+      "nav_vnd": 112642.69,
+      "cash_vnd": 109767.92,
       "drawdown": -0.06509,
       "cppi_mult": 0.0549,
       "open_positions": 3
     },
     {
       "date": "2023-03-16",
-      "nav_vnd": 112807.1,
-      "cash_vnd": 110340.39,
+      "nav_vnd": 112807.08,
+      "cash_vnd": 110340.38,
       "drawdown": -0.06372,
       "cppi_mult": 0.0627,
       "open_positions": 2
     },
     {
       "date": "2023-03-22",
-      "nav_vnd": 112869.43,
-      "cash_vnd": 112334.84,
+      "nav_vnd": 112869.42,
+      "cash_vnd": 112334.83,
       "drawdown": -0.06321,
       "cppi_mult": 0.0657,
       "open_positions": 1
     },
     {
       "date": "2023-03-28",
-      "nav_vnd": 112880.59,
-      "cash_vnd": 111864.6,
+      "nav_vnd": 112880.58,
+      "cash_vnd": 111864.59,
       "drawdown": -0.06311,
       "cppi_mult": 0.0663,
       "open_positions": 1
     },
     {
       "date": "2023-04-03",
-      "nav_vnd": 112905.1,
-      "cash_vnd": 112905.1,
+      "nav_vnd": 112905.09,
+      "cash_vnd": 112905.09,
       "drawdown": -0.06291,
       "cppi_mult": 0.0675,
       "open_positions": 0
     },
     {
       "date": "2023-04-07",
-      "nav_vnd": 112924.93,
-      "cash_vnd": 109354.68,
+      "nav_vnd": 112924.92,
+      "cash_vnd": 109354.67,
       "drawdown": -0.06275,
       "cppi_mult": 0.0685,
       "open_positions": 2
     },
     {
       "date": "2023-04-13",
-      "nav_vnd": 113056.77,
-      "cash_vnd": 112595.04,
+      "nav_vnd": 113056.75,
+      "cash_vnd": 112595.03,
       "drawdown": -0.06165,
-      "cppi_mult": 0.0754,
+      "cppi_mult": 0.0755,
       "open_positions": 1
     },
     {
       "date": "2023-04-19",
-      "nav_vnd": 113114.36,
-      "cash_vnd": 111622.57,
+      "nav_vnd": 113114.34,
+      "cash_vnd": 111622.56,
       "drawdown": -0.06117,
       "cppi_mult": 0.0786,
       "open_positions": 1
     },
     {
       "date": "2023-04-25",
-      "nav_vnd": 113087.21,
-      "cash_vnd": 109738.22,
+      "nav_vnd": 113087.2,
+      "cash_vnd": 109738.21,
       "drawdown": -0.0614,
       "cppi_mult": 0.0771,
       "open_positions": 3
     },
     {
       "date": "2023-05-01",
-      "nav_vnd": 113238.62,
-      "cash_vnd": 113238.62,
+      "nav_vnd": 113238.61,
+      "cash_vnd": 113238.61,
       "drawdown": -0.06014,
       "cppi_mult": 0.0855,
       "open_positions": 0
     },
     {
       "date": "2023-05-05",
-      "nav_vnd": 113380.0,
-      "cash_vnd": 110287.91,
+      "nav_vnd": 113379.99,
+      "cash_vnd": 110287.9,
       "drawdown": -0.05897,
       "cppi_mult": 0.0938,
       "open_positions": 3
     },
     {
       "date": "2023-05-11",
-      "nav_vnd": 113293.05,
-      "cash_vnd": 108190.4,
+      "nav_vnd": 113293.04,
+      "cash_vnd": 108190.38,
       "drawdown": -0.05969,
       "cppi_mult": 0.0887,
       "open_positions": 3
     },
     {
       "date": "2023-05-17",
-      "nav_vnd": 113266.06,
-      "cash_vnd": 108190.4,
-      "drawdown": -0.05992,
+      "nav_vnd": 113266.04,
+      "cash_vnd": 108190.38,
+      "drawdown": -0.05991,
       "cppi_mult": 0.0871,
       "open_positions": 3
     },
     {
       "date": "2023-05-23",
-      "nav_vnd": 113235.69,
-      "cash_vnd": 109389.65,
+      "nav_vnd": 113235.68,
+      "cash_vnd": 109389.64,
       "drawdown": -0.06017,
       "cppi_mult": 0.0854,
       "open_positions": 2
     },
     {
       "date": "2023-05-29",
-      "nav_vnd": 113325.02,
-      "cash_vnd": 112690.3,
-      "drawdown": -0.05943,
+      "nav_vnd": 113325.1,
+      "cash_vnd": 112690.38,
+      "drawdown": -0.05942,
       "cppi_mult": 0.0905,
       "open_positions": 1
     },
     {
       "date": "2023-06-02",
-      "nav_vnd": 113381.48,
-      "cash_vnd": 113381.48,
+      "nav_vnd": 113381.55,
+      "cash_vnd": 113381.55,
       "drawdown": -0.05896,
       "cppi_mult": 0.0939,
       "open_positions": 0
     },
     {
       "date": "2023-06-08",
-      "nav_vnd": 113420.65,
-      "cash_vnd": 111676.02,
+      "nav_vnd": 113420.73,
+      "cash_vnd": 111676.1,
       "drawdown": -0.05863,
       "cppi_mult": 0.0962,
       "open_positions": 1
     },
     {
       "date": "2023-06-14",
-      "nav_vnd": 113445.96,
-      "cash_vnd": 113445.96,
+      "nav_vnd": 113446.03,
+      "cash_vnd": 113446.03,
       "drawdown": -0.05842,
       "cppi_mult": 0.0978,
       "open_positions": 0
     },
     {
       "date": "2023-06-20",
-      "nav_vnd": 113445.96,
-      "cash_vnd": 113445.96,
+      "nav_vnd": 113446.03,
+      "cash_vnd": 113446.03,
       "drawdown": -0.05842,
       "cppi_mult": 0.0978,
       "open_positions": 0
     },
     {
       "date": "2023-06-26",
-      "nav_vnd": 113423.44,
-      "cash_vnd": 100428.96,
+      "nav_vnd": 113423.52,
+      "cash_vnd": 100429.04,
       "drawdown": -0.05861,
       "cppi_mult": 0.0964,
       "open_positions": 3
     },
     {
       "date": "2023-06-30",
-      "nav_vnd": 113531.41,
-      "cash_vnd": 104942.34,
+      "nav_vnd": 113531.49,
+      "cash_vnd": 104942.42,
       "drawdown": -0.05771,
       "cppi_mult": 0.1031,
       "open_positions": 2
     },
     {
       "date": "2023-07-06",
-      "nav_vnd": 113540.26,
-      "cash_vnd": 107113.59,
+      "nav_vnd": 113540.34,
+      "cash_vnd": 107113.67,
       "drawdown": -0.05764,
       "cppi_mult": 0.1036,
       "open_positions": 2
     },
     {
       "date": "2023-07-12",
-      "nav_vnd": 113770.71,
-      "cash_vnd": 106545.73,
+      "nav_vnd": 113770.79,
+      "cash_vnd": 106545.81,
       "drawdown": -0.05573,
       "cppi_mult": 0.1186,
       "open_positions": 3
     },
     {
       "date": "2023-07-18",
-      "nav_vnd": 113857.65,
-      "cash_vnd": 113857.65,
-      "drawdown": -0.05501,
+      "nav_vnd": 113857.73,
+      "cash_vnd": 113857.73,
+      "drawdown": -0.055,
       "cppi_mult": 0.1245,
       "open_positions": 0
     },
     {
       "date": "2023-07-24",
-      "nav_vnd": 113896.53,
-      "cash_vnd": 106788.7,
+      "nav_vnd": 113896.62,
+      "cash_vnd": 106788.26,
       "drawdown": -0.05468,
       "cppi_mult": 0.1272,
       "open_positions": 3
     },
     {
       "date": "2023-07-28",
-      "nav_vnd": 114111.09,
-      "cash_vnd": 112319.08,
+      "nav_vnd": 114111.27,
+      "cash_vnd": 112311.46,
       "drawdown": -0.0529,
       "cppi_mult": 0.1426,
       "open_positions": 1
     },
     {
       "date": "2023-08-03",
-      "nav_vnd": 114083.64,
-      "cash_vnd": 100112.74,
+      "nav_vnd": 114083.57,
+      "cash_vnd": 100105.13,
       "drawdown": -0.05313,
       "cppi_mult": 0.1406,
       "open_positions": 3
     },
     {
       "date": "2023-08-09",
-      "nav_vnd": 114178.76,
-      "cash_vnd": 102615.07,
+      "nav_vnd": 114178.58,
+      "cash_vnd": 102607.45,
       "drawdown": -0.05234,
       "cppi_mult": 0.1476,
       "open_positions": 3
     },
     {
       "date": "2023-08-15",
-      "nav_vnd": 114070.52,
-      "cash_vnd": 104396.36,
+      "nav_vnd": 114070.36,
+      "cash_vnd": 104388.75,
       "drawdown": -0.05324,
       "cppi_mult": 0.1396,
       "open_positions": 3
     },
     {
       "date": "2023-08-21",
-      "nav_vnd": 114005.99,
-      "cash_vnd": 104396.36,
+      "nav_vnd": 114005.86,
+      "cash_vnd": 104388.75,
       "drawdown": -0.05377,
       "cppi_mult": 0.135,
       "open_positions": 3
     },
     {
       "date": "2023-08-25",
-      "nav_vnd": 114124.81,
-      "cash_vnd": 106120.8,
+      "nav_vnd": 114124.7,
+      "cash_vnd": 106120.68,
       "drawdown": -0.05279,
       "cppi_mult": 0.1436,
       "open_positions": 2
     },
     {
       "date": "2023-08-31",
-      "nav_vnd": 114393.78,
-      "cash_vnd": 114393.78,
+      "nav_vnd": 114393.66,
+      "cash_vnd": 114393.66,
       "drawdown": -0.05056,
       "cppi_mult": 0.1642,
       "open_positions": 0
     },
     {
       "date": "2023-09-06",
-      "nav_vnd": 114360.99,
-      "cash_vnd": 105611.38,
+      "nav_vnd": 114360.87,
+      "cash_vnd": 105611.26,
       "drawdown": -0.05083,
       "cppi_mult": 0.1616,
       "open_positions": 1
     },
     {
       "date": "2023-09-12",
-      "nav_vnd": 114726.5,
-      "cash_vnd": 113212.2,
+      "nav_vnd": 114726.36,
+      "cash_vnd": 113212.06,
       "drawdown": -0.04779,
       "cppi_mult": 0.1916,
       "open_positions": 1
     },
     {
       "date": "2023-09-18",
-      "nav_vnd": 114882.57,
-      "cash_vnd": 101197.86,
+      "nav_vnd": 114882.42,
+      "cash_vnd": 101197.71,
       "drawdown": -0.0465,
       "cppi_mult": 0.2052,
       "open_positions": 2
     },
     {
       "date": "2023-09-22",
-      "nav_vnd": 114615.05,
-      "cash_vnd": 101115.48,
+      "nav_vnd": 114614.91,
+      "cash_vnd": 101115.34,
       "drawdown": -0.04872,
       "cppi_mult": 0.1822,
       "open_positions": 3
     },
     {
       "date": "2023-09-28",
-      "nav_vnd": 114809.27,
-      "cash_vnd": 107687.28,
+      "nav_vnd": 114809.12,
+      "cash_vnd": 107687.14,
       "drawdown": -0.04711,
       "cppi_mult": 0.1987,
       "open_positions": 2
     },
     {
       "date": "2023-10-04",
-      "nav_vnd": 114987.97,
-      "cash_vnd": 107687.25,
+      "nav_vnd": 114987.83,
+      "cash_vnd": 107687.1,
       "drawdown": -0.04562,
       "cppi_mult": 0.2146,
       "open_positions": 2
     },
     {
       "date": "2023-10-10",
-      "nav_vnd": 115233.1,
-      "cash_vnd": 113612.15,
+      "nav_vnd": 115232.96,
+      "cash_vnd": 113612.01,
       "drawdown": -0.04359,
-      "cppi_mult": 0.2374,
+      "cppi_mult": 0.2373,
       "open_positions": 1
     },
     {
       "date": "2023-10-16",
-      "nav_vnd": 115419.44,
-      "cash_vnd": 114837.4,
+      "nav_vnd": 115419.3,
+      "cash_vnd": 114837.26,
       "drawdown": -0.04204,
       "cppi_mult": 0.2554,
       "open_positions": 1
     },
     {
       "date": "2023-10-20",
-      "nav_vnd": 115154.34,
-      "cash_vnd": 102119.23,
+      "nav_vnd": 115154.2,
+      "cash_vnd": 102119.09,
       "drawdown": -0.04424,
       "cppi_mult": 0.2299,
       "open_positions": 3
     },
     {
       "date": "2023-10-26",
-      "nav_vnd": 115103.44,
-      "cash_vnd": 106381.78,
+      "nav_vnd": 115103.3,
+      "cash_vnd": 106381.64,
       "drawdown": -0.04467,
       "cppi_mult": 0.2252,
       "open_positions": 2
     },
     {
       "date": "2023-11-01",
-      "nav_vnd": 115233.95,
-      "cash_vnd": 106381.78,
+      "nav_vnd": 115233.81,
+      "cash_vnd": 106381.64,
       "drawdown": -0.04358,
       "cppi_mult": 0.2374,
       "open_positions": 2
     },
     {
       "date": "2023-11-07",
-      "nav_vnd": 115505.73,
-      "cash_vnd": 100983.94,
+      "nav_vnd": 115505.59,
+      "cash_vnd": 100983.79,
       "drawdown": -0.04133,
       "cppi_mult": 0.264,
       "open_positions": 2
     },
     {
       "date": "2023-11-13",
-      "nav_vnd": 115504.48,
-      "cash_vnd": 104716.07,
+      "nav_vnd": 115504.34,
+      "cash_vnd": 104715.93,
       "drawdown": -0.04134,
       "cppi_mult": 0.2639,
       "open_positions": 1
     },
     {
       "date": "2023-11-17",
-      "nav_vnd": 115789.76,
-      "cash_vnd": 104824.68,
+      "nav_vnd": 115789.62,
+      "cash_vnd": 104824.54,
       "drawdown": -0.03897,
       "cppi_mult": 0.2933,
       "open_positions": 1
     },
     {
       "date": "2023-11-23",
-      "nav_vnd": 115832.99,
-      "cash_vnd": 115832.99,
+      "nav_vnd": 115832.85,
+      "cash_vnd": 115832.85,
       "drawdown": -0.03861,
       "cppi_mult": 0.2979,
       "open_positions": 0
     },
     {
       "date": "2023-11-29",
-      "nav_vnd": 115877.78,
-      "cash_vnd": 113191.16,
+      "nav_vnd": 115877.64,
+      "cash_vnd": 113191.02,
       "drawdown": -0.03824,
       "cppi_mult": 0.3026,
       "open_positions": 1
     },
     {
       "date": "2023-12-05",
-      "nav_vnd": 116017.34,
-      "cash_vnd": 95568.98,
+      "nav_vnd": 116017.2,
+      "cash_vnd": 95568.84,
       "drawdown": -0.03708,
       "cppi_mult": 0.3178,
       "open_positions": 3
     },
     {
       "date": "2023-12-11",
-      "nav_vnd": 116063.15,
-      "cash_vnd": 90980.22,
+      "nav_vnd": 116063.01,
+      "cash_vnd": 90980.08,
       "drawdown": -0.0367,
       "cppi_mult": 0.3229,
       "open_positions": 2
     },
     {
       "date": "2023-12-15",
-      "nav_vnd": 117277.77,
-      "cash_vnd": 110418.17,
+      "nav_vnd": 117277.63,
+      "cash_vnd": 110418.03,
       "drawdown": -0.02662,
       "cppi_mult": 0.4717,
       "open_positions": 1
     },
     {
       "date": "2023-12-21",
-      "nav_vnd": 117508.61,
-      "cash_vnd": 105259.75,
+      "nav_vnd": 117508.47,
+      "cash_vnd": 105259.61,
       "drawdown": -0.0247,
       "cppi_mult": 0.5032,
       "open_positions": 1
     },
     {
       "date": "2023-12-27",
-      "nav_vnd": 117407.35,
-      "cash_vnd": 105259.75,
+      "nav_vnd": 117407.21,
+      "cash_vnd": 105259.61,
       "drawdown": -0.02554,
       "cppi_mult": 0.4893,
       "open_positions": 1
     },
     {
       "date": "2024-01-02",
-      "nav_vnd": 117156.5,
-      "cash_vnd": 89208.26,
+      "nav_vnd": 117156.36,
+      "cash_vnd": 89208.64,
       "drawdown": -0.02763,
       "cppi_mult": 0.4556,
       "open_positions": 2
     },
     {
       "date": "2024-01-08",
-      "nav_vnd": 117284.95,
-      "cash_vnd": 97020.06,
+      "nav_vnd": 117284.82,
+      "cash_vnd": 97020.44,
       "drawdown": -0.02656,
       "cppi_mult": 0.4727,
       "open_positions": 2
     },
     {
       "date": "2024-01-12",
-      "nav_vnd": 117996.82,
-      "cash_vnd": 92292.38,
+      "nav_vnd": 117996.68,
+      "cash_vnd": 92292.76,
       "drawdown": -0.02065,
       "cppi_mult": 0.5731,
       "open_positions": 3
     },
     {
       "date": "2024-01-18",
-      "nav_vnd": 117826.85,
-      "cash_vnd": 86211.21,
+      "nav_vnd": 117826.73,
+      "cash_vnd": 86211.6,
       "drawdown": -0.02206,
       "cppi_mult": 0.5483,
       "open_positions": 2
     },
     {
       "date": "2024-01-24",
-      "nav_vnd": 117365.15,
-      "cash_vnd": 109989.25,
+      "nav_vnd": 117365.04,
+      "cash_vnd": 109989.13,
       "drawdown": -0.02589,
       "cppi_mult": 0.4835,
       "open_positions": 2
     },
     {
       "date": "2024-01-30",
-      "nav_vnd": 117712.47,
-      "cash_vnd": 102120.93,
+      "nav_vnd": 117712.36,
+      "cash_vnd": 102120.82,
       "drawdown": -0.02301,
       "cppi_mult": 0.5319,
       "open_positions": 1
     },
     {
       "date": "2024-02-05",
-      "nav_vnd": 117233.02,
-      "cash_vnd": 96955.11,
+      "nav_vnd": 117232.91,
+      "cash_vnd": 96955.0,
       "drawdown": -0.02699,
       "cppi_mult": 0.4658,
       "open_positions": 1
     },
     {
       "date": "2024-02-09",
-      "nav_vnd": 117626.88,
-      "cash_vnd": 117626.88,
+      "nav_vnd": 117626.77,
+      "cash_vnd": 117626.77,
       "drawdown": -0.02372,
       "cppi_mult": 0.5197,
       "open_positions": 0
     },
     {
       "date": "2024-02-15",
-      "nav_vnd": 117442.33,
-      "cash_vnd": 74741.35,
+      "nav_vnd": 117442.21,
+      "cash_vnd": 74741.24,
       "drawdown": -0.02525,
       "cppi_mult": 0.4941,
       "open_positions": 3
     },
     {
       "date": "2024-02-21",
-      "nav_vnd": 117506.14,
-      "cash_vnd": 90112.41,
+      "nav_vnd": 117506.03,
+      "cash_vnd": 90112.29,
       "drawdown": -0.02472,
       "cppi_mult": 0.5029,
       "open_positions": 3
     },
     {
       "date": "2024-02-27",
-      "nav_vnd": 118893.24,
-      "cash_vnd": 98158.45,
+      "nav_vnd": 118893.12,
+      "cash_vnd": 98158.34,
       "drawdown": -0.01321,
       "cppi_mult": 0.7133,
       "open_positions": 2
     },
     {
       "date": "2024-03-04",
-      "nav_vnd": 118399.85,
-      "cash_vnd": 76110.65,
+      "nav_vnd": 118399.74,
+      "cash_vnd": 76110.53,
       "drawdown": -0.01731,
       "cppi_mult": 0.6343,
       "open_positions": 3
     },
     {
       "date": "2024-03-08",
-      "nav_vnd": 118390.56,
-      "cash_vnd": 112361.8,
+      "nav_vnd": 118390.45,
+      "cash_vnd": 112361.69,
       "drawdown": -0.01738,
       "cppi_mult": 0.6328,
       "open_positions": 1
     },
     {
       "date": "2024-03-14",
-      "nav_vnd": 118517.41,
-      "cash_vnd": 118517.41,
+      "nav_vnd": 118517.3,
+      "cash_vnd": 118517.3,
       "drawdown": -0.01633,
       "cppi_mult": 0.6527,
       "open_positions": 0
     },
     {
       "date": "2024-03-20",
-      "nav_vnd": 119356.46,
-      "cash_vnd": 112825.33,
+      "nav_vnd": 119356.35,
+      "cash_vnd": 112825.22,
       "drawdown": -0.00937,
       "cppi_mult": 0.7918,
       "open_positions": 2
     },
     {
       "date": "2024-03-26",
-      "nav_vnd": 119338.49,
-      "cash_vnd": 113995.45,
+      "nav_vnd": 119338.38,
+      "cash_vnd": 113995.34,
       "drawdown": -0.00952,
       "cppi_mult": 0.7886,
       "open_positions": 1
     },
     {
       "date": "2024-04-01",
-      "nav_vnd": 119525.94,
-      "cash_vnd": 114290.96,
+      "nav_vnd": 119525.83,
+      "cash_vnd": 114290.85,
       "drawdown": -0.00796,
       "cppi_mult": 0.8215,
       "open_positions": 1
     },
     {
       "date": "2024-04-05",
-      "nav_vnd": 119898.92,
-      "cash_vnd": 107153.11,
+      "nav_vnd": 119898.82,
+      "cash_vnd": 107153.01,
       "drawdown": -0.00486,
       "cppi_mult": 0.8888,
       "open_positions": 2
     },
     {
       "date": "2024-04-11",
-      "nav_vnd": 121579.89,
-      "cash_vnd": 45367.63,
+      "nav_vnd": 121579.78,
+      "cash_vnd": 45367.52,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 2
     },
     {
       "date": "2024-04-17",
-      "nav_vnd": 120604.2,
-      "cash_vnd": 20905.56,
+      "nav_vnd": 120604.1,
+      "cash_vnd": 20905.45,
       "drawdown": -0.00803,
       "cppi_mult": 0.8201,
       "open_positions": 3
     },
     {
       "date": "2024-04-23",
-      "nav_vnd": 122906.02,
-      "cash_vnd": 92099.23,
+      "nav_vnd": 122905.92,
+      "cash_vnd": 92099.13,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2024-04-29",
-      "nav_vnd": 123098.05,
-      "cash_vnd": 116096.02,
+      "nav_vnd": 123097.95,
+      "cash_vnd": 116095.92,
       "drawdown": -0.0006,
       "cppi_mult": 0.986,
       "open_positions": 1
     },
     {
       "date": "2024-05-03",
-      "nav_vnd": 123954.92,
-      "cash_vnd": 108580.02,
+      "nav_vnd": 123954.82,
+      "cash_vnd": 108579.92,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 2
     },
     {
       "date": "2024-05-09",
-      "nav_vnd": 124070.25,
-      "cash_vnd": 117129.07,
+      "nav_vnd": 124070.16,
+      "cash_vnd": 117128.97,
       "drawdown": -4e-05,
       "cppi_mult": 0.999,
       "open_positions": 1
     },
     {
       "date": "2024-05-15",
-      "nav_vnd": 124424.34,
-      "cash_vnd": 124424.34,
+      "nav_vnd": 124424.25,
+      "cash_vnd": 124424.25,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2024-05-21",
-      "nav_vnd": 124424.34,
-      "cash_vnd": 124424.34,
+      "nav_vnd": 124424.25,
+      "cash_vnd": 124424.25,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2024-05-27",
-      "nav_vnd": 124507.71,
-      "cash_vnd": 12528.72,
+      "nav_vnd": 124507.61,
+      "cash_vnd": 12528.62,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 3
     },
     {
       "date": "2024-05-31",
-      "nav_vnd": 122673.9,
-      "cash_vnd": 29167.53,
+      "nav_vnd": 122673.81,
+      "cash_vnd": 29167.44,
       "drawdown": -0.01473,
       "cppi_mult": 0.6835,
       "open_positions": 3
     },
     {
       "date": "2024-06-06",
-      "nav_vnd": 124102.86,
-      "cash_vnd": 79265.28,
+      "nav_vnd": 124102.77,
+      "cash_vnd": 79265.19,
       "drawdown": -0.00325,
       "cppi_mult": 0.925,
       "open_positions": 1
     },
     {
       "date": "2024-06-12",
-      "nav_vnd": 122710.07,
-      "cash_vnd": 62119.31,
+      "nav_vnd": 122709.98,
+      "cash_vnd": 62119.22,
       "drawdown": -0.01444,
       "cppi_mult": 0.6891,
       "open_positions": 3
     },
     {
       "date": "2024-06-18",
-      "nav_vnd": 121507.49,
-      "cash_vnd": 113420.81,
+      "nav_vnd": 121507.4,
+      "cash_vnd": 113420.72,
       "drawdown": -0.0241,
       "cppi_mult": 0.5134,
       "open_positions": 1
     },
     {
       "date": "2024-06-24",
-      "nav_vnd": 120960.16,
-      "cash_vnd": 99351.18,
+      "nav_vnd": 120960.07,
+      "cash_vnd": 99351.09,
       "drawdown": -0.02849,
-      "cppi_mult": 0.4419,
+      "cppi_mult": 0.442,
       "open_positions": 3
     },
     {
       "date": "2024-06-28",
-      "nav_vnd": 121929.71,
-      "cash_vnd": 77897.51,
+      "nav_vnd": 121929.62,
+      "cash_vnd": 77897.42,
       "drawdown": -0.02071,
-      "cppi_mult": 0.5721,
+      "cppi_mult": 0.5722,
       "open_positions": 3
     },
     {
       "date": "2024-07-04",
-      "nav_vnd": 121601.24,
-      "cash_vnd": 109318.86,
+      "nav_vnd": 121601.15,
+      "cash_vnd": 109318.78,
       "drawdown": -0.02334,
       "cppi_mult": 0.5262,
       "open_positions": 1
     },
     {
       "date": "2024-07-10",
-      "nav_vnd": 121640.48,
-      "cash_vnd": 109318.86,
+      "nav_vnd": 121640.39,
+      "cash_vnd": 109318.78,
       "drawdown": -0.02303,
       "cppi_mult": 0.5316,
       "open_positions": 1
     },
     {
       "date": "2024-07-16",
-      "nav_vnd": 121680.75,
-      "cash_vnd": 100920.82,
+      "nav_vnd": 121680.66,
+      "cash_vnd": 100920.73,
       "drawdown": -0.02271,
       "cppi_mult": 0.5371,
       "open_positions": 2
     },
     {
       "date": "2024-07-22",
-      "nav_vnd": 121457.31,
-      "cash_vnd": 101031.57,
+      "nav_vnd": 121457.22,
+      "cash_vnd": 101031.48,
       "drawdown": -0.0245,
       "cppi_mult": 0.5066,
       "open_positions": 2
     },
     {
       "date": "2024-07-26",
-      "nav_vnd": 120867.05,
-      "cash_vnd": 104721.66,
+      "nav_vnd": 120866.97,
+      "cash_vnd": 104721.58,
       "drawdown": -0.02924,
       "cppi_mult": 0.4303,
       "open_positions": 2
     },
     {
       "date": "2024-08-01",
-      "nav_vnd": 120904.3,
-      "cash_vnd": 107702.62,
+      "nav_vnd": 120904.21,
+      "cash_vnd": 107702.53,
       "drawdown": -0.02894,
       "cppi_mult": 0.435,
       "open_positions": 3
     },
     {
       "date": "2024-08-07",
-      "nav_vnd": 119239.23,
-      "cash_vnd": 86695.42,
+      "nav_vnd": 119239.14,
+      "cash_vnd": 86695.33,
       "drawdown": -0.04231,
       "cppi_mult": 0.2522,
       "open_positions": 3
     },
     {
       "date": "2024-08-13",
-      "nav_vnd": 119969.77,
-      "cash_vnd": 119969.77,
+      "nav_vnd": 119969.69,
+      "cash_vnd": 119969.69,
       "drawdown": -0.03645,
       "cppi_mult": 0.3263,
       "open_positions": 0
     },
     {
       "date": "2024-08-19",
-      "nav_vnd": 119969.77,
-      "cash_vnd": 119969.77,
+      "nav_vnd": 119969.69,
+      "cash_vnd": 119969.69,
       "drawdown": -0.03645,
       "cppi_mult": 0.3263,
       "open_positions": 0
     },
     {
       "date": "2024-08-23",
-      "nav_vnd": 119969.77,
-      "cash_vnd": 119969.77,
+      "nav_vnd": 119969.69,
+      "cash_vnd": 119969.69,
       "drawdown": -0.03645,
       "cppi_mult": 0.3263,
       "open_positions": 0
     },
     {
       "date": "2024-08-29",
-      "nav_vnd": 119969.77,
-      "cash_vnd": 119969.77,
+      "nav_vnd": 119969.69,
+      "cash_vnd": 119969.69,
       "drawdown": -0.03645,
       "cppi_mult": 0.3263,
       "open_positions": 0
     },
     {
       "date": "2024-09-04",
-      "nav_vnd": 120014.61,
-      "cash_vnd": 93100.77,
+      "nav_vnd": 120014.52,
+      "cash_vnd": 93100.68,
       "drawdown": -0.03609,
       "cppi_mult": 0.3311,
       "open_positions": 3
     },
     {
       "date": "2024-09-10",
-      "nav_vnd": 119647.66,
-      "cash_vnd": 95485.72,
+      "nav_vnd": 119647.57,
+      "cash_vnd": 95485.64,
       "drawdown": -0.03903,
       "cppi_mult": 0.2924,
       "open_positions": 3
     },
     {
       "date": "2024-09-16",
-      "nav_vnd": 119683.08,
-      "cash_vnd": 106121.07,
+      "nav_vnd": 119682.99,
+      "cash_vnd": 106120.99,
       "drawdown": -0.03875,
       "cppi_mult": 0.2961,
       "open_positions": 2
     },
     {
       "date": "2024-09-20",
-      "nav_vnd": 119917.97,
-      "cash_vnd": 113368.57,
+      "nav_vnd": 119917.89,
+      "cash_vnd": 113368.49,
       "drawdown": -0.03686,
       "cppi_mult": 0.3207,
       "open_positions": 1
     },
     {
       "date": "2024-09-26",
-      "nav_vnd": 120031.97,
-      "cash_vnd": 99762.69,
+      "nav_vnd": 120031.88,
+      "cash_vnd": 99762.6,
       "drawdown": -0.03595,
       "cppi_mult": 0.333,
       "open_positions": 2
     },
     {
       "date": "2024-10-02",
-      "nav_vnd": 119982.11,
-      "cash_vnd": 99487.75,
+      "nav_vnd": 119982.02,
+      "cash_vnd": 99487.66,
       "drawdown": -0.03635,
       "cppi_mult": 0.3276,
       "open_positions": 3
     },
     {
       "date": "2024-10-08",
-      "nav_vnd": 120299.48,
-      "cash_vnd": 101047.18,
+      "nav_vnd": 120299.4,
+      "cash_vnd": 101047.09,
       "drawdown": -0.0338,
       "cppi_mult": 0.3628,
       "open_positions": 3
     },
     {
       "date": "2024-10-14",
-      "nav_vnd": 121061.78,
-      "cash_vnd": 119472.97,
+      "nav_vnd": 121061.69,
+      "cash_vnd": 119472.89,
       "drawdown": -0.02768,
       "cppi_mult": 0.4548,
       "open_positions": 1
     },
     {
       "date": "2024-10-18",
-      "nav_vnd": 121086.7,
-      "cash_vnd": 121086.7,
+      "nav_vnd": 121086.61,
+      "cash_vnd": 121086.61,
       "drawdown": -0.02748,
       "cppi_mult": 0.458,
       "open_positions": 0
     },
     {
       "date": "2024-10-24",
-      "nav_vnd": 120960.11,
-      "cash_vnd": 91784.37,
+      "nav_vnd": 120960.03,
+      "cash_vnd": 91784.29,
       "drawdown": -0.02849,
       "cppi_mult": 0.4419,
       "open_positions": 2
     },
     {
       "date": "2024-10-30",
-      "nav_vnd": 121101.93,
-      "cash_vnd": 97995.33,
+      "nav_vnd": 121101.85,
+      "cash_vnd": 97995.25,
       "drawdown": -0.02735,
       "cppi_mult": 0.4599,
       "open_positions": 2
     },
     {
       "date": "2024-11-05",
-      "nav_vnd": 121150.38,
-      "cash_vnd": 93042.17,
+      "nav_vnd": 121150.31,
+      "cash_vnd": 93042.09,
       "drawdown": -0.02696,
       "cppi_mult": 0.4662,
       "open_positions": 2
     },
     {
       "date": "2024-11-11",
-      "nav_vnd": 121300.24,
-      "cash_vnd": 93042.17,
+      "nav_vnd": 121300.16,
+      "cash_vnd": 93042.09,
       "drawdown": -0.02576,
       "cppi_mult": 0.4857,
       "open_positions": 2
     },
     {
       "date": "2024-11-15",
-      "nav_vnd": 120675.79,
-      "cash_vnd": 71580.89,
+      "nav_vnd": 120675.7,
+      "cash_vnd": 71580.81,
       "drawdown": -0.03078,
       "cppi_mult": 0.4069,
       "open_positions": 3
     },
     {
       "date": "2024-11-21",
-      "nav_vnd": 121620.41,
-      "cash_vnd": 111284.07,
+      "nav_vnd": 121620.33,
+      "cash_vnd": 111283.99,
       "drawdown": -0.02319,
       "cppi_mult": 0.5288,
       "open_positions": 1
     },
     {
       "date": "2024-11-27",
-      "nav_vnd": 121798.23,
-      "cash_vnd": 111863.77,
+      "nav_vnd": 121798.15,
+      "cash_vnd": 111863.69,
       "drawdown": -0.02176,
       "cppi_mult": 0.5535,
       "open_positions": 2
     },
     {
       "date": "2024-12-03",
-      "nav_vnd": 122291.68,
-      "cash_vnd": 115022.44,
+      "nav_vnd": 122291.6,
+      "cash_vnd": 115022.36,
       "drawdown": -0.0178,
       "cppi_mult": 0.6251,
       "open_positions": 1
     },
     {
       "date": "2024-12-09",
-      "nav_vnd": 122523.71,
-      "cash_vnd": 122523.71,
+      "nav_vnd": 122523.63,
+      "cash_vnd": 122523.63,
       "drawdown": -0.01593,
       "cppi_mult": 0.6602,
       "open_positions": 0
     },
     {
       "date": "2024-12-13",
-      "nav_vnd": 122811.69,
-      "cash_vnd": 51275.01,
+      "nav_vnd": 122811.61,
+      "cash_vnd": 51274.93,
       "drawdown": -0.01362,
       "cppi_mult": 0.7052,
       "open_positions": 3
     },
     {
       "date": "2024-12-19",
-      "nav_vnd": 120848.22,
-      "cash_vnd": 94603.1,
+      "nav_vnd": 120848.14,
+      "cash_vnd": 94603.01,
       "drawdown": -0.02939,
       "cppi_mult": 0.428,
       "open_positions": 2
     },
     {
       "date": "2024-12-25",
-      "nav_vnd": 122520.35,
-      "cash_vnd": 95262.09,
+      "nav_vnd": 122520.26,
+      "cash_vnd": 95262.01,
       "drawdown": -0.01596,
       "cppi_mult": 0.6597,
       "open_positions": 2
     },
     {
       "date": "2024-12-31",
-      "nav_vnd": 121364.92,
-      "cash_vnd": 90403.63,
+      "nav_vnd": 121364.84,
+      "cash_vnd": 90403.55,
       "drawdown": -0.02524,
       "cppi_mult": 0.4943,
       "open_positions": 3
     },
     {
       "date": "2025-01-06",
-      "nav_vnd": 122211.47,
-      "cash_vnd": 83618.57,
+      "nav_vnd": 122211.39,
+      "cash_vnd": 83618.48,
       "drawdown": -0.01844,
       "cppi_mult": 0.6131,
       "open_positions": 3
     },
     {
       "date": "2025-01-10",
-      "nav_vnd": 121466.78,
-      "cash_vnd": 96224.64,
+      "nav_vnd": 121466.69,
+      "cash_vnd": 96224.56,
       "drawdown": -0.02442,
       "cppi_mult": 0.5079,
       "open_positions": 3
     },
     {
       "date": "2025-01-16",
-      "nav_vnd": 122074.51,
-      "cash_vnd": 110996.22,
+      "nav_vnd": 122074.42,
+      "cash_vnd": 110996.13,
       "drawdown": -0.01954,
       "cppi_mult": 0.593,
       "open_positions": 1
     },
     {
       "date": "2025-01-22",
-      "nav_vnd": 121838.25,
-      "cash_vnd": 121838.25,
+      "nav_vnd": 121838.17,
+      "cash_vnd": 121838.17,
       "drawdown": -0.02144,
       "cppi_mult": 0.5592,
       "open_positions": 0
     },
     {
       "date": "2025-01-28",
-      "nav_vnd": 121887.49,
-      "cash_vnd": 114431.69,
+      "nav_vnd": 121887.4,
+      "cash_vnd": 114431.6,
       "drawdown": -0.02104,
       "cppi_mult": 0.5661,
       "open_positions": 2
     },
     {
       "date": "2025-02-03",
-      "nav_vnd": 122069.1,
-      "cash_vnd": 113487.07,
+      "nav_vnd": 122069.02,
+      "cash_vnd": 113486.98,
       "drawdown": -0.01959,
       "cppi_mult": 0.5922,
       "open_positions": 1
     },
     {
       "date": "2025-02-07",
-      "nav_vnd": 122129.47,
-      "cash_vnd": 99350.85,
+      "nav_vnd": 122129.38,
+      "cash_vnd": 99350.77,
       "drawdown": -0.0191,
       "cppi_mult": 0.6011,
       "open_positions": 3
     },
     {
       "date": "2025-02-13",
-      "nav_vnd": 122324.56,
-      "cash_vnd": 102871.13,
+      "nav_vnd": 122324.48,
+      "cash_vnd": 102871.04,
       "drawdown": -0.01753,
       "cppi_mult": 0.63,
       "open_positions": 2
     },
     {
       "date": "2025-02-19",
-      "nav_vnd": 122491.92,
-      "cash_vnd": 103063.57,
+      "nav_vnd": 122491.83,
+      "cash_vnd": 103063.48,
       "drawdown": -0.01619,
       "cppi_mult": 0.6553,
       "open_positions": 2
     },
     {
       "date": "2025-02-25",
-      "nav_vnd": 121645.24,
-      "cash_vnd": 70562.06,
+      "nav_vnd": 121645.15,
+      "cash_vnd": 70561.98,
       "drawdown": -0.02299,
       "cppi_mult": 0.5322,
       "open_positions": 3
     },
     {
       "date": "2025-03-03",
-      "nav_vnd": 121313.7,
-      "cash_vnd": 100096.82,
+      "nav_vnd": 121313.62,
+      "cash_vnd": 100096.74,
       "drawdown": -0.02565,
       "cppi_mult": 0.4875,
       "open_positions": 2
     },
     {
       "date": "2025-03-07",
-      "nav_vnd": 121837.12,
-      "cash_vnd": 110377.76,
+      "nav_vnd": 121837.04,
+      "cash_vnd": 110377.67,
       "drawdown": -0.02145,
       "cppi_mult": 0.559,
       "open_positions": 1
     },
     {
       "date": "2025-03-13",
-      "nav_vnd": 121276.09,
-      "cash_vnd": 105982.81,
+      "nav_vnd": 121276.01,
+      "cash_vnd": 105982.72,
       "drawdown": -0.02596,
       "cppi_mult": 0.4825,
       "open_positions": 1
     },
     {
       "date": "2025-03-19",
-      "nav_vnd": 121644.56,
-      "cash_vnd": 105982.81,
+      "nav_vnd": 121644.48,
+      "cash_vnd": 105982.72,
       "drawdown": -0.023,
       "cppi_mult": 0.5321,
       "open_positions": 1
     },
     {
       "date": "2025-03-25",
-      "nav_vnd": 122002.37,
-      "cash_vnd": 122002.37,
+      "nav_vnd": 122002.29,
+      "cash_vnd": 122002.29,
       "drawdown": -0.02012,
       "cppi_mult": 0.5826,
       "open_positions": 0
     },
     {
       "date": "2025-03-31",
-      "nav_vnd": 122209.64,
-      "cash_vnd": 122209.64,
+      "nav_vnd": 122209.56,
+      "cash_vnd": 122209.56,
       "drawdown": -0.01846,
       "cppi_mult": 0.6129,
       "open_positions": 0
     },
     {
       "date": "2025-04-04",
-      "nav_vnd": 121728.78,
-      "cash_vnd": 99824.23,
+      "nav_vnd": 121728.68,
+      "cash_vnd": 99823.43,
       "drawdown": -0.02232,
       "cppi_mult": 0.5438,
       "open_positions": 1
     },
     {
       "date": "2025-04-10",
-      "nav_vnd": 123589.18,
-      "cash_vnd": 123589.18,
+      "nav_vnd": 123589.11,
+      "cash_vnd": 123589.11,
       "drawdown": -0.00738,
-      "cppi_mult": 0.8339,
+      "cppi_mult": 0.834,
       "open_positions": 0
     },
     {
       "date": "2025-04-16",
-      "nav_vnd": 123589.18,
-      "cash_vnd": 123589.18,
+      "nav_vnd": 123589.11,
+      "cash_vnd": 123589.11,
       "drawdown": -0.00738,
-      "cppi_mult": 0.8339,
+      "cppi_mult": 0.834,
       "open_positions": 0
     },
     {
       "date": "2025-04-22",
-      "nav_vnd": 123589.18,
-      "cash_vnd": 123589.18,
+      "nav_vnd": 123589.11,
+      "cash_vnd": 123589.11,
       "drawdown": -0.00738,
-      "cppi_mult": 0.8339,
+      "cppi_mult": 0.834,
       "open_positions": 0
     },
     {
       "date": "2025-04-28",
-      "nav_vnd": 123589.18,
-      "cash_vnd": 123589.18,
+      "nav_vnd": 123589.11,
+      "cash_vnd": 123589.11,
       "drawdown": -0.00738,
-      "cppi_mult": 0.8339,
+      "cppi_mult": 0.834,
       "open_positions": 0
     },
     {
       "date": "2025-05-02",
-      "nav_vnd": 123278.84,
-      "cash_vnd": 79384.38,
+      "nav_vnd": 123278.77,
+      "cash_vnd": 79384.32,
       "drawdown": -0.00987,
       "cppi_mult": 0.7813,
       "open_positions": 2
     },
     {
       "date": "2025-05-08",
-      "nav_vnd": 124672.67,
-      "cash_vnd": 124672.67,
+      "nav_vnd": 124672.6,
+      "cash_vnd": 124672.6,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-05-14",
-      "nav_vnd": 124672.67,
-      "cash_vnd": 124672.67,
+      "nav_vnd": 124672.6,
+      "cash_vnd": 124672.6,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-05-20",
-      "nav_vnd": 124877.21,
-      "cash_vnd": 124877.21,
+      "nav_vnd": 124877.14,
+      "cash_vnd": 124877.14,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-05-26",
-      "nav_vnd": 124831.77,
-      "cash_vnd": 0.19,
+      "nav_vnd": 124831.7,
+      "cash_vnd": 0.12,
       "drawdown": -0.00701,
       "cppi_mult": 0.8418,
       "open_positions": 3
     },
     {
       "date": "2025-05-30",
-      "nav_vnd": 126410.05,
-      "cash_vnd": 104731.25,
+      "nav_vnd": 126409.98,
+      "cash_vnd": 104731.18,
       "drawdown": -0.00693,
       "cppi_mult": 0.8435,
       "open_positions": 2
     },
     {
       "date": "2025-06-05",
-      "nav_vnd": 126004.73,
-      "cash_vnd": 89792.04,
+      "nav_vnd": 126004.66,
+      "cash_vnd": 89791.97,
       "drawdown": -0.01012,
       "cppi_mult": 0.7761,
       "open_positions": 3
     },
     {
       "date": "2025-06-11",
-      "nav_vnd": 127675.52,
-      "cash_vnd": 104903.21,
+      "nav_vnd": 127675.45,
+      "cash_vnd": 104903.14,
       "drawdown": -0.0018,
       "cppi_mult": 0.9581,
       "open_positions": 2
     },
     {
       "date": "2025-06-17",
-      "nav_vnd": 127658.67,
-      "cash_vnd": 113412.73,
+      "nav_vnd": 127658.6,
+      "cash_vnd": 113412.66,
       "drawdown": -0.00193,
       "cppi_mult": 0.9551,
       "open_positions": 2
     },
     {
       "date": "2025-06-23",
-      "nav_vnd": 128351.15,
-      "cash_vnd": 121348.75,
+      "nav_vnd": 128351.08,
+      "cash_vnd": 121348.68,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2025-06-27",
-      "nav_vnd": 127657.0,
-      "cash_vnd": 76737.55,
+      "nav_vnd": 127656.93,
+      "cash_vnd": 76737.48,
       "drawdown": -0.00736,
       "cppi_mult": 0.8344,
       "open_positions": 2
     },
     {
       "date": "2025-07-03",
-      "nav_vnd": 129863.66,
-      "cash_vnd": 119678.92,
+      "nav_vnd": 129863.59,
+      "cash_vnd": 119678.85,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2025-07-09",
-      "nav_vnd": 130553.25,
-      "cash_vnd": 85157.0,
+      "nav_vnd": 130553.18,
+      "cash_vnd": 85156.92,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 2
     },
     {
       "date": "2025-07-15",
-      "nav_vnd": 130020.44,
-      "cash_vnd": 101094.56,
+      "nav_vnd": 130020.37,
+      "cash_vnd": 101094.49,
       "drawdown": -0.00539,
       "cppi_mult": 0.8772,
       "open_positions": 1
     },
     {
       "date": "2025-07-21",
-      "nav_vnd": 131766.28,
-      "cash_vnd": 131766.28,
+      "nav_vnd": 131766.21,
+      "cash_vnd": 131766.21,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-07-25",
-      "nav_vnd": 133145.72,
-      "cash_vnd": 133145.72,
+      "nav_vnd": 133145.65,
+      "cash_vnd": 133145.65,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-07-31",
-      "nav_vnd": 131861.29,
-      "cash_vnd": 26316.34,
+      "nav_vnd": 131861.22,
+      "cash_vnd": 26316.27,
       "drawdown": -0.01163,
       "cppi_mult": 0.7451,
       "open_positions": 3
     },
     {
       "date": "2025-08-06",
-      "nav_vnd": 133758.41,
-      "cash_vnd": 54376.64,
+      "nav_vnd": 133758.34,
+      "cash_vnd": 54376.58,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 3
     },
     {
       "date": "2025-08-12",
-      "nav_vnd": 134755.34,
-      "cash_vnd": 98294.53,
+      "nav_vnd": 134755.27,
+      "cash_vnd": 98294.46,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2025-08-18",
-      "nav_vnd": 134534.68,
-      "cash_vnd": 76894.81,
+      "nav_vnd": 134534.61,
+      "cash_vnd": 76894.74,
       "drawdown": -0.0026,
       "cppi_mult": 0.9396,
       "open_positions": 2
     },
     {
       "date": "2025-08-22",
-      "nav_vnd": 136004.66,
-      "cash_vnd": 123801.78,
+      "nav_vnd": 136004.59,
+      "cash_vnd": 123801.71,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2025-08-28",
-      "nav_vnd": 136282.79,
-      "cash_vnd": 136282.79,
+      "nav_vnd": 136282.72,
+      "cash_vnd": 136282.72,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-09-03",
-      "nav_vnd": 136117.44,
-      "cash_vnd": 98075.61,
+      "nav_vnd": 136117.37,
+      "cash_vnd": 98075.54,
       "drawdown": -0.00229,
       "cppi_mult": 0.9468,
       "open_positions": 2
     },
     {
       "date": "2025-09-09",
-      "nav_vnd": 137223.26,
-      "cash_vnd": 137223.26,
+      "nav_vnd": 137223.19,
+      "cash_vnd": 137223.19,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-09-15",
-      "nav_vnd": 137223.26,
-      "cash_vnd": 137223.26,
+      "nav_vnd": 137223.19,
+      "cash_vnd": 137223.19,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-09-19",
-      "nav_vnd": 138306.86,
-      "cash_vnd": 138306.86,
+      "nav_vnd": 138306.8,
+      "cash_vnd": 138306.8,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-09-25",
-      "nav_vnd": 133349.34,
-      "cash_vnd": 84867.51,
+      "nav_vnd": 133349.27,
+      "cash_vnd": 84867.45,
       "drawdown": -0.03584,
       "cppi_mult": 0.3344,
       "open_positions": 3
     },
     {
       "date": "2025-10-01",
-      "nav_vnd": 136892.34,
-      "cash_vnd": 121304.73,
+      "nav_vnd": 136892.27,
+      "cash_vnd": 121304.67,
       "drawdown": -0.01023,
       "cppi_mult": 0.7738,
       "open_positions": 2
     },
     {
       "date": "2025-10-07",
-      "nav_vnd": 137174.1,
-      "cash_vnd": 137174.1,
+      "nav_vnd": 137174.03,
+      "cash_vnd": 137174.03,
       "drawdown": -0.00819,
       "cppi_mult": 0.8166,
       "open_positions": 0
     },
     {
       "date": "2025-10-13",
-      "nav_vnd": 137076.01,
-      "cash_vnd": 116732.7,
+      "nav_vnd": 137075.95,
+      "cash_vnd": 116732.64,
       "drawdown": -0.0089,
       "cppi_mult": 0.8016,
       "open_positions": 1
     },
     {
       "date": "2025-10-17",
-      "nav_vnd": 138527.6,
-      "cash_vnd": 110110.29,
+      "nav_vnd": 138527.54,
+      "cash_vnd": 110110.23,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 2
     },
     {
       "date": "2025-10-23",
-      "nav_vnd": 139752.65,
-      "cash_vnd": 139752.65,
+      "nav_vnd": 139752.58,
+      "cash_vnd": 139752.58,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 0
     },
     {
       "date": "2025-10-29",
-      "nav_vnd": 139630.44,
-      "cash_vnd": 71748.39,
+      "nav_vnd": 139630.37,
+      "cash_vnd": 71748.32,
       "drawdown": -0.00202,
       "cppi_mult": 0.953,
       "open_positions": 2
     },
     {
       "date": "2025-11-04",
-      "nav_vnd": 139790.99,
-      "cash_vnd": 27473.36,
+      "nav_vnd": 139790.92,
+      "cash_vnd": 27473.29,
       "drawdown": -0.00278,
       "cppi_mult": 0.9358,
       "open_positions": 3
     },
     {
       "date": "2025-11-10",
-      "nav_vnd": 140372.06,
-      "cash_vnd": 78540.44,
+      "nav_vnd": 140372.0,
+      "cash_vnd": 78540.38,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 2
     },
     {
       "date": "2025-11-14",
-      "nav_vnd": 142593.71,
-      "cash_vnd": 41597.01,
+      "nav_vnd": 142593.65,
+      "cash_vnd": 41596.96,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 3
     },
     {
       "date": "2025-11-20",
-      "nav_vnd": 139738.47,
-      "cash_vnd": 62036.26,
+      "nav_vnd": 139738.41,
+      "cash_vnd": 62036.2,
       "drawdown": -0.02002,
       "cppi_mult": 0.5844,
       "open_positions": 3
     },
     {
       "date": "2025-11-26",
-      "nav_vnd": 141895.96,
-      "cash_vnd": 104129.6,
+      "nav_vnd": 141895.91,
+      "cash_vnd": 104129.55,
       "drawdown": -0.00489,
       "cppi_mult": 0.8882,
       "open_positions": 1
     },
     {
       "date": "2025-12-02",
-      "nav_vnd": 141865.56,
-      "cash_vnd": 68094.57,
+      "nav_vnd": 141865.52,
+      "cash_vnd": 68094.52,
       "drawdown": -0.00511,
       "cppi_mult": 0.8835,
       "open_positions": 2
     },
     {
       "date": "2025-12-08",
-      "nav_vnd": 141636.48,
-      "cash_vnd": 52302.72,
+      "nav_vnd": 141636.43,
+      "cash_vnd": 52302.67,
       "drawdown": -0.00671,
       "cppi_mult": 0.8483,
       "open_positions": 3
     },
     {
       "date": "2025-12-12",
-      "nav_vnd": 142178.56,
-      "cash_vnd": 77226.22,
+      "nav_vnd": 142178.51,
+      "cash_vnd": 77226.17,
       "drawdown": -0.00291,
       "cppi_mult": 0.9327,
       "open_positions": 3
     },
     {
       "date": "2025-12-18",
-      "nav_vnd": 141858.7,
-      "cash_vnd": 73229.82,
+      "nav_vnd": 141858.64,
+      "cash_vnd": 73229.77,
       "drawdown": -0.00515,
       "cppi_mult": 0.8824,
       "open_positions": 3
     },
     {
       "date": "2025-12-24",
-      "nav_vnd": 142908.7,
-      "cash_vnd": 118377.74,
+      "nav_vnd": 142908.64,
+      "cash_vnd": 118377.68,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2025-12-30",
-      "nav_vnd": 142768.02,
-      "cash_vnd": 118377.74,
+      "nav_vnd": 142767.96,
+      "cash_vnd": 118377.68,
       "drawdown": -0.00322,
       "cppi_mult": 0.9256,
       "open_positions": 1
     },
     {
       "date": "2026-01-05",
-      "nav_vnd": 144597.81,
-      "cash_vnd": 92235.95,
+      "nav_vnd": 144597.76,
+      "cash_vnd": 92235.91,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 3
     },
     {
       "date": "2026-01-09",
-      "nav_vnd": 144073.2,
-      "cash_vnd": 85606.54,
+      "nav_vnd": 144073.16,
+      "cash_vnd": 85606.5,
       "drawdown": -0.00363,
       "cppi_mult": 0.9165,
       "open_positions": 2
     },
     {
       "date": "2026-01-15",
-      "nav_vnd": 144178.67,
-      "cash_vnd": 106402.65,
+      "nav_vnd": 144178.63,
+      "cash_vnd": 106402.61,
       "drawdown": -0.0029,
       "cppi_mult": 0.933,
       "open_positions": 1
     },
     {
       "date": "2026-01-21",
-      "nav_vnd": 143053.83,
-      "cash_vnd": 143053.83,
+      "nav_vnd": 143053.79,
+      "cash_vnd": 143053.79,
       "drawdown": -0.01636,
       "cppi_mult": 0.6521,
       "open_positions": 0
     },
     {
       "date": "2026-01-27",
-      "nav_vnd": 143053.83,
-      "cash_vnd": 143053.83,
+      "nav_vnd": 143053.79,
+      "cash_vnd": 143053.79,
       "drawdown": -0.01636,
       "cppi_mult": 0.6521,
       "open_positions": 0
     },
     {
       "date": "2026-02-02",
-      "nav_vnd": 144046.7,
-      "cash_vnd": 92936.2,
+      "nav_vnd": 144046.65,
+      "cash_vnd": 92936.15,
       "drawdown": -0.00953,
       "cppi_mult": 0.7883,
       "open_positions": 3
     },
     {
       "date": "2026-02-06",
-      "nav_vnd": 146471.39,
-      "cash_vnd": 137347.16,
+      "nav_vnd": 146471.35,
+      "cash_vnd": 137347.11,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 1
     },
     {
       "date": "2026-02-12",
-      "nav_vnd": 146117.92,
-      "cash_vnd": 132632.89,
+      "nav_vnd": 146117.87,
+      "cash_vnd": 132632.85,
       "drawdown": -0.00437,
       "cppi_mult": 0.8998,
       "open_positions": 1
     },
     {
       "date": "2026-02-18",
-      "nav_vnd": 146536.3,
-      "cash_vnd": 133314.02,
+      "nav_vnd": 146536.25,
+      "cash_vnd": 133313.97,
       "drawdown": -0.00152,
       "cppi_mult": 0.9646,
       "open_positions": 1
     },
     {
       "date": "2026-02-24",
-      "nav_vnd": 146949.93,
-      "cash_vnd": 133314.02,
+      "nav_vnd": 146949.89,
+      "cash_vnd": 133313.97,
       "drawdown": -0.00064,
       "cppi_mult": 0.985,
       "open_positions": 1
     },
     {
       "date": "2026-03-02",
-      "nav_vnd": 147090.86,
-      "cash_vnd": 98033.57,
+      "nav_vnd": 147090.82,
+      "cash_vnd": 98033.53,
       "drawdown": 0.0,
       "cppi_mult": 1.0,
       "open_positions": 3
     },
     {
       "date": "2026-03-06",
-      "nav_vnd": 146808.43,
-      "cash_vnd": 66812.46,
+      "nav_vnd": 146808.4,
+      "cash_vnd": 66812.43,
       "drawdown": -0.00192,
       "cppi_mult": 0.9553,
       "open_positions": 3
     },
     {
       "date": "2026-03-12",
-      "nav_vnd": 146587.0,
-      "cash_vnd": 99342.26,
+      "nav_vnd": 146586.97,
+      "cash_vnd": 99342.22,
       "drawdown": -0.00734,
       "cppi_mult": 0.8347,
       "open_positions": 2
     },
     {
       "date": "2026-03-18",
-      "nav_vnd": 145281.46,
-      "cash_vnd": 85372.85,
+      "nav_vnd": 145281.42,
+      "cash_vnd": 85372.81,
       "drawdown": -0.01618,
       "cppi_mult": 0.6555,
       "open_positions": 3
     },
     {
       "date": "2026-03-24",
-      "nav_vnd": 143764.21,
-      "cash_vnd": 87001.97,
+      "nav_vnd": 143764.17,
+      "cash_vnd": 87001.93,
       "drawdown": -0.02646,
       "cppi_mult": 0.4744,
       "open_positions": 3
     },
     {
       "date": "2026-03-30",
-      "nav_vnd": 143779.38,
-      "cash_vnd": 133020.4,
+      "nav_vnd": 143779.34,
+      "cash_vnd": 133020.36,
       "drawdown": -0.02635,
       "cppi_mult": 0.476,
       "open_positions": 1
     },
     {
       "date": "2026-04-03",
-      "nav_vnd": 144178.15,
-      "cash_vnd": 144178.15,
+      "nav_vnd": 144178.11,
+      "cash_vnd": 144178.11,
       "drawdown": -0.02365,
       "cppi_mult": 0.5209,
       "open_positions": 0
     },
     {
       "date": "2026-04-09",
-      "nav_vnd": 144178.15,
-      "cash_vnd": 144178.15,
+      "nav_vnd": 144178.11,
+      "cash_vnd": 144178.11,
       "drawdown": -0.02365,
       "cppi_mult": 0.5209,
       "open_positions": 0
     },
     {
       "date": "2026-04-15",
-      "nav_vnd": 144178.15,
-      "cash_vnd": 144178.15,
+      "nav_vnd": 144178.11,
+      "cash_vnd": 144178.11,
       "drawdown": -0.02365,
       "cppi_mult": 0.5209,
       "open_positions": 0
     },
     {
       "date": "2026-04-21",
-      "nav_vnd": 144178.15,
-      "cash_vnd": 144178.15,
+      "nav_vnd": 144178.11,
+      "cash_vnd": 144178.11,
       "drawdown": -0.02365,
       "cppi_mult": 0.5209,
       "open_positions": 0
     },
     {
       "date": "2026-04-27",
-      "nav_vnd": 144178.15,
-      "cash_vnd": 144178.15,
+      "nav_vnd": 144178.11,
+      "cash_vnd": 144178.11,
       "drawdown": -0.02365,
       "cppi_mult": 0.5209,
       "open_positions": 0
     },
     {
       "date": "2026-05-01",
-      "nav_vnd": 144514.44,
-      "cash_vnd": 136363.58,
+      "nav_vnd": 144514.4,
+      "cash_vnd": 136363.54,
       "drawdown": -0.02138,
       "cppi_mult": 0.5603,
       "open_positions": 1
     },
     {
       "date": "2026-05-07",
-      "nav_vnd": 144968.37,
-      "cash_vnd": 135312.48,
+      "nav_vnd": 144968.33,
+      "cash_vnd": 135312.44,
       "drawdown": -0.0183,
       "cppi_mult": 0.6157,
       "open_positions": 1
     },
     {
       "date": "2026-05-13",
-      "nav_vnd": 145092.54,
-      "cash_vnd": 132230.22,
+      "nav_vnd": 145092.5,
+      "cash_vnd": 132230.18,
       "drawdown": -0.01746,
       "cppi_mult": 0.6313,
       "open_positions": 2
     },
     {
       "date": "2026-05-19",
-      "nav_vnd": 145214.71,
-      "cash_vnd": 106576.92,
+      "nav_vnd": 145214.67,
+      "cash_vnd": 106576.88,
       "drawdown": -0.01663,
       "cppi_mult": 0.6469,
       "open_positions": 3
     },
     {
       "date": "2026-05-25",
-      "nav_vnd": 145822.21,
-      "cash_vnd": 123011.83,
+      "nav_vnd": 145822.17,
+      "cash_vnd": 123011.79,
       "drawdown": -0.01252,
       "cppi_mult": 0.7271,
       "open_positions": 2
     },
     {
       "date": "2026-05-29",
-      "nav_vnd": 145164.45,
-      "cash_vnd": 117715.82,
+      "nav_vnd": 145164.41,
+      "cash_vnd": 117715.78,
       "drawdown": -0.01697,
       "cppi_mult": 0.6405,
       "open_positions": 2
     },
     {
       "date": "2026-06-04",
-      "nav_vnd": 144551.73,
-      "cash_vnd": 106648.43,
+      "nav_vnd": 144551.69,
+      "cash_vnd": 106648.39,
       "drawdown": -0.02112,
       "cppi_mult": 0.5647,
       "open_positions": 2
     },
     {
       "date": "2026-06-10",
-      "nav_vnd": 142108.15,
-      "cash_vnd": 107002.22,
+      "nav_vnd": 142108.11,
+      "cash_vnd": 107002.18,
       "drawdown": -0.03767,
       "cppi_mult": 0.31,
       "open_positions": 3
     },
     {
       "date": "2026-06-16",
-      "nav_vnd": 143004.51,
-      "cash_vnd": 107002.22,
+      "nav_vnd": 143004.47,
+      "cash_vnd": 107002.18,
       "drawdown": -0.0316,
       "cppi_mult": 0.3947,
       "open_positions": 3
     },
     {
       "date": "2026-06-22",
-      "nav_vnd": 141463.76,
-      "cash_vnd": 115136.42,
+      "nav_vnd": 141463.72,
+      "cash_vnd": 115136.38,
       "drawdown": -0.04203,
       "cppi_mult": 0.2555,
       "open_positions": 2
     },
     {
       "date": "2026-06-26",
-      "nav_vnd": 139899.43,
-      "cash_vnd": 130131.48,
+      "nav_vnd": 139899.39,
+      "cash_vnd": 130131.44,
       "drawdown": -0.05263,
       "cppi_mult": 0.145,
       "open_positions": 3
     },
     {
       "date": "2026-07-02",
-      "nav_vnd": 140285.58,
-      "cash_vnd": 137521.03,
+      "nav_vnd": 140285.54,
+      "cash_vnd": 137520.99,
       "drawdown": -0.05001,
       "cppi_mult": 0.1694,
       "open_positions": 1
     },
     {
       "date": "2026-07-08",
-      "nav_vnd": 140364.68,
-      "cash_vnd": 140364.68,
+      "nav_vnd": 140364.64,
+      "cash_vnd": 140364.64,
       "drawdown": -0.04948,
       "cppi_mult": 0.1747,
       "open_positions": 0
     },
     {
       "date": "2026-07-14",
-      "nav_vnd": 140391.04,
-      "cash_vnd": 140391.04,
+      "nav_vnd": 140391.0,
+      "cash_vnd": 140391.0,
       "drawdown": -0.0493,
       "cppi_mult": 0.1764,
       "open_positions": 0
     },
     {
       "date": "2026-07-20",
-      "nav_vnd": 140687.19,
-      "cash_vnd": 120154.85,
+      "nav_vnd": 140687.15,
+      "cash_vnd": 120154.81,
       "drawdown": -0.04729,
       "cppi_mult": 0.1968,
       "open_positions": 3
     },
     {
       "date": "2026-07-24",
-      "nav_vnd": 140963.77,
-      "cash_vnd": 126986.74,
+      "nav_vnd": 140963.73,
+      "cash_vnd": 126986.69,
       "drawdown": -0.04542,
       "cppi_mult": 0.2168,
       "open_positions": 2
     },
     {
       "date": "2026-07-30",
-      "nav_vnd": 141329.94,
-      "cash_vnd": 134572.1,
+      "nav_vnd": 141329.9,
+      "cash_vnd": 134572.06,
       "drawdown": -0.04294,
       "cppi_mult": 0.2448,
       "open_positions": 1
     },
     {
       "date": "2026-08-05",
-      "nav_vnd": 141655.32,
-      "cash_vnd": 137986.33,
+      "nav_vnd": 141655.28,
+      "cash_vnd": 137986.28,
       "drawdown": -0.04074,
       "cppi_mult": 0.2712,
       "open_positions": 1
     },
     {
       "date": "2026-08-11",
-      "nav_vnd": 141669.26,
-      "cash_vnd": 141669.26,
+      "nav_vnd": 141669.22,
+      "cash_vnd": 141669.22,
       "drawdown": -0.04064,
       "cppi_mult": 0.2723,
       "open_positions": 0
     },
     {
       "date": "2026-08-17",
-      "nav_vnd": 141711.74,
-      "cash_vnd": 141711.74,
+      "nav_vnd": 141711.7,
+      "cash_vnd": 141711.7,
       "drawdown": -0.04036,
       "cppi_mult": 0.2759,
       "open_positions": 0
     },
     {
       "date": "2026-08-21",
-      "nav_vnd": 141676.58,
-      "cash_vnd": 130177.79,
+      "nav_vnd": 141676.54,
+      "cash_vnd": 130177.75,
       "drawdown": -0.04059,
       "cppi_mult": 0.2729,
       "open_positions": 2
     },
     {
       "date": "2026-08-27",
-      "nav_vnd": 141966.48,
-      "cash_vnd": 133057.35,
+      "nav_vnd": 141966.44,
+      "cash_vnd": 133057.31,
       "drawdown": -0.03863,
       "cppi_mult": 0.2976,
       "open_positions": 2
     },
     {
       "date": "2026-09-02",
-      "nav_vnd": 141808.44,
-      "cash_vnd": 125403.18,
+      "nav_vnd": 141808.4,
+      "cash_vnd": 125403.14,
       "drawdown": -0.0397,
       "cppi_mult": 0.284,
       "open_positions": 2
     },
     {
       "date": "2026-09-08",
-      "nav_vnd": 142054.73,
-      "cash_vnd": 134643.27,
+      "nav_vnd": 142054.69,
+      "cash_vnd": 134643.23,
       "drawdown": -0.03803,
       "cppi_mult": 0.3053,
       "open_positions": 1
     },
     {
       "date": "2026-09-14",
-      "nav_vnd": 142211.16,
-      "cash_vnd": 122865.41,
+      "nav_vnd": 142211.11,
+      "cash_vnd": 122865.37,
       "drawdown": -0.03697,
       "cppi_mult": 0.3192,
       "open_positions": 3
     },
     {
       "date": "2026-09-18",
-      "nav_vnd": 142876.79,
-      "cash_vnd": 141256.58,
+      "nav_vnd": 142876.75,
+      "cash_vnd": 141256.54,
       "drawdown": -0.03247,
       "cppi_mult": 0.382,
       "open_positions": 1
     },
     {
       "date": "2026-09-24",
-      "nav_vnd": 142989.9,
-      "cash_vnd": 142989.9,
+      "nav_vnd": 142989.86,
+      "cash_vnd": 142989.86,
       "drawdown": -0.0317,
       "cppi_mult": 0.3932,
       "open_positions": 0
     },
     {
       "date": "2026-09-30",
-      "nav_vnd": 143129.89,
-      "cash_vnd": 123351.83,
+      "nav_vnd": 143129.85,
+      "cash_vnd": 123351.79,
       "drawdown": -0.03075,
       "cppi_mult": 0.4073,
       "open_positions": 2
     },
     {
       "date": "2026-10-06",
-      "nav_vnd": 143492.96,
-      "cash_vnd": 129917.26,
+      "nav_vnd": 143492.92,
+      "cash_vnd": 129917.22,
       "drawdown": -0.02829,
       "cppi_mult": 0.4451,
       "open_positions": 1
     },
     {
       "date": "2026-10-12",
-      "nav_vnd": 142363.77,
-      "cash_vnd": 116597.3,
+      "nav_vnd": 142363.73,
+      "cash_vnd": 116597.26,
       "drawdown": -0.03594,
       "cppi_mult": 0.3331,
       "open_positions": 3
     },
     {
       "date": "2026-10-16",
-      "nav_vnd": 142135.24,
-      "cash_vnd": 116597.3,
+      "nav_vnd": 142135.2,
+      "cash_vnd": 116597.26,
       "drawdown": -0.03749,
       "cppi_mult": 0.3124,
       "open_positions": 3
     },
     {
       "date": "2026-10-22",
-      "nav_vnd": 142205.32,
-      "cash_vnd": 125738.83,
+      "nav_vnd": 142205.28,
+      "cash_vnd": 125738.79,
       "drawdown": -0.03701,
       "cppi_mult": 0.3187,
       "open_positions": 2
     },
     {
       "date": "2026-10-28",
-      "nav_vnd": 141723.51,
-      "cash_vnd": 136181.35,
+      "nav_vnd": 141723.47,
+      "cash_vnd": 136181.3,
       "drawdown": -0.04028,
       "cppi_mult": 0.2769,
       "open_positions": 1
     },
     {
       "date": "2026-11-03",
-      "nav_vnd": 141512.92,
-      "cash_vnd": 124907.54,
+      "nav_vnd": 141512.88,
+      "cash_vnd": 124907.5,
       "drawdown": -0.0417,
       "cppi_mult": 0.2595,
       "open_positions": 3
     },
     {
       "date": "2026-11-09",
-      "nav_vnd": 141604.1,
-      "cash_vnd": 136524.19,
+      "nav_vnd": 141604.06,
+      "cash_vnd": 136524.15,
       "drawdown": -0.04108,
       "cppi_mult": 0.2669,
       "open_positions": 1
     },
     {
       "date": "2026-11-13",
-      "nav_vnd": 141491.43,
-      "cash_vnd": 141491.43,
+      "nav_vnd": 141491.39,
+      "cash_vnd": 141491.39,
       "drawdown": -0.04185,
       "cppi_mult": 0.2577,
       "open_positions": 0
     },
     {
       "date": "2026-11-19",
-      "nav_vnd": 141055.24,
-      "cash_vnd": 124592.52,
+      "nav_vnd": 141055.2,
+      "cash_vnd": 124592.48,
       "drawdown": -0.0448,
       "cppi_mult": 0.2237,
       "open_positions": 3
     },
     {
       "date": "2026-11-25",
-      "nav_vnd": 141458.42,
-      "cash_vnd": 134016.25,
+      "nav_vnd": 141458.38,
+      "cash_vnd": 134016.2,
       "drawdown": -0.04207,
       "cppi_mult": 0.2551,
       "open_positions": 2
     },
     {
       "date": "2026-11-27",
-      "nav_vnd": 141519.42,
-      "cash_vnd": 138261.09,
+      "nav_vnd": 141519.38,
+      "cash_vnd": 138261.05,
       "drawdown": -0.04166,
       "cppi_mult": 0.26,
       "open_positions": 1
@@ -5770,7 +5770,7 @@
       "side": "BUY",
       "reason": "BUY_LIMIT_FILLED",
       "units": 0.000665,
-      "price_vnd": 7900108.04,
+      "price_vnd": 7900108.03,
       "fee_vnd": 1.84,
       "pnl_vnd": 0.0,
       "pnl_pct": 0.0
@@ -5842,7 +5842,7 @@
       "side": "SELL",
       "reason": "TP1_INTRADAY",
       "units": 0.000149,
-      "price_vnd": 8163321.84,
+      "price_vnd": 8163321.88,
       "fee_vnd": 0.43,
       "pnl_vnd": 18.34,
       "pnl_pct": 0.01532
@@ -5854,7 +5854,7 @@
       "side": "BUY",
       "reason": "BUY_LIMIT_FILLED",
       "units": 0.000599,
-      "price_vnd": 8034547.74,
+      "price_vnd": 8034547.7,
       "fee_vnd": 1.68,
       "pnl_vnd": 0.0,
       "pnl_pct": 0.0
