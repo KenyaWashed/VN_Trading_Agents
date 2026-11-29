@@ -221,6 +221,7 @@ def run_smoke_check() -> None:
         "data/accounts_arena.json",
         "data/signals_tickets.json",
         "data/weekly_evolution.json",
+        "data/v81_multimarket.json",
     ]
     missing = [f for f in required_files if not (SITE_DIR / f).exists()]
     if missing:

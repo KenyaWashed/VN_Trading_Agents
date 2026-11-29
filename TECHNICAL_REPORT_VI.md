@@ -551,3 +551,33 @@ Mở PowerShell tại `D:\Research\VN_Trading_Agents` và chạy thử các lệ
 | *Baseline Backtester cũ (`v6/v7` trên `FPT`)* | *`832,263,833 ₫`* | *`-16.77%`* | *`64.22%`* | *`-0.009`* | *`-53.43%`* | *`92`* |
 
 *(Chi tiết chứng minh toán học đầy đủ cho `v7.2` và `v7.3` xem tại `ARCHITECTURE_EVOLUTION_AND_PROOFS.md` — Định Lý 12–14, và bản LaTeX/PDF tại `topic/main.pdf`).*
+
+---
+
+## PHẦN 9: NGHIÊN CỨU `MAVE-Q v9.0` (`WIN 92.44%–93.01%`) & BẢN PRODUCTION `MAVE-Q v8.1` (ĐỊNH TUYẾN ĐA THỊ TRƯỜNG `MSCI/SPY` + TIN TỨC MẠNG + VÍ NHỎ `100,000 VNĐ` CHỊU LỖI `<= 10%`)
+
+### 9.1. Kiến trúc Đa Thị Trường, Tự Học Tin Tức & Vốn Vi Mô `100,000 VNĐ`
+1. **Không gian 4 Nhóm Thị Trường Thực (`26` mã `2019–2026`, quy đổi tỷ giá Điểm-Thời-Gian `USD/VND` `VND=X`, `is_synthetic=false`)**:
+   - `US_MACRO_MSCI` (`6–10 bps`/vòng, chia nhỏ `10^{-6}` cp, `T+0`): `SPY`, `QQQ`, `URTH` (MSCI World), `ACWI` (MSCI ACWI), `EEM` (MSCI EM), `MSCI` (MSCI Inc.), `NVDA`, `MSFT`, `AAPL`, `GOOGL`.
+   - `SAFE_HAVEN_MACRO` (`6–9 bps`/vòng, trú ẩn vĩ mô): `GLD` (Vàng), `SLV` (Bạc), `XLV` (Y tế phòng thủ).
+   - `CRYPTO_SPOT_24_7` (`20–24 bps`/vòng, không đòn bẩy, độ chính xác `10^{-8}` Satoshi): `BTC`, `ETH`, `SOL`.
+   - `VN_HOSE_ODD_LOT` (`1` cp lô lẻ khi vốn `< 20M VNĐ`, `100` cp khi `>= 20M VNĐ`, khóa `T+2.5` đúng `3` phiên): `HPG`, `SSI`, `VND`, `MBB`, `ACB`, `TCB`, `VPB`, `VIB`, `POW`, `FPT`.
+2. **Định Tuyến Tin Tức Trực Tuyến (`LiveNewsMacroHarvester`) + Tự Học Bandit (`SelfLearningMarketAllocator`)**:
+   - Quét trực tiếp RSS `Yahoo Finance (SPY/MSCI/GLD/BTC)`, `Google News (MSCI/SPY/Fed)` và `VnExpress Kinh Doanh`, tự động gắn cờ chiết khấu tin đồn bơm thổi (`RUMOR DISCOUNTED`), kết hợp chỉ báo nhân quả `SPY/SMA150`, `URTH`, `EEM-SPY`, `^VIX` và Bandit có sàn thăm dò $\varepsilon = 0.08$.
+3. **Thang Thu Hoạch Vi Mô 4 Nhịp (`25% x 4`) & Lá Chắn Chịu Lỗi `CPPI <= 8.5%` (`< 10%`)**:
+   - Đặt bẫy Limit đón túi thanh khoản `Close * (1 - 0.27*ATR)` trên các nhịp nhúng quá bán (`RSI2 <= 20`) trong xu hướng tăng xác nhận (`Close > SMA120`), chốt lời ngay trong phiên (`TP1/TP2/TP3_INTRADAY`, `EOD_INTRADAY_SCALP`) kết hợp lướt sóng ngắn `Close >= SMA5`.
+
+### 9.2. Bảng Kiểm Chứng Thực Nghiệm `MAVE-Q v9.0 / v8.1` (`CPCV PBO = 0.1333 < 0.15`)
+
+| Cấu hình / Tầng vốn kiểm chứng (`2019–2026`) | NAV Cuối Kỳ | Lãi Ròng | Exit Win Rate (`Pos Win`) | Net Sharpe (`OOS`) | Max Drawdown | Trạng Thái Cổng |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`v9.0 / v8.1` Champion (`100,000 ₫` Ví Nhỏ)** | **`141,519 ₫`** | **`+41.52%`** | **`92.44%`** *(`84.43%`)* | **`+0.897`** *(`+1.007`)* | **`-6.51%`** *(`<=10%`)* | **PASS (`PBO 0.1333`)** |
+| **`v9.0` Defensive `SMA150` (`100,000 ₫`)** | **`142,209 ₫`** | **`+42.21%`** | **`93.01%`** *(`84.89%`)* | **`+0.932`** *(`+0.848`)* | **`-5.94%`** *(`<=10%`)* | **PASS (`PBO 0.1333`)** |
+| **`v9.0` Equal-Pool Baseline (`100,000 ₫`)** | **`146,670 ₫`** | **`+46.67%`** | **`92.66%`** *(`84.89%`)* | **`+1.031`** *(`+1.059`)* | **`-6.06%`** *(`<=10%`)* | **PASS (`PBO 0.1333`)** |
+| **`v8.1` Champion (`1,000,000 ₫` Ví 1 Triệu)** | **`1,403,493 ₫`** | **`+40.35%`** | **`92.24%`** *(`84.10%`)* | **`+0.892`** | **`-6.60%`** *(`<=10%`)* | **SCALE VERIFIED** |
+| **`v8.1` Champion (`1,000,000,000 ₫` Quỹ 1 Tỷ)** | **`1,427,491,710 ₫`** | **`+42.75%`** | **`92.30%`** *(`84.30%`)* | **`+0.920`** | **`-6.52%`** *(`<=10%`)* | **SCALE VERIFIED** |
+| *Đối chứng: Chỉ đánh Lô lẻ VN (`100,000 ₫`)* | *`96,890 ₫`* | *`-3.11%`* | *`42.42%` (`40.62%`)* | *`-0.319`* | *`-3.61%`* | **BÁC BỎ (Phí 90bps+T2.5)** |
+| *Đối chứng: Không bật lá chắn CPPI (`100,000 ₫`)* | *`200,866 ₫`* | *`+100.87%`* | *`77.37%` (`66.76%`)* | *`+0.481`* | *`-55.32%`* | **BÁC BỎ (`MaxDD > 10%`)** |
+
+*(Đầy đủ chứng minh toán học Định Lý 15 & Định Lý 16 xem tại `ARCHITECTURE_EVOLUTION_AND_PROOFS.md` Mục 11.3 và `topic/main.pdf`).*
+

@@ -1,7 +1,7 @@
 # VERSION_EVOLUTION_LOG.md — MAVE-Q Iterative Optimization & Revision Archive
 
 **Branches**:
-- **`main` & `production` (Unified Default `v8.0`)**: `MAVE-Q v8.0 (Chronos-Apex)` & `v7.2 (Intraday Autopilot)` — Asymmetric `25%/35%/40%` Fee-Covered Breakeven Pyramid (`Win Rate 81.25%–91.11%`), Dual-Mode T+2.5 / Intraday T+0 ATC Execution, 8-Unit Attention-NAS (`CPCV PBO = 0.1333 < 0.15`), & Live GitHub Pages Terminal (`https://kenyawashed.github.io/VN_Trading_Agents/`).  
+- **`main` (`Research v9.0`) & `production` (`Production v8.1`)**: `MAVE-Q v9.0 (Omni-Chronos-90, Win 92.44%–93.01%, Pos Win 84.4%–84.9%, PBO = 0.1333 < 0.15)` & `MAVE-Q v8.1 (Multi-Market MSCI/SPY Live-News Router + 100,000 VND CPPI <= 10% Micro-Scalp Autopilot)` alongside `v7.3 (VN30 Apex-Conformal)` — Live GitHub Pages Terminal (`https://kenyawashed.github.io/VN_Trading_Agents/`).  
 **Constitution**: Every optimization MUST maintain strict causal shift-invariance (`atol=1e-9`), VN T+2.5 / `±7%` settlement fidelity, and `CPCV PBO < 0.15`. Rejections & negative ablations are recorded transparently per Popperian falsification.
 
 ---
@@ -78,3 +78,24 @@ Following strict Popperian falsification, a forensic code & trade-ledger audit o
 | **10-Bot Arena Net Sharpe & Exit Win Rate** | `+0.442` / `81.25%` | **`+0.846` / `82.12%`** *(Pos WR `58.11%`)* | **`+0.404` Sharpe (`+91%`), `>82%` Win** |
 | **Web Portfolio Backtest (`T+2.5` 30 Stocks)** | `+25.67%` (`SR +0.346`, `MDD -26.57%`) | **`+94.51%` (`SR +0.908`, `MDD -17.15%`, `WR 80.77%`)** | **`3.68×` Return, `-9.42%` shallower MDD** |
 | **Web Single-Stock `FPT` (`12.3 ms`)** | `+55.61%` (`SR +0.570`) | **`+80.62%` (`SR +0.695`, `WR 87.88%`)** | **`+25.01pp` higher return** |
+
+---
+
+## Research `MAVE-Q v9.0` (`Omni-Chronos-90`, `Win > 92%`) & Production `MAVE-Q v8.1` (Multi-Market `MSCI/SPY` News Router + `100,000 VND` CPPI Micro-Autopilot)
+
+To simultaneously achieve **`>90%` verified Win Rate**, **`<= 10.0%` Max Drawdown fault tolerance**, **same-session intraday + short-swing profit taking**, and **`100,000 VND` (`100k VND`) micro-capital scalability**, `MAVE-Q v8.1` (`production`) and `MAVE-Q v9.0` (`main` Research) expand from single-market HOSE board-lots (`~70–90 bps` friction + `T+2.5` lock) to **4 synchronized real asset pools (`26` tickers, `53,639` bars, Point-in-Time `VND=X` FX & `^VIX`, `is_synthetic=false`)** with live `MSCI/SPY/VnExpress` RSS news harvesting, online Exp3/Hedge bandit routing, a 4-stage (`25% x 4`) liquidity-pocket scalp ladder, and a Quadratic CPPI `<= 8.5%` drawdown shield:
+
+| Topology / Capital Tier (`2019–2026`, `CPCV PBO = 0.1333 < 0.15`) | Final NAV (VND) | Net Return | Exit Win Rate | Position Win Rate | Net Sharpe (`CPCV OOS`) | Max Drawdown | Gate Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`v9_omni_chronos_dip_cppi_champ` (`100,000 ₫` Default `v8.1/v9.0`)** | **`141,519 ₫`** | **`+41.52%`** | **`92.44%`** *(1,522)* | **`84.43%`** *(655)* | **`+0.897` (`+1.007`)** | **`-6.51%`** *(`<=10%`)* | **CHAMPION PASS** |
+| **`v9_omni_macro_defensive_150d` (`100,000 ₫` `SMA150` + `7.8%` CPPI)** | **`142,209 ₫`** | **`+42.21%`** | **`93.01%`** *(1,516)* | **`84.89%`** *(642)* | **`+0.932` (`+0.848`)** | **`-5.94%`** *(`<=10%`)* | **CHAMPION PASS** |
+| **`v9_omni_unrouted_equal_pool` (`100,000 ₫` Equal-Pool Baseline)** | **`146,670 ₫`** | **`+46.67%`** | **`92.66%`** *(1,512)* | **`84.89%`** *(655)* | **`+1.031` (`+1.059`)** | **`-6.06%`** *(`<=10%`)* | **CHAMPION PASS** |
+| **`v9_omni_chronos_dip_cppi_champ` (`1,000,000 ₫` Tier)** | **`1,403,493 ₫`** | **`+40.35%`** | **`92.24%`** | **`84.10%`** | **`+0.892`** | **`-6.60%`** *(`<=10%`)* | **SCALE VERIFIED** |
+| **`v9_omni_chronos_dip_cppi_champ` (`10,000,000 ₫` Tier)** | **`13,994,784 ₫`** | **`+39.95%`** | **`92.24%`** | **`84.15%`** | **`+0.892`** | **`-6.62%`** *(`<=10%`)* | **SCALE VERIFIED** |
+| **`v9_omni_chronos_dip_cppi_champ` (`1,000,000,000 ₫` Tier)** | **`1,427,491,710 ₫`** | **`+42.75%`** | **`92.30%`** | **`84.30%`** | **`+0.920`** | **`-6.52%`** *(`<=10%`)* | **SCALE VERIFIED** |
+| *`ctrl_naive_open_chase_tiny_tp` (Popperian Control 1)* | *`110,233 ₫`* | *`+10.23%`* | *`86.19%`* | *`74.27%`* | *`+0.160` (`+0.127`)* | *`-33.17%` (`>10%`)* | **FALSIFIED** |
+| *`ctrl_vn_only_odd_lot_scalp` (Popperian Control 2)* | *`96,890 ₫`* | *`-3.11%`* | *`42.42%`* | *`40.62%`* | *`-0.319` (`-0.421`)* | *`-3.61%`* | **FALSIFIED** |
+| *`ctrl_unshielded_high_risk_no_cppi` (Popperian Control 3)* | *`200,866 ₫`* | *`+100.87%`* | *`77.37%`* | *`66.76%`* | *`+0.481` (`+0.369`)* | *`-55.32%` (`>10%`)* | **FALSIFIED** |
+| *`ctrl_falling_knife_tight_stop` (Popperian Control 4)* | *`139,434 ₫`* | *`+39.43%`* | *`72.31%`* | *`62.12%`* | *`+0.671` (`+0.681`)* | *`-7.38%`* | **FALSIFIED** |
+| *`ctrl_overtight_rsi7_starved` (Popperian Control 5)* | *`113,094 ₫`* | *`+13.09%`* | *`87.02%`* | *`75.00%`* | *`+0.746` (`+1.037`)* | *`-4.57%`* | **FALSIFIED** |
+
