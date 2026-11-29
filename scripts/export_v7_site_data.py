@@ -112,7 +112,13 @@ def main() -> None:
             if "win_rate" in summary_full
             else round((wins / len(sells) * 100.0) if sells else 0.0, 1)
         )
+        pos_win_pct = (
+            round(float(summary_full["position_win_rate"]) * 100.0, 2)
+            if "position_win_rate" in summary_full
+            else win_pct
+        )
         closed_cnt = int(summary_full.get("trades_closed", len(sells)))
+        pos_closed_cnt = int(summary_full.get("positions_closed", 0))
 
         leaderboard.append(
             {
@@ -124,7 +130,9 @@ def main() -> None:
                 "net_sharpe": round(sharpe, 3),
                 "max_drawdown_pct": round(float(b.get("max_drawdown", 0.0)) * 100.0, 2),
                 "win_rate_pct": win_pct,
+                "position_win_rate_pct": pos_win_pct,
                 "trades_closed": closed_cnt,
+                "positions_closed": pos_closed_cnt,
                 "open_positions": len(b.get("positions", {})),
                 "event_counts": b.get("event_counts", {}),
             }

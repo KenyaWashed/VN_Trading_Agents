@@ -437,7 +437,8 @@
         }
 
         if (v8PyramidMode) {
-          pos.peakPrice = Math.max(pos.peakPrice || 0.0, bar.high);
+          var tp2WasHit = Boolean(pos.tp2Hit);
+          var beLocked = pos.slPrice >= avgEntry * 1.008;
           function availRem(p) {
             var s = 0;
             for (var li = 0; li < p.lots.length; li++) {
@@ -446,39 +447,40 @@
             return s;
           }
           if (bar.open <= pos.slPrice) {
-            var rsnOpen = pos.tp2Hit ? "PROFIT_LOCK_STOP" : (pos.tp1Hit ? "BREAKEVEN_STOP" : "SL_GAP_DOWN");
+            var rsnOpen = pos.tp2Hit ? "PROFIT_LOCK_STOP" : (beLocked ? "BREAKEVEN_STOP" : "SL_GAP_DOWN");
             sellAvailable(pos, avail, bar.open, dStr, bar, rsnOpen);
           } else if (bar.low <= pos.slPrice) {
-            var rsnLow = pos.tp2Hit ? "PROFIT_LOCK_STOP" : (pos.tp1Hit ? "BREAKEVEN_STOP" : "SL_HARD");
+            var rsnLow = pos.tp2Hit ? "PROFIT_LOCK_STOP" : (beLocked ? "BREAKEVEN_STOP" : "SL_HARD");
             var slFillV8 = Math.max(bar.floor, Math.min(bar.high, pos.slPrice));
             sellAvailable(pos, avail, slFillV8, dStr, bar, rsnLow);
+          } else if (tp2WasHit && pos.peakPrice > 0.0 && bar.low <= Math.max(pos.slPrice, roundHoseTick(pos.peakPrice * (1.0 - pos.trailingStopPct)))) {
+            var trailPxV8 = Math.max(pos.slPrice, roundHoseTick(pos.peakPrice * (1.0 - pos.trailingStopPct)));
+            var trailFillV8 = Math.max(bar.floor, bar.open < trailPxV8 ? Math.min(bar.open, trailPxV8) : trailPxV8);
+            sellAvailable(pos, avail, trailFillV8, dStr, bar, "TRAILING_STOP");
           } else {
             if (!pos.tp1Hit && bar.high >= pos.tp1Price) {
-              var q1V8 = avail >= 400 ? Math.max(100, Math.floor((avail * 0.25) / 100) * 100) : Math.max(100, Math.floor(avail / 2 / 100) * 100);
+              var q1V8 = avail >= 500
+                ? Math.max(100, Math.floor((avail * 0.20) / 100) * 100)
+                : (avail >= 400 ? Math.max(100, Math.floor((avail * 0.25) / 100) * 100) : Math.max(100, Math.floor(avail / 2 / 100) * 100));
               q1V8 = Math.min(q1V8, avail);
               var tp1FillV8 = Math.min(bar.ceiling, Math.max(bar.open, pos.tp1Price));
               sellAvailable(pos, q1V8, tp1FillV8, dStr, bar, "TP1_PARTIAL");
               pos.tp1Hit = true;
-              pos.slPrice = Math.max(pos.slPrice, roundHoseTick(avgEntry * 1.010));
+              pos.peakPrice = Math.max(pos.peakPrice || 0.0, bar.high);
             }
             var rem1 = availRem(pos);
             if (!pos.tp2Hit && pos.tp1Hit && rem1 >= 200 && bar.high >= pos.tp2Price) {
-              var q2V8 = Math.min(rem1, Math.max(100, Math.floor((rem1 * 0.35) / 100) * 100));
+              var q2V8 = Math.min(rem1, Math.max(100, Math.floor((rem1 * 0.45) / 100) * 100));
               var tp2FillV8 = Math.min(bar.ceiling, Math.max(bar.open, pos.tp2Price));
               sellAvailable(pos, q2V8, tp2FillV8, dStr, bar, q2V8 < rem1 ? "TP2_PARTIAL" : "TP2_FULL");
               pos.tp2Hit = true;
-              pos.slPrice = Math.max(pos.slPrice, pos.tp1Price);
+              pos.slPrice = Math.max(pos.slPrice, roundHoseTick(avgEntry * 1.010), pos.tp1Price);
+              pos.peakPrice = Math.max(pos.peakPrice || 0.0, bar.high);
             }
             var rem2 = availRem(pos);
             var tp3PxV8 = pos.tp3Price && pos.tp3Price > pos.tp2Price ? pos.tp3Price : pos.tp2Price * 1.08;
             if (rem2 >= 100 && bar.high >= tp3PxV8) {
               sellAvailable(pos, rem2, Math.min(bar.ceiling, Math.max(bar.open, tp3PxV8)), dStr, bar, "TP3_FULL");
-            } else if (rem2 >= 100 && pos.tp1Hit && pos.peakPrice > 0.0) {
-              var trailPxV8 = Math.max(pos.slPrice, roundHoseTick(pos.peakPrice * (1.0 - pos.trailingStopPct)));
-              if (bar.low <= trailPxV8) {
-                var trailFillV8 = Math.max(bar.floor, bar.open < trailPxV8 ? Math.min(bar.open, trailPxV8) : trailPxV8);
-                sellAvailable(pos, rem2, trailFillV8, dStr, bar, "TRAILING_STOP");
-              }
             }
           }
         } else if (bar.open <= pos.slPrice) {
@@ -658,8 +660,8 @@
     var intradaySameDay = params.intradaySameDay !== undefined ? Boolean(params.intradaySameDay) : false;
     var enforceT25 = intradaySameDay ? false : (params.enforceT25 !== undefined ? Boolean(params.enforceT25) : true);
 
-    // Mode A: Full 30-Stock MAVE-Q v8.0 Portfolio Backtest (< 35ms)
-    if (symbol === "MAVE-Q_v8_PORTFOLIO" && params.allCandlesBySymbol) {
+    // Mode A: Full 30-Stock MAVE-Q v7.3 Portfolio Backtest (< 35ms)
+    if ((symbol === "MAVE-Q_v73_PORTFOLIO" || symbol === "MAVE-Q_v8_PORTFOLIO") && params.allCandlesBySymbol) {
       var allMap = params.allCandlesBySymbol;
       var symsList = Object.keys(allMap).filter(function (s) { return s !== "VNINDEX"; }).sort();
       var dateSet = {};
@@ -797,19 +799,19 @@
           }
         } else if (sigByDate[dtStr]) {
           var initCapP = Number(params.initialCapitalVnd || 1000000000.0);
-          var candsV8 = sigByDate[dtStr].cands || [];
-          for (var cV = 0; cV < Math.min(6, candsV8.length); cV++) {
+          var candsV8 = (sigByDate[dtStr].cands || []).filter(function (x) { return Number(x.alpha || 0) >= 0.55; });
+          for (var cV = 0; cV < Math.min(4, candsV8.length); cV++) {
             var cd = candsV8[cV];
             var atrC = cd.atr || 0.024;
             var eLoP = roundHoseTick(cd.close * (1.0 - Math.max(0.003, entryLowPct)));
             var eHiP = roundHoseTick(cd.close * (1.0 + Math.max(0.002, entryHighPct)));
             var midP = 0.5 * (eLoP + eHiP);
-            var tp1P = roundHoseTick(Math.max(eHiP * 1.015, midP * (1.0 + tp1Pct)));
-            var tp2P = roundHoseTick(Math.max(tp1P * 1.06, cd.close * (1.0 + tp2Pct)));
-            var tp3P = roundHoseTick(Math.max(tp2P * 1.08, cd.close * (1.0 + Math.max(tp2Pct * 1.9, 0.28))));
+            var tp1P = roundHoseTick(Math.max(eHiP * 1.018, midP * (1.0 + tp1Pct)));
+            var tp2P = roundHoseTick(Math.max(tp1P * 1.055, cd.close * (1.0 + Math.max(tp2Pct, 6.0 * atrC))));
+            var tp3P = roundHoseTick(Math.max(tp2P * 1.060, cd.close * (1.0 + Math.max(tp2Pct * 1.85, 12.0 * atrC))));
             var slP = roundHoseTick(Math.min(eLoP * 0.985, cd.close * (1.0 - slPct)));
             var invVolP = Math.min(1.25, Math.max(0.70, 0.025 / atrC));
-            var shP = Math.max(100, Math.floor(((initCapP / 6.0) * invVolP) / Math.max(1000.0, eHiP) / 100) * 100);
+            var shP = Math.max(100, Math.floor(((initCapP / 4.0) * invVolP) / Math.max(1000.0, eHiP) / 100) * 100);
             prevPortPending.push({
               symbol: cd.sym,
               action: "BUY_BRACKET",
@@ -828,7 +830,7 @@
 
       var pRes = simulateTicketsSeries(portDays, {
         initialCapitalVnd: Number(params.initialCapitalVnd || 1000000000.0),
-        maxPositions: intradaySameDay ? 3 : 6,
+        maxPositions: intradaySameDay ? 3 : 4,
         commBps: Number(params.commBps !== undefined ? params.commBps : 15.0),
         sellTaxBps: Number(params.sellTaxBps !== undefined ? params.sellTaxBps : 10.0),
         intradaySameDay: intradaySameDay,

@@ -275,6 +275,12 @@ class VirtualPaperBroker:
             "FLOOR_TRAPPED": 0,
         }
         self._lot_seq = 0
+        self.total_sells_all: int = 0
+        self.winning_sells_all: int = 0
+        self.positions_closed_all: int = 0
+        self.winning_positions_all: int = 0
+        self._active_pos_pnl: dict[str, float] = {}
+        self.full_nav_history: list[float] = []
 
     def _sell_available_shares(
         self,
@@ -315,6 +321,16 @@ class VirtualPaperBroker:
         self.cash_vnd += net_proceeds
         self.realized_pnl_vnd += pnl_vnd
         self.event_counts[reason] = self.event_counts.get(reason, 0) + 1
+        rounded_pnl = round(pnl_vnd, 0)
+        self.total_sells_all += 1
+        if rounded_pnl > 0:
+            self.winning_sells_all += 1
+        self._active_pos_pnl[pos.symbol] = self._active_pos_pnl.get(pos.symbol, 0.0) + pnl_vnd
+        if pos.total_shares <= 0:
+            pos_net = self._active_pos_pnl.pop(pos.symbol, pnl_vnd)
+            self.positions_closed_all += 1
+            if pos_net > 0.0:
+                self.winning_positions_all += 1
         self.trade_log.append(
             {
                 "date": bar_date,
@@ -325,7 +341,7 @@ class VirtualPaperBroker:
                 "shares": sold,
                 "price": round(exec_price, 2),
                 "fee_vnd": round(fee_vnd, 0),
-                "pnl_vnd": round(pnl_vnd, 0),
+                "pnl_vnd": rounded_pnl,
                 "pnl_pct": round(pnl_vnd / max(1.0, cost_basis_sold), 4),
             }
         )
@@ -560,6 +576,7 @@ class VirtualPaperBroker:
             "open_positions": len(self.positions),
         }
         self.equity_curve.append(snap)
+        self.full_nav_history.append(round(nav, 0))
         return snap
 
     def process_trading_day(
@@ -606,47 +623,60 @@ class VirtualPaperBroker:
                     self.event_counts["FLOOR_TRAPPED"] += 1
                 continue
 
-            # Conservative SL-first evaluation order
+            # Conservative SL-first evaluation order (v7.3 Apex-Conformal 20%/45%/35% Two-Stage Cushion Pyramid)
             if self.v8_pyramid_mode:
-                pos.peak_price = max(pos.peak_price, bar.high)
+                tp2_was_already_hit = pos.tp2_hit
+                be_locked = pos.stop_loss_price >= pos.avg_entry * 1.008
                 if bar.open <= pos.stop_loss_price:
-                    rsn = "PROFIT_LOCK_STOP" if pos.tp2_hit else ("BREAKEVEN_STOP" if pos.tp1_hit else "SL_GAP_DOWN")
+                    rsn = "PROFIT_LOCK_STOP" if pos.tp2_hit else ("BREAKEVEN_STOP" if be_locked else "SL_GAP_DOWN")
                     self._sell_available_shares(pos, avail, bar.open, d_str, bar, rsn)
                 elif bar.low <= pos.stop_loss_price:
-                    rsn = "PROFIT_LOCK_STOP" if pos.tp2_hit else ("BREAKEVEN_STOP" if pos.tp1_hit else "SL_HARD")
+                    rsn = "PROFIT_LOCK_STOP" if pos.tp2_hit else ("BREAKEVEN_STOP" if be_locked else "SL_HARD")
                     sl_fill = max(bar.floor_price, min(bar.high, pos.stop_loss_price))
                     self._sell_available_shares(pos, avail, sl_fill, d_str, bar, rsn)
+                elif (
+                    tp2_was_already_hit
+                    and pos.peak_price > 0.0
+                    and bar.low <= max(pos.stop_loss_price, round_hose_tick(pos.peak_price * (1.0 - pos.trailing_stop_pct)))
+                ):
+                    trail_px = max(pos.stop_loss_price, round_hose_tick(pos.peak_price * (1.0 - pos.trailing_stop_pct)))
+                    trail_fill = max(bar.floor_price, min(bar.open, trail_px) if bar.open < trail_px else trail_px)
+                    self._sell_available_shares(pos, avail, trail_fill, d_str, bar, "TRAILING_STOP")
                 else:
                     if (not pos.tp1_hit) and bar.high >= pos.tp1_price:
                         q1 = (
-                            max(100, (int(avail * 0.25) // 100) * 100)
-                            if avail >= 400
-                            else max(100, (avail // 2 // 100) * 100)
+                            max(100, (int(avail * 0.20) // 100) * 100)
+                            if avail >= 500
+                            else (
+                                max(100, (int(avail * 0.25) // 100) * 100)
+                                if avail >= 400
+                                else max(100, (avail // 2 // 100) * 100)
+                            )
                         )
                         q1 = min(q1, avail)
                         tp1_fill = min(bar.ceiling_price, max(bar.open, pos.tp1_price))
                         self._sell_available_shares(pos, q1, tp1_fill, d_str, bar, "TP1_PARTIAL")
                         pos.tp1_hit = True
-                        pos.stop_loss_price = max(pos.stop_loss_price, round_hose_tick(pos.avg_entry * 1.010))
+                        pos.peak_price = max(pos.peak_price, bar.high)
                     rem1 = pos.available_shares
                     if (not pos.tp2_hit) and pos.tp1_hit and rem1 >= 200 and bar.high >= pos.tp2_price:
-                        q2 = max(100, (int(rem1 * 0.35) // 100) * 100)
+                        q2 = max(100, (int(rem1 * 0.45) // 100) * 100)
                         q2 = min(q2, rem1)
                         tp2_fill = min(bar.ceiling_price, max(bar.open, pos.tp2_price))
                         r_tp2 = "TP2_PARTIAL" if q2 < rem1 else "TP2_FULL"
                         self._sell_available_shares(pos, q2, tp2_fill, d_str, bar, r_tp2)
                         pos.tp2_hit = True
-                        pos.stop_loss_price = max(pos.stop_loss_price, pos.tp1_price)
+                        pos.stop_loss_price = max(
+                            pos.stop_loss_price,
+                            round_hose_tick(pos.avg_entry * 1.010),
+                            pos.tp1_price,
+                        )
+                        pos.peak_price = max(pos.peak_price, bar.high)
                     rem2 = pos.available_shares
                     tp3_px = pos.tp3_price if pos.tp3_price > pos.tp2_price else pos.tp2_price * 1.08
                     if rem2 >= 100 and bar.high >= tp3_px:
                         tp3_fill = min(bar.ceiling_price, max(bar.open, tp3_px))
                         self._sell_available_shares(pos, rem2, tp3_fill, d_str, bar, "TP3_FULL")
-                    elif rem2 >= 100 and pos.tp1_hit and pos.peak_price > 0.0:
-                        trail_px = max(pos.stop_loss_price, round_hose_tick(pos.peak_price * (1.0 - pos.trailing_stop_pct)))
-                        if bar.low <= trail_px:
-                            trail_fill = max(bar.floor_price, min(bar.open, trail_px) if bar.open < trail_px else trail_px)
-                            self._sell_available_shares(pos, rem2, trail_fill, d_str, bar, "TRAILING_STOP")
             else:
                 if bar.open <= pos.stop_loss_price:
                     self._sell_available_shares(pos, avail, bar.open, d_str, bar, "SL_GAP_DOWN")
@@ -774,6 +804,7 @@ class VirtualPaperBroker:
             "open_positions": len(self.positions),
         }
         self.equity_curve.append(snap)
+        self.full_nav_history.append(round(nav, 0))
         return snap
 
     def current_nav(self, bars_today: dict[str, DayBar]) -> float:
@@ -784,7 +815,8 @@ class VirtualPaperBroker:
         return self.cash_vnd + eq
 
     def performance_summary(self) -> dict[str, Any]:
-        if len(self.equity_curve) < 3:
+        raw_navs = self.full_nav_history if len(self.full_nav_history) >= len(self.equity_curve) else [e["nav_vnd"] for e in self.equity_curve]
+        if len(raw_navs) < 3:
             return {
                 "bot_name": self.bot_name,
                 "nav_vnd": round(self.cash_vnd, 0),
@@ -794,10 +826,12 @@ class VirtualPaperBroker:
                 "calmar_ratio": 0.0,
                 "max_drawdown": 0.0,
                 "win_rate": 0.0,
+                "position_win_rate": 0.0,
                 "trades_closed": 0,
+                "positions_closed": 0,
                 "event_counts": dict(self.event_counts),
             }
-        navs = np.asarray([e["nav_vnd"] for e in self.equity_curve], dtype=float)
+        navs = np.asarray(raw_navs, dtype=float)
         rets = np.diff(navs) / np.maximum(navs[:-1], 1.0)
         mu = float(np.mean(rets))
         sd = float(np.std(rets, ddof=1)) if len(rets) > 1 else 0.0
@@ -807,9 +841,20 @@ class VirtualPaperBroker:
         ann_ret = (1.0 + tot_ret) ** (1.0 / n_years) - 1.0 if tot_ret > -0.99 else -1.0
         calmar = ann_ret / abs(self.max_drawdown) if abs(self.max_drawdown) > 1e-6 else ann_ret * 10.0
 
-        sells = [tr for tr in self.trade_log if tr["side"] == "SELL"]
-        wins = sum(1 for tr in sells if float(tr["pnl_vnd"]) > 0.0)
-        win_rate = float(wins) / float(len(sells)) if sells else 0.0
+        if self.total_sells_all > 0:
+            n_sells = self.total_sells_all
+            win_rate = float(self.winning_sells_all) / float(n_sells)
+        else:
+            sells = [tr for tr in self.trade_log if tr["side"] == "SELL"]
+            n_sells = len(sells)
+            wins = sum(1 for tr in sells if float(tr["pnl_vnd"]) > 0.0)
+            win_rate = float(wins) / float(n_sells) if n_sells else 0.0
+
+        pos_wr = (
+            float(self.winning_positions_all) / float(self.positions_closed_all)
+            if self.positions_closed_all > 0
+            else win_rate
+        )
 
         return {
             "bot_name": self.bot_name,
@@ -820,7 +865,9 @@ class VirtualPaperBroker:
             "calmar_ratio": round(calmar, 3),
             "max_drawdown": round(self.max_drawdown, 4),
             "win_rate": round(win_rate, 4),
-            "trades_closed": len(sells),
+            "position_win_rate": round(pos_wr, 4),
+            "trades_closed": n_sells,
+            "positions_closed": self.positions_closed_all,
             "realized_pnl_vnd": round(self.realized_pnl_vnd, 0),
             "event_counts": dict(self.event_counts),
         }
@@ -839,6 +886,12 @@ class VirtualPaperBroker:
             "loss_day_streak": self.loss_day_streak,
             "cooldown_sessions_left": self.cooldown_sessions_left,
             "lot_seq": self._lot_seq,
+            "total_sells_all": self.total_sells_all,
+            "winning_sells_all": self.winning_sells_all,
+            "positions_closed_all": self.positions_closed_all,
+            "winning_positions_all": self.winning_positions_all,
+            "active_pos_pnl": {k: round(v, 2) for k, v in self._active_pos_pnl.items()},
+            "full_nav_history": self.full_nav_history,
             "summary": self.performance_summary(),
             "event_counts": dict(self.event_counts),
             "positions": {
@@ -885,6 +938,12 @@ class VirtualPaperBroker:
         b.loss_day_streak = int(data.get("loss_day_streak", 0))
         b.cooldown_sessions_left = int(data.get("cooldown_sessions_left", 0))
         b._lot_seq = int(data.get("lot_seq", 0))
+        b.total_sells_all = int(data.get("total_sells_all", 0))
+        b.winning_sells_all = int(data.get("winning_sells_all", 0))
+        b.positions_closed_all = int(data.get("positions_closed_all", 0))
+        b.winning_positions_all = int(data.get("winning_positions_all", 0))
+        b._active_pos_pnl = {str(k): float(v) for k, v in data.get("active_pos_pnl", {}).items()}
+        b.full_nav_history = [float(x) for x in data.get("full_nav_history", [])]
         b.event_counts.update({str(k): int(v) for k, v in data.get("event_counts", {}).items()})
         b.equity_curve = list(data.get("equity_curve", []))
         b.trade_log = list(data.get("trade_log", []))

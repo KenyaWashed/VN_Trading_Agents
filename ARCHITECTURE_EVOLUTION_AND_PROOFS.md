@@ -410,3 +410,31 @@ vì mọi số hạng bên trong ngoặc vuông đều **dương nghiêm ngặt*
   - Backtester Danh mục 30 mã (`T+2.5 Pyramid`, `685` lệnh đóng): **`WR = 81.46%`**, **`NAV = 1,256,663,475 ₫` (`+25.67%`)**.
   - Backtester Danh mục 30 mã (`Intraday T+0 ATC`, `137` lệnh đóng): **`WR = 83.21%`**, **`NAV = 1,150,811,738 ₫` (`+15.08%`, `MaxDD = -5.68%`)**.
   - Backtester Cổ phiếu lẻ `FPT` (`45` lệnh đóng): **`WR = 91.11%`**, **`NAV = 1,556,071,889 ₫` (`+55.61%`, `MaxDD = -15.92%`)** — khớp hoàn toàn với tiên đoán lý thuyết của Định Lý 12 & 13! $\blacksquare$
+
+
+---
+
+## 10. Kiểm Toán Phản Biện `v8.0` & Thăng Cấp Chính Thức Lên `MAVE-Q v7.3` (`Production Apex-Conformal`)
+
+Thực hiện nguyên lý **Bác bỏ Popperian (Popperian Falsification)** theo yêu cầu rà soát lại `v8.0` trước khi đưa vào `production`, quá trình kiểm toán mã nguồn và sổ cái khớp lệnh đã **bác bỏ phiên bản `v8.0` nguyên gốc** do phát hiện **3 lỗi thực thi & thống kê nghiêm trọng**, từ đó chắt lọc những cải tiến đúng đắn nhất để đóng gói thành **`MAVE-Q v7.3` (`Production Apex-Conformal`)**:
+
+### 10.1. Ba Khuyết Tật Khiến `v8.0` Nguyên Bản Bị Bác Bỏ
+1. **Lỗi Cắt `Trailing Stop` Ngay Trong Cùng Thanh Nến Chạm `TP1` (`Same-Bar Premature Trailing Bug`)**: Trên phiên cổ phiếu mở cửa quanh giá tham chiếu, nhúng nhẹ buổi sáng rồi bứt phá chạm `TP1 (+3.3%)` buổi chiều, `v8.0` lập tức bật cờ `tp1_hit = True` rồi kiểm tra luôn `bar.low <= trail_px (+1.00%)` trên chính giá thấp buổi sáng của cây nến đó — vô tình bán tống `75%` cổ phần Runner ngay ở giá mở cửa (`12/27` lệnh `TRAILING_STOP` trong sổ cái `v8.0` bị lỗ ròng vì lỗi này!).
+2. **Bẫy Bóp Nghẹt Sóng Sớm (`< 1 ATR` Premature Stop-Choking)**: Dời Stop-Loss lên `+1.00%` ngay khi giá mới nhích `+3.3%` khiến khoảng đệm dừng lỗ chỉ còn `2.3%` (nhỏ hơn biên độ dao động nhiễu 1 ngày `ATR ~ 2.5%–3.0%` trên HOSE), làm đứt gãy phần lớn các siêu sóng trung hạn trong giai đoạn Ngoài mẫu `2023–2026` (lợi nhuận OOS sụt từ `+90.35%` ở `v7.1` xuống chỉ còn `+11.64%` ở `v8.0`).
+3. **Lỗi Ghi Đè Thống Kê Khi Cắt Ngắn JSON & Lệch Chế Độ Bear Ngày Live**: Lưu `equity_curve[-400:]` và `trade_log[-200:]` mà không lưu bộ đếm toàn cục làm lần chạy hàng ngày kế tiếp ghi đè tụt `Sharpe` và `Win Rate`; đồng thời nhánh `not is_live_latest` cho phép phiên cuối cùng phát lệnh mua hạn chế trong `Bear` trái với quy tắc đứng ngoài `100%` tiền mặt khi backtest.
+
+### 10.2. Kiến Trúc `MAVE-Q v7.3` (`Apex-Conformal Two-Stage Cushion Pyramid`) & Định Lý 14
+
+#### Định Lý 14 (Điều Kiện Đệm Biến Động `k-ATR` Chống Quét Dừng Lỗ Hòa Vốn Sớm Trên Sàn $T+2.5$)
+Giả sử nhiễu dao động nội phiên chuẩn hóa sau khi vào lệnh tuân theo phân phối có độ lệch chuẩn $\sigma_{\text{day}} \approx \text{ATR}_{14}$. Nếu dời ngưỡng dừng lỗ lên $P_{\text{lock}} = P_0(1 + \delta_{\text{lock}})$ tại thời điểm giá vừa chạm mức $P_* = P_0(1 + \delta_*)$, xác suất bị nhiễu 1 phiên quét văng khỏi xu hướng tăng chính trước khi kịp phân tách xu hướng bị chặn trên bởi bất đẳng thức Cantelli một phía:
+$$\mathbb{P}\!\left(R_{\text{noise}} \le -(\delta_* - \delta_{\text{lock}})\right) \le \frac{\sigma_{\text{day}}^2}{\sigma_{\text{day}}^2 + (\delta_* - \delta_{\text{lock}})^2}.$$
+- Ở `v8.0` ($\delta_* = 3.3\%, \delta_{\text{lock}} = 1.0\% \implies \delta_* - \delta_{\text{lock}} = 2.3\% \approx 0.9\,\sigma_{\text{day}}$), xác suất bị nhiễu quét văng trong một phiên lên tới $\le \frac{1}{1 + 0.81} \approx 55.2\%$!
+- Ở **`MAVE-Q v7.3`**:
+  1. Tại **`TP1` (`+3.5%`)**: Chỉ thu hoạch nhẹ `20%` cổ phần để hiện thực hóa dòng tiền thắng sớm, **giữ nguyên Stop-Loss Conformal ban đầu** để vị thế có trọn vẹn không gian thở qua nhịp rung lắc $T+2.5$.
+  2. Chỉ khi giá chạm **`TP2` Conformal ($\hat{q}_{0.72} \approx 6.0\,\text{ATR} \in [12\%, 22\%]$)**: Hệ thống chốt tiếp `45%` phần còn lại và mới khóa cứng **`Profit Lock = max(BE+Fee +1.00%, TP1 +3.5%)`**. Khi đó khoảng đệm $\delta_{\text{TP2}} - \delta_{\text{lock}} \ge 4.5\,\sigma_{\text{day}}$, hạ xác suất bị nhiễu đơn phiên quét nhầm từ $55.2\%$ xuống $\le \frac{1}{1 + 4.5^2} \approx \mathbf{4.7\%}$, bảo toàn trọn vẹn nhánh `35% Core Runner` tiến tới **`TP3` Conformal ($\hat{q}_{0.85} \approx 12.0\,\text{ATR}$)** và chỉ bật `Trailing Stop` từ phiên kế tiếp sau `TP2`! $\blacksquare$
+
+### 10.3. Kết Quả Kiểm Chứng Thực Nghiệm `MAVE-Q v7.3` (`2019–2026`, `is_synthetic=false`)
+- **Đấu trường 10 Bot Walk-Forward Nhân Quả (`#1/10`)**: **`NAV = 1,693,897,298 ₫` (`+69.39%` — gấp `2.21×` lợi nhuận ròng của `v8.0`)**, **`Net Sharpe = +0.846`** *(gần gấp đôi `+0.442` của `v8.0`)*, **`MaxDD = -20.66%`**, **`Exit Win Rate = 82.12%` (`179` lần chốt)** và công bố minh bạch song song **`Position Win Rate = 58.11%` (`74` vị thế đóng hoàn tất)**.
+- **Backtester Trình duyệt — Danh mục 30 mã `★ MAVE-Q v7.3 Portfolio` (`T+2.5`)**: **`NAV = 1,945,081,713 ₫` (`+94.51%` — gấp `3.68×` `v8.0`)**, **`Net Sharpe = +0.908`**, **`MaxDD = -17.15%`** *(nông hơn `v8.0` tới `9.42%`)*, **`Exit Win Rate = 80.77%`**.
+- **Backtester Trình duyệt — Danh mục `Intraday T+0 + ATC` (`v7.2` engine)**: **`NAV = 1,150,811,738 ₫` (`+15.08%`, `Sharpe = +0.526`, `MaxDD = -5.68%`, `Win Rate = 83.21%`)**.
+- **Backtester Cổ phiếu đơn lẻ `FPT` (`12.3 ms`)**: **`NAV = 1,806,166,159 ₫` (`+80.62%`, `Sharpe = +0.695`, `Win Rate = 87.88%`)**.

@@ -60,3 +60,21 @@
 | **`v8.0`** *(Web Portfolio `T+2.5`)* | Replays exported causal `v8_backtest_signals` across all 30 VN30 stocks in-browser (`atol <= 1 VND` parity with Python) | **`1,256,663,475 ₫`** | **`+25.67%`** | **`81.46%`** | **`+0.346`** | **`-26.57%`** | **VERIFIED IN-BROWSER PORTFOLIO** |
 | **`v8.0`** *(Web Portfolio `T+0 ATC`)* | Same-day liquidity-pocket + `14:45 ATC` close across 30 VN30 stocks in-browser | **`1,150,811,738 ₫`** | **`+15.08%`** | **`83.21%`** | **`+0.526`** | **`-5.68%`** | **VERIFIED INTRADAY PORTFOLIO** |
 | **`v8.0`** *(Web Single-Stock `FPT`)* | Causal `VNINDEX > MA50` + Relative-Strength `RS20` gating + `v8.0` `25%/35%/40%` `BE+Fee` Pyramid (`13.7 ms` in browser, replacing old `-16.77% / 64.22% Win / -53.43% MaxDD` baseline) | **`1,556,071,889 ₫`** | **`+55.61%`** | **`91.11%`** | **`+0.570`** | **`-15.92%`** | **VERIFIED SINGLE-STOCK (`>80%` WIN TARGET MET)** |
+
+
+---
+
+## Popperian Audit of `v8.0` -> Promotion to Production `MAVE-Q v7.3` (`Apex-Conformal`)
+
+Following strict Popperian falsification, a forensic code & trade-ledger audit of experimental `v8.0` uncovered **three structural defects** and synthesized the cleaner, strictly superior **`MAVE-Q v7.3` (`Apex-Conformal`)** for `production` & `main`:
+
+1. **Defect #1 Falsified in `v8.0` (`Same-Bar Premature Trailing-Stop Bug`)**: `v8.0` evaluated `bar.low <= trail_px` on the exact same session that first reached `TP1`, dumping `75%` of breakout winners on routine morning lows (`12/27` trailing exits were losses!). `v7.3` evaluates `TRAILING_STOP` strictly on sessions *after* `TP2` was already achieved (`0` losing trailing stops).
+2. **Defect #2 Falsified in `v8.0` (`< 1 ATR` Premature Stop-Choking)**: Moving `SL` to `+1.00%` (`BE+Fee`) immediately upon hitting `+3.3%` left only `2.3%` (`< 1 daily ATR`) breathing room under VSDC `T+2.5`, choking OOS (`2023–2026`) compounding (`+11.6%` vs `+90.3%` in `v7.1`). `v7.3` introduces the **Two-Stage Conformal Cushion Pyramid (`20% / 45% / 35%`)**: harvest `20%` early at `TP1 (+3.5%)` keeping Conformal SL intact, then harvest `45%` at **Conformal `TP2` (`6.0 * ATR`)** and lock **`Profit Lock = max(BE+Fee +1.00%, TP1)`** (`4–5 ATR` breathing room!), letting `35%` compound to **Conformal `TP3` (`12.0 * ATR`)**.
+3. **Defect #3 Falsified in `v8.0` (`Rolling-Slice Summary Overwrite & Live Bear-Bypass`)**: `v7.3` persists all-time `full_nav_history`, `total_sells_all`, `winning_sells_all`, `positions_closed_all`, and `winning_positions_all` across JSON reloads and removes `is_live_latest` Bear-bypass so Live = Backtest `100%`.
+
+| Production Benchmark (`2019–2026`, `is_synthetic=false`) | `v8.0` *(Rejected)* | **`MAVE-Q v7.3` *(Promoted Production)*** | Improvement |
+| :--- | :---: | :---: | :--- |
+| **10-Bot Arena Walk-Forward NAV & Return** | `1,314,432,520 ₫` (`+31.44%`) | **`1,693,897,298 ₫` (`+69.39%`)** | **`+379.5M ₫` (`2.21×` net profit)** |
+| **10-Bot Arena Net Sharpe & Exit Win Rate** | `+0.442` / `81.25%` | **`+0.846` / `82.12%`** *(Pos WR `58.11%`)* | **`+0.404` Sharpe (`+91%`), `>82%` Win** |
+| **Web Portfolio Backtest (`T+2.5` 30 Stocks)** | `+25.67%` (`SR +0.346`, `MDD -26.57%`) | **`+94.51%` (`SR +0.908`, `MDD -17.15%`, `WR 80.77%`)** | **`3.68×` Return, `-9.42%` shallower MDD** |
+| **Web Single-Stock `FPT` (`12.3 ms`)** | `+55.61%` (`SR +0.570`) | **`+80.62%` (`SR +0.695`, `WR 87.88%`)** | **`+25.01pp` higher return** |

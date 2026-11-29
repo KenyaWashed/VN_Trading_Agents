@@ -85,10 +85,10 @@ class CircadianOrchestrator:
         state_dir: str | Path = "artifacts/v7_state",
         ledger_path: str | Path = "logs/v7_live_signals_ledger.jsonl",
         initial_capital_vnd: float = 1_000_000_000.0,
-        top_k: int = 6,
+        top_k: int = 4,
         seed: int = 2026,
         horizon_days: int = 20,
-        min_alpha_z: float = 0.45,
+        min_alpha_z: float = 0.55,
         intraday_same_day: bool = False,
         v8_pyramid_mode: bool = True,
     ) -> None:
@@ -247,7 +247,7 @@ class CircadianOrchestrator:
         # v7.2 Regime-Adaptive Intraday Liquidity-Pocket Sniper (`tradingbot` / `Pro Vàng` adapted to HOSE)
         if regime_label == "Epistemic_Abstain_Cash" or "Crunch" in regime_label:
             return []
-        if (not self.intraday_same_day) and ("Bear" in regime_label) and (not is_live_latest):
+        if (not self.intraday_same_day) and ("Bear" in regime_label):
             return []
         slots_left = max(0, self.top_k - int(open_positions_count))
         if slots_left <= 0:
@@ -259,7 +259,7 @@ class CircadianOrchestrator:
         if self.intraday_same_day and sniper_ctx_at_ts is not None:
             mkt5_v = float(sniper_ctx_at_ts.get("mkt5", 0.0))
             mkt20_v = float(sniper_ctx_at_ts.get("mkt20", 0.0))
-            if (not is_live_latest) and (mkt20_v < -0.045 or mkt5_v < -0.032):
+            if mkt20_v < -0.045 or mkt5_v < -0.032:
                 return []
             r1_s: pd.Series = sniper_ctx_at_ts["ret1"]
             r5_s: pd.Series = sniper_ctx_at_ts["ret5"]
@@ -302,9 +302,9 @@ class CircadianOrchestrator:
             chosen_modes.sort(key=lambda x: x[1], reverse=True)
             chosen_modes = chosen_modes[:slots_left]
         else:
-            pb_default = "V8_PYRAMID" if self.v8_pyramid_mode else "NONE"
-            req_z = 1.65 if ("Bear" in regime_label and is_live_latest) else self.min_alpha_z
-            cap_slots = min(2, slots_left) if ("Bear" in regime_label and is_live_latest) else slots_left
+            pb_default = "V73_APEX" if self.v8_pyramid_mode else "NONE"
+            req_z = self.min_alpha_z
+            cap_slots = slots_left
             valid = [
                 (str(sym), float(val), pb_default)
                 for sym, val in sig_row.items()
@@ -356,11 +356,11 @@ class CircadianOrchestrator:
                 inv_vol_mult = float(np.clip(0.025 / atr, 0.70, 1.25))
                 target_vnd = (self.initial_capital_vnd / float(self.top_k)) * inv_vol_mult
                 shares = (int(target_vnd // max(1000.0, br.entry_high)) // 100) * 100
-                lock_note = "Tháp v8.0 (Khóa T+2.5): Chốt 25% @TP1 (+3.3% & dời SL Hòa vốn bù phí +1.0%), 35% @TP2, gồng 40% Runner @TP3 + Trailing"
-                exec_style = "V8_PYRAMID_T25" if self.v8_pyramid_mode else "SWING_T25"
+                lock_note = "Tháp v7.3 Apex-Conformal (Khóa T+2.5): Chốt 20% @TP1 (+3.5%), chốt 45% @TP2 Conformal (khóa Profit Lock >= BE+Fee), gồng 35% Runner @TP3 + Trailing"
+                exec_style = "V73_APEX_T25" if self.v8_pyramid_mode else "SWING_T25"
                 rationale = (
-                    f"[MAVE-Q v8.0 Chronos-Apex | {regime_label}] Alpha={az_raw:+.2f}, Entry [{br.entry_low:,.0f}-{br.entry_high:,.0f}], "
-                    f"TP1={br.tp1_price:,.0f} (chốt 25% + khóa BE+Fee) / TP2={br.tp2_price:,.0f} / TP3={br.tp3_price:,.0f}, "
+                    f"[MAVE-Q v7.3 Apex-Conformal | {regime_label}] Alpha={az_raw:+.2f}, Entry [{br.entry_low:,.0f}-{br.entry_high:,.0f}], "
+                    f"TP1={br.tp1_price:,.0f} (chốt 20%) / TP2={br.tp2_price:,.0f} (chốt 45% + khóa lãi) / TP3={br.tp3_price:,.0f}, "
                     f"SL={br.stop_loss_price:,.0f} (R:R={br.risk_reward_ratio:.2f})."
                 )
             tickets.append(

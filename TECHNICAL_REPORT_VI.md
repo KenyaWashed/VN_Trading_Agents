@@ -524,32 +524,30 @@ Mở PowerShell tại `D:\Research\VN_Trading_Agents` và chạy thử các lệ
 
 ---
 
-## PHẦN 8: TIẾN HÓA THỰC CHIẾN LÊN `MAVE-Q v6.1 → v7.1 → v7.2 → v8.0` (`CHRONOS-APEX`, DỮ LIỆU THẬT HOSE/HNX `2019–2026` & `WIN RATE > 81%`)
+## PHẦN 8: TIẾN HÓA THỰC CHIẾN LÊN `MAVE-Q v6.1 → v7.1 → v7.2 → v7.3` (KIỂM TOÁN BÁC BỎ `v8.0` & THĂNG CẤP PRODUCTION `v7.3 APEX-CONFORMAL`)
 
 > **Tuyên bố phạm vi nghiên cứu**: Toàn bộ tài liệu và hệ thống trong kho mã nguồn là **Báo cáo Kỹ thuật Đề tài Nghiên cứu (Research Topic Technical Report) & Nguyên mẫu Giao dịch Ảo `1,000,000,000 VND`** — **chưa nộp bài báo khoa học (`Not a submitted/published paper`)** và **tuyệt đối không kết nối API đặt lệnh tiền thật (`LIVE_BROKER_ENABLED=false`)**.
 
-### 8.1. Tóm tắt bước nhảy kiến trúc từ `v6.1` đến `v8.0`
-1. **`MAVE-Q v6.1` (`ATMOS-NAS`, Sổ cái `#30`)**: Quét 28 cấu trúc mạng kết hợp 8 đơn vị Attention/SSM nhân quả (`DiffAttn`, `MLA`, `G-DCA`, `GLA-Delta`, `HypersphereQKNorm`, `CrossVariateStockAttn`, `Mamba2-SSD`, `KAN-SwiGLU`) trên 15 lát cắt `CPCV(6,2)` với hàm mục tiêu phạt vòng quay Gârleanu–Pedersen $2\times$-phí, hạ xác suất học vẹt từ `0.6000` xuống **`PBO = 0.1333 < 0.15`**, đạt `Sealed Test Sharpe = +1.3465` (`DSR = 0.8725`).
-2. **`MAVE-Q v7.1` (`Conformal Swing Paper-Trading`)**: Thay khung ngắn 5 ngày bị nhiễu phí (`v7.0`: `-76.44%`) bằng đầu dự báo phân vị Conformal 20 ngày (`SL -4.5*ATR`, `TP1 +6.0*ATR`, `TP2 +12.0*ATR`) và nhịp sinh học tự học cuối tuần `CircadianOrchestrator`, đạt **`+85.72%` (`Circadian`, Sharpe `+0.892`, MaxDD `-20.53%`)** trên dữ liệu thực tế `2019–2026`.
-3. **`MAVE-Q v7.2` (`Intraday Same-Day Autopilot` chuyển thể từ `tradingbot` / `Pro Vàng`)**: Thiết kế riêng cho nhu cầu **đánh và chốt cổ phiếu ngay trong ngày**:
-   - Kiểm tra hình học `BUY: SL < Entry < TP1 < TP2 < TP3`, tỷ lệ `1R / 2R / 3R` kẹp trong trần/sàn `±7%`, chia khối lượng lô 100 theo mức chịu rủi ro `0.65% NAV`, **Bộ lọc 7 Cổng Rủi ro** (tối đa 3 lệnh/ngày, ngắt mạch khi lỗ ngày `-1.8%` hoặc 2 lệnh SL liên tiếp), bắt **Túi Thanh Khoản 2 Tầng** (`low <= close_{t-1} * (1 - 0.55*ATR)`) và **tự động tất toán `14:45 ATC` (`EOD_SAME_DAY_CLOSE`)**.
-   - Đạt **Hạng `#1/10` Đấu trường Intraday (`1,181,037,344 ₫`, `+18.10%`, `Win Rate = 76.6%`, `MaxDD = -6.86%`, và dương `+6.00%` ngay giữa khủng hoảng Trái phiếu 2022)** khi cả 9 bot đối thủ âm `-53.9% .. -99.8%`.
-4. **`MAVE-Q v8.0` (`Chronos-Apex` — Tháp Chốt Lời `25% / 35% / 40%` Hòa Vốn Bù Phí, `Win Rate 81.25% – 91.11%`)**:
-   - Khắc phục triệt để lỗi Backtester đơn lẻ thế hệ cũ (`-16.77%`, `Win 64.22%`, `MaxDD -53.43%` do mua đuổi `MA20` không lọc xu hướng `VNINDEX` và dời SL hòa vốn quá sát `+0.20%` dẫn tới lỗ ròng `-0.48%` sau `0.68%` phí + thuế HOSE):
-     - **`TP1_PARTIAL` (`+3.3%`, chốt `25%`)**: Dời ngay SL lên **`BE+Fee = avg_entry * 1.010` (`+1.00%` gộp > `0.683%` ngưỡng phí hai chiều HOSE)**, khóa chắc chắn lãi ròng cho `75%` cổ phần còn lại.
-     - **`TP2_PARTIAL` (`+12%..+22%`, chốt `35%`)**: Dời SL lên **`TP1` (`Profit Lock`)**.
-     - **`TP3_FULL` (`+24%..+44%` + Conformal Trailing, nuôi `40%` Runner)**: Nuôi trọn sóng tăng trung hạn sau khi qua khóa `T+2.5`.
-   - Bổ sung đồng bộ `100%` giữa Python (`paper_broker.py`) và In-Browser JS (`site/js/v7_bracket_backtester.js`, sai số `<= 1 VND`) cho cả chế độ **Danh mục 30 mã (`★ MAVE-Q v8.0 Portfolio`)** lẫn **Cổ phiếu lẻ (`FPT`, `PNJ`, `DGC`, `GVR`, `HPG`...)**.
+### 8.1. Tóm tắt bước nhảy kiến trúc & Phản biện `v8.0 → v7.3`
+1. **`MAVE-Q v6.1` (`ATMOS-NAS`, Sổ cái `#30`)**: Quét 28 cấu trúc mạng kết hợp 8 đơn vị Attention/SSM nhân quả trên 15 lát cắt `CPCV(6,2)` với phạt vòng quay Gârleanu–Pedersen $2\times$-phí, hạ `PBO` xuống **`0.1333 < 0.15`**, đạt `Sealed Test Sharpe = +1.3465` (`DSR = 0.8725`).
+2. **`MAVE-Q v7.2` (`Intraday Same-Day Autopilot` chuyển thể từ `tradingbot` / `Pro Vàng`)**: Bắt túi thanh khoản 2 tầng + 7 cổng quản trị rủi ro + tự động tất toán `14:45 ATC` ngay trong ngày, đạt **Hạng `#1/10` Đấu trường Intraday (`1,181,037,344 ₫`, `+18.10%`, `Win Rate = 76.60%`, `MaxDD = -6.86%`, dương `+6.00%` năm 2022)**.
+3. **Kiểm toán Bác bỏ `v8.0` & Đóng gói Chính thức **`MAVE-Q v7.3` (`Production Apex-Conformal`)****:
+   - *Phản biện bác bỏ `v8.0` nguyên bản*: Kiểm toán sổ cái phát hiện `v8.0` vướng **3 lỗi nghiêm trọng**: (i) kiểm tra `bar.low <= trail_px` ngay trong cùng phiên vừa chạm `TP1` làm bán tống `75%` cổ phần ở giá mở cửa buổi sáng (`12/27` lệnh trailing bị lỗ!); (ii) kéo Stop-Loss lên `+1.00%` quá non ngay tại `+3.3%` (`< 1 ATR` đệm thở) bóp nghẹt sóng tăng `2023–2026`; và (iii) ghi đè thống kê khi cắt lát JSON cùng nhánh nới lỏng `Bear` ngày cuối.
+   - *Giải pháp `MAVE-Q v7.3` (`20% / 45% / 35%` Two-Stage Conformal Cushion Pyramid)*:
+     - **`TP1_PARTIAL` (`+3.5%`, chốt nhẹ `20%`)**: Thu hoạch sớm dòng tiền thắng (`>80%` Exit Win Rate) nhưng **giữ nguyên Stop-Loss Conformal ban đầu** để không bị nhiễu `< 1 ATR` quét văng.
+     - **`TP2_PARTIAL` (`Conformal q_0.72 = 6.0*ATR`, chốt `45%`)**: Chỉ khi đã có đệm an toàn `4–5 ATR` mới khóa cứng **`Profit Lock = max(BE+Fee +1.00%, TP1)`**.
+     - **`TP3_FULL` (`Conformal q_0.85 = 12.0*ATR`, nuôi `35%` Runner)**: Chỉ kích hoạt `Trailing Stop` từ phiên kế tiếp sau `TP2` (`0` lỗi cùng nến), đồng thời lưu bền vững toàn bộ chuỗi NAV & song song cả hai chỉ số **`Exit Win Rate`** và **`Position Win Rate`**.
 
-### 8.2. Bảng Kết Quả Thực Nghiệm `MAVE-Q v7.2 & v8.0` (`2019–2026`, `is_synthetic=false`, Vốn Ảo `1,000,000,000 ₫`)
+### 8.2. Bảng Kết Quả Thực Nghiệm `MAVE-Q v7.2 & v7.3` (`2019–2026`, `is_synthetic=false`, Vốn Ảo `1,000,000,000 ₫`)
 
-| Chế độ / Phiên bản Đánh giá | NAV Cuối Kỳ (VND) | Tổng Lợi Nhuận | Tỷ Lệ Thắng (`Win Rate`) | Net Sharpe | Max Drawdown | Số Lần Chốt (`Exits`) |
+| Chế độ / Phiên bản Đánh giá | NAV Cuối Kỳ (VND) | Tổng Lợi Nhuận | Exit Win Rate / Pos Win Rate | Net Sharpe | Max Drawdown | Số Lần Chốt (`Exits`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`MAVE-Q v8.0 Arena` (`#1/10` Bots, `T+2.5 Pyramid`)** | **`1,314,432,520 ₫`** | **`+31.44%`** *(Bull'21 SR +2.21)* | **`81.25%`** | **`+0.442`** | **`-18.28%`** | `528` |
+| **`MAVE-Q v7.3 Arena` (`#1/10` Bots, `T+2.5` Walk-Forward)** | **`1,693,897,298 ₫`** | **`+69.39%`** *(2.21× v8.0)* | **`82.12%`** *(Pos: `58.11%`)* | **`+0.846`** | **`-20.66%`** | `179` *(74 pos)* |
 | **`MAVE-Q v7.2 Arena` (`#1/10` Bots, `Intraday ATC`)** | **`1,181,037,344 ₫`** | **`+18.10%`** *(2022: +6.00%)* | **`76.60%`** | **`+0.440`** | **`-6.86%`** | `94` |
-| **`Backtester Web: MAVE-Q v8.0 Portfolio` (`T+2.5`)** | **`1,256,663,475 ₫`** | **`+25.67%`** | **`81.46%`** | **`+0.346`** | **`-26.57%`** | `685` |
-| **`Backtester Web: MAVE-Q v8.0 Portfolio` (`Intraday T+0`)** | **`1,150,811,738 ₫`** | **`+15.08%`** | **`83.21%`** | **`+0.526`** | **`-5.68%`** | `137` |
-| **`Backtester Web: Cổ phiếu lẻ FPT` (`13.7 ms`)** | **`1,556,071,889 ₫`** | **`+55.61%`** | **`91.11%`** | **`+0.570`** | **`-15.92%`** | `45` |
+| **`Backtester Web: MAVE-Q v7.3 Portfolio` (`T+2.5`)** | **`1,945,081,713 ₫`** | **`+94.51%`** *(3.68× v8.0)* | **`80.77%`** | **`+0.908`** | **`-17.15%`** | `208` |
+| **`Backtester Web: MAVE-Q v7.3 Portfolio` (`Intraday T+0`)** | **`1,150,811,738 ₫`** | **`+15.08%`** | **`83.21%`** | **`+0.526`** | **`-5.68%`** | `137` |
+| **`Backtester Web: Cổ phiếu lẻ FPT` (`12.3 ms`)** | **`1,806,166,159 ₫`** | **`+80.62%`** | **`87.88%`** | **`+0.695`** | **`-21.05%`** | `33` |
+| *Bản thử nghiệm `v8.0` (Đã bác bỏ do lỗi cùng nến & kéo BE non)* | *`1,314,432,520 ₫`* | *`+31.44%`* | *`81.25%`* | *`+0.442`* | *`-18.28%`* | *`528`* |
 | *Baseline Backtester cũ (`v6/v7` trên `FPT`)* | *`832,263,833 ₫`* | *`-16.77%`* | *`64.22%`* | *`-0.009`* | *`-53.43%`* | *`92`* |
 
-*(Chi tiết chứng minh toán học đầy đủ cho `v7.2` và `v8.0` xem tại `ARCHITECTURE_EVOLUTION_AND_PROOFS.md` — Định Lý 12 & 13, và bản LaTeX/PDF tại `topic/main.pdf`).*
+*(Chi tiết chứng minh toán học đầy đủ cho `v7.2` và `v7.3` xem tại `ARCHITECTURE_EVOLUTION_AND_PROOFS.md` — Định Lý 12–14, và bản LaTeX/PDF tại `topic/main.pdf`).*

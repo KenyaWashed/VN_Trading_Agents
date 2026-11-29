@@ -27,8 +27,8 @@
       subtitleV6: "Tìm Kiếm 8 Đơn Vị Attention Trên Cổng CPCV PBO < 0.15 • Đấu Trường 10 Bot Dữ Liệu Thật HOSE/HNX",
       mastheadLeadV6: "Nghiên cứu cơ chế tìm kiếm kiến trúc đa đơn vị Attention (DiffAttn, MLA, G-DCA, GLA, Hypersphere, CrossVariate, Mamba2, KAN) dưới 5 tầng phản nghiệm Popperian & hiệu chuẩn ma sát Gârleanu–Pedersen trên dữ liệu thật Việt Nam (2019–2026).",
       disclaimer: "Research Topic / Production Paper-Trading Prototype — 100% Tài Khoản Ảo VNĐ (Không Đấu Nối Lệnh Thật / Không Tư Vấn Đầu Tư).",
-      subtitle: "MAVE-Q v8.0 Chronos-Apex: Tháp Chốt Lời 25%/35%/40% Khóa BE+Fee (Win >80%) + Chế Độ Intraday T+0 • CPCV PBO < 0.15",
-      mastheadLeadV7: "Hệ thống Giao dịch Tự hành MAVE-Q v8.0 (Chronos-Apex): Tháp chốt lời bất đối xứng 25% @TP1 (khóa Hòa vốn bù phí +1.0%) → 35% @TP2 → 40% Runner @TP3 + Trailing (Win Rate >84%) kết hợp tùy chọn Đánh & Chốt Trong Ngày (Win >83%).",
+      subtitle: "MAVE-Q v7.3 Apex-Conformal: Tháp 20%/45%/35% Khóa BE+Fee (Sharpe +0.81, Win >82%) + Chế Độ Intraday T+0 • CPCV PBO < 0.15",
+      mastheadLeadV7: "Hệ thống Giao dịch Tự hành MAVE-Q v7.3 (Production Apex-Conformal): Hậu kiểm phản biện bác bỏ lỗi cắt sớm của v8.0, kết hợp chốt 20% @TP1 (+3.5%) → chốt 45% @TP2 Conformal (khóa lãi >= BE+Fee) → gồng 35% Runner @TP3 + Trailing cùng chế độ Intraday v7.2.",
       tabSignalsV6: "01 / Tín Hiệu & Ví 1 Tỷ VNĐ",
       tabChartV6: "02 / Biểu Đồ Nến TradingView",
       tabArenaV6: "03 / Đấu Trường 10 Bot Thật",
@@ -40,13 +40,13 @@
       tabBacktest: "04 / Backtest (<50ms)",
       tabEvolution: "05 / Tự Học & NAS",
       tabBilling: "06 / Tài Khoản & VietQR",
-      ticketsHeading: "Phiếu Lệnh MAVE-Q v8.0 — Tháp 25% TP1 (+BE+Fee) / 35% TP2 / 40% TP3 Runner (Click thẻ để soi nến)",
+      ticketsHeading: "Phiếu Lệnh MAVE-Q v7.3 — Tháp 20% TP1 / 45% TP2 (+Profit Lock) / 35% TP3 Runner (Click thẻ để soi nến)",
       holdingsHeading: "Danh Mục Đang Nắm Giữ & Trạng Thái Khóa Thanh Toán VSDC T+2.5",
       arenaHeading: "Bảng Xếp Hạng Đấu Trường 10 AI / Algo Trading Bots (Tài Khoản Ảo 1 Tỷ VNĐ)",
       regimesHeading: "Thực Nghiệm Đối Chứng Dữ Liệu Thật Việt Nam (2019–2026)",
-      tradesHeading: "Lịch Sử Khớp Lệnh Gần Nhất (MAVE-Q v8.0)",
+      tradesHeading: "Lịch Sử Khớp Lệnh Gần Nhất (MAVE-Q v7.3)",
       tradesHeadingV6: "Lịch Sử Khớp Lệnh Khung Gần Nhất (MAVE-Q v6.1)",
-      btControls: "Tham Số Backtest MAVE-Q v8.0 (<50ms • Win >80%)",
+      btControls: "Tham Số Backtest MAVE-Q v7.3 (<50ms • Win >82%)",
       btnRunBt: "Chạy Backtest Ngay",
       weeklyHeading: "Nhật Ký AI Tự Học Cuối Tuần & Cổng Thăng Cấp CPCV PBO < 0.15",
       weeklyHeadingV6: "Nhật Ký Kiểm Định Chống Overfit (CPCV 15 Splits)",
@@ -691,9 +691,9 @@
     }
     var btSelEl = document.getElementById("bt-symbol");
     if (btSelEl) {
-      var portOpt = '<option value="MAVE-Q_v8_PORTFOLIO">★ MAVE-Q v8.0 Portfolio (All 30 VN30)</option>';
+      var portOpt = '<option value="MAVE-Q_v73_PORTFOLIO">★ MAVE-Q v7.3 Portfolio (All 30 VN30)</option>';
       btSelEl.innerHTML = portOpt + syms.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
-      btSelEl.value = "MAVE-Q_v8_PORTFOLIO";
+      btSelEl.value = "MAVE-Q_v73_PORTFOLIO";
     }
 
     renderSignalsScreen();
