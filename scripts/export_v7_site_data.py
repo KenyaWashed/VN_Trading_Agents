@@ -96,15 +96,23 @@ def main() -> None:
         tot_ret = (final_nav / init_cap - 1.0) * 100.0
         sells = [t for t in b.get("trade_log", []) if t.get("side") == "SELL"]
         wins = sum(1 for t in sells if float(t.get("pnl_vnd", 0.0)) > 0.0)
-        # Compute daily Sharpe if curve long enough
-        sharpe = 0.0
-        if len(navs) >= 5:
+        summary_full = b.get("summary", {})
+        # Prefer full-history summary saved before log truncation; fallback to recent slice
+        sharpe = float(summary_full.get("net_sharpe", 0.0))
+        if not summary_full and len(navs) >= 5:
             import numpy as np
 
             arr = np.asarray(navs, dtype=float)
             rets = np.diff(arr) / np.maximum(arr[:-1], 1.0)
             sd = float(np.std(rets, ddof=1))
             sharpe = float(np.mean(rets)) / sd * (252.0**0.5) if sd > 1e-10 else 0.0
+
+        win_pct = (
+            round(float(summary_full["win_rate"]) * 100.0, 2)
+            if "win_rate" in summary_full
+            else round((wins / len(sells) * 100.0) if sells else 0.0, 1)
+        )
+        closed_cnt = int(summary_full.get("trades_closed", len(sells)))
 
         leaderboard.append(
             {
@@ -115,8 +123,8 @@ def main() -> None:
                 "total_return_pct": round(tot_ret, 2),
                 "net_sharpe": round(sharpe, 3),
                 "max_drawdown_pct": round(float(b.get("max_drawdown", 0.0)) * 100.0, 2),
-                "win_rate_pct": round((wins / len(sells) * 100.0) if sells else 0.0, 1),
-                "trades_closed": len(sells),
+                "win_rate_pct": win_pct,
+                "trades_closed": closed_cnt,
                 "open_positions": len(b.get("positions", {})),
                 "event_counts": b.get("event_counts", {}),
             }
@@ -182,6 +190,7 @@ def main() -> None:
 
     pending_by_bot = acc_state.get("pending_tickets", {})
     v7_tickets = pending_by_bot.get("MAVE-Q_v7", [])
+    v8_bt_sigs = _load_json(state_dir / "v8_backtest_signals.json", [])
     (out_dir / "signals_tickets.json").write_text(
         json.dumps(
             {
@@ -191,6 +200,7 @@ def main() -> None:
                 "genome_id": acc_state.get("active_genome", {}).get("genome_id", ""),
                 "v7_tickets": v7_tickets,
                 "all_bot_tickets": pending_by_bot,
+                "v8_backtest_signals": v8_bt_sigs,
             },
             indent=2,
             ensure_ascii=False,

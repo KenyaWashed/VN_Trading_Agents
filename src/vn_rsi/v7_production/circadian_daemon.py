@@ -85,11 +85,12 @@ class CircadianOrchestrator:
         state_dir: str | Path = "artifacts/v7_state",
         ledger_path: str | Path = "logs/v7_live_signals_ledger.jsonl",
         initial_capital_vnd: float = 1_000_000_000.0,
-        top_k: int = 3,
+        top_k: int = 6,
         seed: int = 2026,
-        horizon_days: int = 1,
-        min_alpha_z: float = 1.05,
-        intraday_same_day: bool = True,
+        horizon_days: int = 20,
+        min_alpha_z: float = 0.45,
+        intraday_same_day: bool = False,
+        v8_pyramid_mode: bool = True,
     ) -> None:
         self.market_rules = market_rules
         self.state_dir = Path(state_dir)
@@ -102,6 +103,7 @@ class CircadianOrchestrator:
         self.horizon_days = max(1, int(horizon_days))
         self.min_alpha_z = float(min_alpha_z)
         self.intraday_same_day = bool(intraday_same_day)
+        self.v8_pyramid_mode = bool(v8_pyramid_mode)
         self.calendar = VNMarketCalendar()
         self.rivals: list[BaseBracketBot] = build_9_rival_bots()
 
@@ -109,6 +111,7 @@ class CircadianOrchestrator:
         self.weekly_log_path = self.state_dir / "weekly_self_improvement_log.json"
         self.trap_memory_path = self.state_dir / "episodic_trap_memory.json"
         self.latest_nas_path = self.state_dir / "latest_nas_report.json"
+        self.v8_bt_signals_path = self.state_dir / "v8_backtest_signals.json"
 
         self.active_genome: HybridCellGenome = DEFAULT_V7_GENOME
         self.incumbent_nas_objective: float = 0.0
@@ -127,6 +130,7 @@ class CircadianOrchestrator:
                 initial_capital_vnd=self.initial_capital_vnd,
                 max_positions=self.top_k,
                 intraday_same_day=self.intraday_same_day,
+                v8_pyramid_mode=(self.v8_pyramid_mode if nm == "MAVE-Q_v7" else False),
             )
             for nm in names
         }
@@ -243,7 +247,7 @@ class CircadianOrchestrator:
         # v7.2 Regime-Adaptive Intraday Liquidity-Pocket Sniper (`tradingbot` / `Pro Vàng` adapted to HOSE)
         if regime_label == "Epistemic_Abstain_Cash" or "Crunch" in regime_label:
             return []
-        if (not self.intraday_same_day) and ("Bear" in regime_label):
+        if (not self.intraday_same_day) and ("Bear" in regime_label) and (not is_live_latest):
             return []
         slots_left = max(0, self.top_k - int(open_positions_count))
         if slots_left <= 0:
@@ -298,16 +302,19 @@ class CircadianOrchestrator:
             chosen_modes.sort(key=lambda x: x[1], reverse=True)
             chosen_modes = chosen_modes[:slots_left]
         else:
+            pb_default = "V8_PYRAMID" if self.v8_pyramid_mode else "NONE"
+            req_z = 1.65 if ("Bear" in regime_label and is_live_latest) else self.min_alpha_z
+            cap_slots = min(2, slots_left) if ("Bear" in regime_label and is_live_latest) else slots_left
             valid = [
-                (str(sym), float(val), "NONE")
+                (str(sym), float(val), pb_default)
                 for sym, val in sig_row.items()
                 if np.isfinite(val)
-                and float(val) >= self.min_alpha_z
+                and float(val) >= req_z
                 and str(sym) in bars_today
                 and not bars_today[str(sym)].is_halted
             ]
             valid.sort(key=lambda x: x[1], reverse=True)
-            chosen_modes = valid[:slots_left]
+            chosen_modes = valid[:cap_slots]
 
         tickets: list[SignalTicket] = []
         for sym, sc, pb_mode in chosen_modes:
@@ -347,13 +354,14 @@ class CircadianOrchestrator:
                 )
             else:
                 inv_vol_mult = float(np.clip(0.025 / atr, 0.70, 1.25))
-                target_vnd = (eq_vnd / float(self.top_k)) * inv_vol_mult
+                target_vnd = (self.initial_capital_vnd / float(self.top_k)) * inv_vol_mult
                 shares = (int(target_vnd // max(1000.0, br.entry_high)) // 100) * 100
-                lock_note = "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)"
-                exec_style = "SWING_T25"
+                lock_note = "Tháp v8.0 (Khóa T+2.5): Chốt 25% @TP1 (+3.3% & dời SL Hòa vốn bù phí +1.0%), 35% @TP2, gồng 40% Runner @TP3 + Trailing"
+                exec_style = "V8_PYRAMID_T25" if self.v8_pyramid_mode else "SWING_T25"
                 rationale = (
-                    f"[MAVE-Q v7.2 Swing | {regime_label}] Alpha={az_raw:+.2f}, Entry [{br.entry_low:,.0f}-{br.entry_high:,.0f}], "
-                    f"TP1={br.tp1_price:,.0f}/TP2={br.tp2_price:,.0f}, SL={br.stop_loss_price:,.0f} (R:R={br.risk_reward_ratio:.2f})."
+                    f"[MAVE-Q v8.0 Chronos-Apex | {regime_label}] Alpha={az_raw:+.2f}, Entry [{br.entry_low:,.0f}-{br.entry_high:,.0f}], "
+                    f"TP1={br.tp1_price:,.0f} (chốt 25% + khóa BE+Fee) / TP2={br.tp2_price:,.0f} / TP3={br.tp3_price:,.0f}, "
+                    f"SL={br.stop_loss_price:,.0f} (R:R={br.risk_reward_ratio:.2f})."
                 )
             tickets.append(
                 SignalTicket(
@@ -677,6 +685,7 @@ class CircadianOrchestrator:
         sniper_full = self._compute_intraday_sniper_panel(panel_full)
         pending: dict[str, list[SignalTicket]] = {nm: [] for nm in self.brokers}
         v7_broker = self.brokers["MAVE-Q_v7"]
+        v8_bt_signals: list[dict[str, Any]] = []
         for d_idx, d in enumerate(all_dates[warmup_days:]):
             d_ts = pd.Timestamp(d)
             bars_today = bars_by_date[d]
@@ -687,6 +696,23 @@ class CircadianOrchestrator:
             atr_row = atr_full.loc[d_ts] if d_ts in atr_full.index else pd.Series(0.022, index=close_full.columns)
             next_pending: dict[str, list[SignalTicket]] = {}
             is_last_bar = d_idx == (len(all_dates[warmup_days:]) - 1)
+            reg_str = str(v7_reg_all.loc[d_ts])
+            if d_idx % 7 == 0 and not (reg_str == "Epistemic_Abstain_Cash" or "Bear" in reg_str or "Crunch" in reg_str):
+                s_row = v7_sig_all.loc[d_ts]
+                top_cands: list[dict[str, Any]] = [
+                    {
+                        "sym": str(sym_k),
+                        "close": round(bars_today[str(sym_k)].close, 2),
+                        "atr": round(float(np.clip(atr_row.get(sym_k, 0.022), 0.014, 0.050)), 4),
+                        "alpha": round(float(val_k), 3),
+                    }
+                    for sym_k, val_k in s_row.items()
+                    if np.isfinite(val_k) and float(val_k) >= self.min_alpha_z and str(sym_k) in bars_today
+                ]
+                top_cands.sort(key=lambda x: float(x["alpha"]), reverse=True)
+                if top_cands:
+                    v8_bt_signals.append({"date": d_str, "regime": reg_str, "cands": top_cands[:8]})
+
             if self.intraday_same_day:
                 sniper_at_d = {
                     "ret1": sniper_full["ret1"].loc[d_ts],
@@ -703,7 +729,7 @@ class CircadianOrchestrator:
                         v7_sig_all.loc[d_ts],
                         atr_row,
                         bars_today,
-                        str(v7_reg_all.loc[d_ts]),
+                        reg_str,
                         d_str,
                         open_positions_count=len(v7_broker.positions),
                         current_equity_vnd=v7_broker.current_nav(bars_today),
@@ -719,10 +745,11 @@ class CircadianOrchestrator:
                         v7_sig_all.loc[d_ts],
                         atr_row,
                         bars_today,
-                        str(v7_reg_all.loc[d_ts]),
+                        reg_str,
                         d_str,
                         open_positions_count=len(v7_broker.positions),
                         current_equity_vnd=v7_broker.current_nav(bars_today),
+                        is_live_latest=is_last_bar,
                     )
                 else:
                     next_pending["MAVE-Q_v7"] = []
@@ -742,6 +769,7 @@ class CircadianOrchestrator:
 
         self.pending_tickets = pending
         self.last_processed_date = all_dates[-1].isoformat()
+        self.v8_bt_signals_path.write_text(json.dumps(v8_bt_signals, separators=(",", ":")), encoding="utf-8")
         self._append_sealed_tickets(self.last_processed_date, pending)
         self.save_state()
 

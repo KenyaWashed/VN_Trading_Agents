@@ -280,6 +280,135 @@ def test_python_js_v72_intraday_same_day_parity() -> None:
     assert abs(broker.realized_pnl_vnd - float(js_out["realizedPnlVnd"])) <= 1.0
 
 
+def test_python_js_v8_pyramid_parity() -> None:
+    """Verify exact VND/NAV/event parity between Python `v8_pyramid_mode=True` and JS `v8PyramidMode: true`."""
+    node_exe = shutil.which("node")
+    assert node_exe is not None
+
+    cal = VNMarketCalendar()
+    rules = load_market_rules(REPO_ROOT / "configs/market_rules.yaml")
+    broker = VirtualPaperBroker(
+        "PARITY_V8", rules, calendar=cal, initial_capital_vnd=1_000_000_000.0, max_positions=2, v8_pyramid_mode=True
+    )
+
+    dates: list[date] = []
+    cur = date(2024, 2, 19)
+    while len(dates) < 6:
+        if cal.is_trading_day(cur):
+            dates.append(cur)
+        cur += timedelta(days=1)
+
+    # Day 0: Fill 4,000 shares at 100,000
+    # Day 1..2: T+1, T+2 locked
+    # Day 3 (AVAILABLE_T25): Hits TP1=103,500 -> sells 25% (1,000 sh), locks BE+Fee SL at 101,000!
+    # Day 4: Hits TP2=114,000 -> sells 35% of rem (1,000 sh), locks SL at TP1=103,500!
+    # Day 5: Pulls back to 103,200 <= locked SL=103,500 -> PROFIT_LOCK_STOP closes final 2,000 sh in profit!
+    ohlc_v8 = [
+        (100_000.0, 100_800.0, 99_500.0, 100_200.0),
+        (100_500.0, 101_500.0, 100_000.0, 101_000.0),
+        (101_200.0, 102_500.0, 100_800.0, 102_000.0),
+        (102_500.0, 104_200.0, 102_000.0, 103_800.0),
+        (110_000.0, 115_000.0, 109_500.0, 114_200.0),
+        (108_000.0, 108_500.0, 103_000.0, 103_200.0),
+    ]
+    tkt = SignalTicket(
+        symbol="FPT",
+        signal_date="2024-02-16",
+        action="BUY_BRACKET",
+        entry_low=99_000.0,
+        entry_high=100_800.0,
+        tp1_price=103_500.0,
+        tp2_price=114_000.0,
+        tp3_price=128_000.0,
+        trailing_stop_pct=0.12,
+        stop_loss_price=90_000.0,
+        risk_reward_ratio=2.4,
+        position_size_shares=4_000,
+        confidence_pct=88.0,
+        veteran_rationale_vi="v8 pyramid parity",
+    )
+    js_days: list[dict[str, object]] = []
+    for i, d in enumerate(dates):
+        o, h, low_p, c = ohlc_v8[i]
+        bar = DayBar(
+            symbol="FPT",
+            exchange="HOSE",
+            open=o,
+            high=h,
+            low=low_p,
+            close=c,
+            ceiling_price=round(c * 1.07, 0),
+            floor_price=round(c * 0.93, 0),
+            adv_20d=2e11,
+            hit_ceiling=False,
+            hit_floor=False,
+            is_halted=False,
+        )
+        broker.process_trading_day(d, {"FPT": bar}, [tkt] if i == 0 else [])
+        js_days.append(
+            {
+                "date": d.isoformat(),
+                "barsBySymbol": {
+                    "FPT": {
+                        "symbol": "FPT",
+                        "exchange": "HOSE",
+                        "open": o,
+                        "high": h,
+                        "low": low_p,
+                        "close": c,
+                        "ceiling": round(c * 1.07, 0),
+                        "floor": round(c * 0.93, 0),
+                        "adv20d": 2e11,
+                        "hitCeiling": False,
+                        "hitFloor": False,
+                        "isHalted": False,
+                    }
+                },
+                "pendingTickets": (
+                    [
+                        {
+                            "symbol": "FPT",
+                            "action": "BUY_BRACKET",
+                            "entryLow": 99_000.0,
+                            "entryHigh": 100_800.0,
+                            "tp1Price": 103_500.0,
+                            "tp2Price": 114_000.0,
+                            "tp3Price": 128_000.0,
+                            "stopLossPrice": 90_000.0,
+                            "trailingStopPct": 0.12,
+                            "positionSizeShares": 4_000,
+                        }
+                    ]
+                    if i == 0
+                    else []
+                ),
+            }
+        )
+
+    proc = subprocess.run(
+        [
+            node_exe,
+            "-e",
+            "const bt = require('./site/js/v7_bracket_backtester.js');"
+            "const days = JSON.parse(process.argv[1]);"
+            "console.log(JSON.stringify(bt.simulateTicketsSeries(days, { initialCapitalVnd: 1e9, maxPositions: 2, v8PyramidMode: true, enforceT25: true })));",
+            json.dumps(js_days),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Node v8 parity failed: {proc.stderr}"
+    js_out = json.loads(proc.stdout)
+
+    assert broker.event_counts["TP1_PARTIAL"] == js_out["eventCounts"]["TP1_PARTIAL"] == 1
+    assert broker.event_counts["TP2_PARTIAL"] == js_out["eventCounts"]["TP2_PARTIAL"] == 1
+    assert broker.event_counts["PROFIT_LOCK_STOP"] == js_out["eventCounts"]["PROFIT_LOCK_STOP"] == 1
+    assert abs(broker.cash_vnd - float(js_out["cashVnd"])) <= 1.0
+    assert abs(broker.realized_pnl_vnd - float(js_out["realizedPnlVnd"])) <= 1.0
+
+
 def test_site_data_present_if_exported() -> None:
     """When site/data JSONs exist, scripts/serve_v7_dashboard.py --check must pass HTTP 200 smoke test."""
     meta_path = REPO_ROOT / "site/data/meta.json"

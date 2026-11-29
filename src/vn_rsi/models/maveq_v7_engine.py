@@ -326,18 +326,27 @@ class ConformalQuantileForecastHead:
             trailing_pct = round(float(np.clip(1.45 * atr, 0.035, 0.075)), 4)
 
         sl_px = round_hose_tick(min(entry_low * 0.985, close_px * (1.0 + q_low_ret)))
-        tp1_px = round_hose_tick(max(entry_high * 1.032, close_px * (1.0 + q_tp1_ret)))
-        tp2_px = round_hose_tick(max(tp1_px * 1.032, close_px * (1.0 + q_tp2_ret)))
-
         mid_entry = 0.5 * (entry_low + entry_high)
-        risk = max(100.0, mid_entry - sl_px)
-        reward = max(100.0, (0.5 * tp1_px + 0.5 * tp2_px) - mid_entry)
-        rr = round(reward / risk, 2)
-        if rr < 1.55:
-            tp2_px = round_hose_tick(mid_entry + 2.2 * risk)
-            tp1_px = round_hose_tick(mid_entry + 1.3 * risk)
+        if pullback_mode == "V8_PYRAMID" and self.horizon_days >= 15:
+            tp1_px = round_hose_tick(max(entry_high * 1.018, mid_entry * 1.033))
+            tp2_px = round_hose_tick(max(tp1_px * 1.065, close_px * (1.0 + q_tp1_ret)))
+            tp3_px = round_hose_tick(max(tp2_px * 1.080, close_px * (1.0 + q_tp2_ret)))
+            risk = max(100.0, mid_entry - sl_px)
+            reward = max(100.0, (0.25 * tp1_px + 0.35 * tp2_px + 0.40 * tp3_px) - mid_entry)
+            rr = round(reward / risk, 2)
+        else:
+            tp1_px = round_hose_tick(max(entry_high * 1.032, close_px * (1.0 + q_tp1_ret)))
+            tp2_px = round_hose_tick(max(tp1_px * 1.032, close_px * (1.0 + q_tp2_ret)))
+            tp3_px = tp2_px
+            risk = max(100.0, mid_entry - sl_px)
             reward = max(100.0, (0.5 * tp1_px + 0.5 * tp2_px) - mid_entry)
             rr = round(reward / risk, 2)
+            if rr < 1.55:
+                tp2_px = round_hose_tick(mid_entry + 2.2 * risk)
+                tp1_px = round_hose_tick(mid_entry + 1.3 * risk)
+                tp3_px = tp2_px
+                reward = max(100.0, (0.5 * tp1_px + 0.5 * tp2_px) - mid_entry)
+                rr = round(reward / risk, 2)
 
         conf_pct = round(float(np.clip(54.0 + 18.0 * math.tanh(max(0.0, alpha_z) * 0.8), 50.0, 94.0)), 1)
         return BracketPrediction(
@@ -356,7 +365,7 @@ class ConformalQuantileForecastHead:
             q_low_ret=round(q_low_ret, 4),
             q_tp1_ret=round(q_tp1_ret, 4),
             q_tp2_ret=round(q_tp2_ret, 4),
-            tp3_price=tp2_px,
+            tp3_price=tp3_px,
         )
 
 
@@ -772,8 +781,8 @@ class MAVEQv7Engine:
         self,
         genome: HybridCellGenome | None = None,
         seed: int = 2026,
-        horizon_days: int = 1,
-        top_k: int = 4,
+        horizon_days: int = 20,
+        top_k: int = 6,
         exchange_price_limit_pct: float = 0.07,
         preset: str = "auto",
     ) -> None:

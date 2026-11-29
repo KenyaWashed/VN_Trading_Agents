@@ -232,6 +232,7 @@ class VirtualPaperBroker:
         max_positions: int = 4,
         intraday_same_day: bool = False,
         risk_manager: IntradayRiskManager | None = None,
+        v8_pyramid_mode: bool = False,
     ) -> None:
         self.bot_name = bot_name
         self.market_rules = market_rules
@@ -239,6 +240,7 @@ class VirtualPaperBroker:
         self.initial_capital_vnd = float(initial_capital_vnd)
         self.max_positions = max(1, int(max_positions))
         self.intraday_same_day = bool(intraday_same_day)
+        self.v8_pyramid_mode = bool(v8_pyramid_mode)
         self.risk_manager = risk_manager or IntradayRiskManager(max_concurrent_pos=self.max_positions)
 
         self.cash_vnd: float = float(initial_capital_vnd)
@@ -605,26 +607,67 @@ class VirtualPaperBroker:
                 continue
 
             # Conservative SL-first evaluation order
-            if bar.open <= pos.stop_loss_price:
-                self._sell_available_shares(pos, avail, bar.open, d_str, bar, "SL_GAP_DOWN")
-            elif bar.low <= pos.stop_loss_price:
-                sl_fill = max(bar.floor_price, min(bar.high, pos.stop_loss_price))
-                self._sell_available_shares(pos, avail, sl_fill, d_str, bar, "SL_HARD")
-            elif pos.tp1_hit and pos.peak_price > 0.0 and bar.low <= pos.peak_price * (1.0 - pos.trailing_stop_pct):
-                trail_px = pos.peak_price * (1.0 - pos.trailing_stop_pct)
-                trail_fill = max(bar.floor_price, min(bar.open, trail_px) if bar.open < trail_px else trail_px)
-                self._sell_available_shares(pos, avail, trail_fill, d_str, bar, "TRAILING_STOP")
-            elif bar.high >= pos.tp2_price:
-                tp2_fill = min(bar.ceiling_price, max(bar.open, pos.tp2_price))
-                self._sell_available_shares(pos, avail, tp2_fill, d_str, bar, "TP2_FULL")
-            elif (not pos.tp1_hit) and bar.high >= pos.tp1_price:
-                half_lots = (avail // 2 // 100) * 100
-                sell_qty = half_lots if half_lots >= 100 else avail
-                tp1_fill = min(bar.ceiling_price, max(bar.open, pos.tp1_price))
-                self._sell_available_shares(pos, sell_qty, tp1_fill, d_str, bar, "TP1_PARTIAL")
-                pos.tp1_hit = True
-                pos.stop_loss_price = max(pos.stop_loss_price, round_hose_tick(pos.avg_entry * 1.002))
+            if self.v8_pyramid_mode:
                 pos.peak_price = max(pos.peak_price, bar.high)
+                if bar.open <= pos.stop_loss_price:
+                    rsn = "PROFIT_LOCK_STOP" if pos.tp2_hit else ("BREAKEVEN_STOP" if pos.tp1_hit else "SL_GAP_DOWN")
+                    self._sell_available_shares(pos, avail, bar.open, d_str, bar, rsn)
+                elif bar.low <= pos.stop_loss_price:
+                    rsn = "PROFIT_LOCK_STOP" if pos.tp2_hit else ("BREAKEVEN_STOP" if pos.tp1_hit else "SL_HARD")
+                    sl_fill = max(bar.floor_price, min(bar.high, pos.stop_loss_price))
+                    self._sell_available_shares(pos, avail, sl_fill, d_str, bar, rsn)
+                else:
+                    if (not pos.tp1_hit) and bar.high >= pos.tp1_price:
+                        q1 = (
+                            max(100, (int(avail * 0.25) // 100) * 100)
+                            if avail >= 400
+                            else max(100, (avail // 2 // 100) * 100)
+                        )
+                        q1 = min(q1, avail)
+                        tp1_fill = min(bar.ceiling_price, max(bar.open, pos.tp1_price))
+                        self._sell_available_shares(pos, q1, tp1_fill, d_str, bar, "TP1_PARTIAL")
+                        pos.tp1_hit = True
+                        pos.stop_loss_price = max(pos.stop_loss_price, round_hose_tick(pos.avg_entry * 1.010))
+                    rem1 = pos.available_shares
+                    if (not pos.tp2_hit) and pos.tp1_hit and rem1 >= 200 and bar.high >= pos.tp2_price:
+                        q2 = max(100, (int(rem1 * 0.35) // 100) * 100)
+                        q2 = min(q2, rem1)
+                        tp2_fill = min(bar.ceiling_price, max(bar.open, pos.tp2_price))
+                        r_tp2 = "TP2_PARTIAL" if q2 < rem1 else "TP2_FULL"
+                        self._sell_available_shares(pos, q2, tp2_fill, d_str, bar, r_tp2)
+                        pos.tp2_hit = True
+                        pos.stop_loss_price = max(pos.stop_loss_price, pos.tp1_price)
+                    rem2 = pos.available_shares
+                    tp3_px = pos.tp3_price if pos.tp3_price > pos.tp2_price else pos.tp2_price * 1.08
+                    if rem2 >= 100 and bar.high >= tp3_px:
+                        tp3_fill = min(bar.ceiling_price, max(bar.open, tp3_px))
+                        self._sell_available_shares(pos, rem2, tp3_fill, d_str, bar, "TP3_FULL")
+                    elif rem2 >= 100 and pos.tp1_hit and pos.peak_price > 0.0:
+                        trail_px = max(pos.stop_loss_price, round_hose_tick(pos.peak_price * (1.0 - pos.trailing_stop_pct)))
+                        if bar.low <= trail_px:
+                            trail_fill = max(bar.floor_price, min(bar.open, trail_px) if bar.open < trail_px else trail_px)
+                            self._sell_available_shares(pos, rem2, trail_fill, d_str, bar, "TRAILING_STOP")
+            else:
+                if bar.open <= pos.stop_loss_price:
+                    self._sell_available_shares(pos, avail, bar.open, d_str, bar, "SL_GAP_DOWN")
+                elif bar.low <= pos.stop_loss_price:
+                    sl_fill = max(bar.floor_price, min(bar.high, pos.stop_loss_price))
+                    self._sell_available_shares(pos, avail, sl_fill, d_str, bar, "SL_HARD")
+                elif pos.tp1_hit and pos.peak_price > 0.0 and bar.low <= pos.peak_price * (1.0 - pos.trailing_stop_pct):
+                    trail_px = pos.peak_price * (1.0 - pos.trailing_stop_pct)
+                    trail_fill = max(bar.floor_price, min(bar.open, trail_px) if bar.open < trail_px else trail_px)
+                    self._sell_available_shares(pos, avail, trail_fill, d_str, bar, "TRAILING_STOP")
+                elif bar.high >= pos.tp2_price:
+                    tp2_fill = min(bar.ceiling_price, max(bar.open, pos.tp2_price))
+                    self._sell_available_shares(pos, avail, tp2_fill, d_str, bar, "TP2_FULL")
+                elif (not pos.tp1_hit) and bar.high >= pos.tp1_price:
+                    half_lots = (avail // 2 // 100) * 100
+                    sell_qty = half_lots if half_lots >= 100 else avail
+                    tp1_fill = min(bar.ceiling_price, max(bar.open, pos.tp1_price))
+                    self._sell_available_shares(pos, sell_qty, tp1_fill, d_str, bar, "TP1_PARTIAL")
+                    pos.tp1_hit = True
+                    pos.stop_loss_price = max(pos.stop_loss_price, round_hose_tick(pos.avg_entry * 1.002))
+                    pos.peak_price = max(pos.peak_price, bar.high)
 
             if pos.total_shares <= 0:
                 to_delete.append(sym)
@@ -788,6 +831,7 @@ class VirtualPaperBroker:
             "initial_capital_vnd": self.initial_capital_vnd,
             "max_positions": self.max_positions,
             "intraday_same_day": self.intraday_same_day,
+            "v8_pyramid_mode": self.v8_pyramid_mode,
             "cash_vnd": round(self.cash_vnd, 2),
             "realized_pnl_vnd": round(self.realized_pnl_vnd, 2),
             "peak_nav_vnd": round(self.peak_nav_vnd, 2),
@@ -795,6 +839,7 @@ class VirtualPaperBroker:
             "loss_day_streak": self.loss_day_streak,
             "cooldown_sessions_left": self.cooldown_sessions_left,
             "lot_seq": self._lot_seq,
+            "summary": self.performance_summary(),
             "event_counts": dict(self.event_counts),
             "positions": {
                 sym: {
@@ -831,6 +876,7 @@ class VirtualPaperBroker:
             initial_capital_vnd=float(data.get("initial_capital_vnd", 1_000_000_000.0)),
             max_positions=int(data.get("max_positions", 4)),
             intraday_same_day=bool(data.get("intraday_same_day", False)),
+            v8_pyramid_mode=bool(data.get("v8_pyramid_mode", False)),
         )
         b.cash_vnd = float(data.get("cash_vnd", b.initial_capital_vnd))
         b.realized_pnl_vnd = float(data.get("realized_pnl_vnd", 0.0))

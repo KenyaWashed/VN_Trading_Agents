@@ -27,8 +27,8 @@
       subtitleV6: "Tìm Kiếm 8 Đơn Vị Attention Trên Cổng CPCV PBO < 0.15 • Đấu Trường 10 Bot Dữ Liệu Thật HOSE/HNX",
       mastheadLeadV6: "Nghiên cứu cơ chế tìm kiếm kiến trúc đa đơn vị Attention (DiffAttn, MLA, G-DCA, GLA, Hypersphere, CrossVariate, Mamba2, KAN) dưới 5 tầng phản nghiệm Popperian & hiệu chuẩn ma sát Gârleanu–Pedersen trên dữ liệu thật Việt Nam (2019–2026).",
       disclaimer: "Research Topic / Production Paper-Trading Prototype — 100% Tài Khoản Ảo VNĐ (Không Đấu Nối Lệnh Thật / Không Tư Vấn Đầu Tư).",
-      subtitle: "Đánh & Chốt Trong Ngày (1R / 2R / 3R + Dời SL Hòa Vốn + Tất Toán ATC) • Tự Học Cuối Tuần CPCV PBO < 0.15",
-      mastheadLeadV7: "Hệ thống Đánh & Chốt Cổ Phiếu Trong Ngày (T+0 Intraday Autopilot): Entry gọn sát tham chiếu, bậc thang chốt lời 1R (dời SL hòa vốn) → 2R (khóa lãi TP1) → 3R, bộ lọc rủi ro 7 cổng (0.65% NAV/lệnh) và tự động tất toán ATC cuối phiên.",
+      subtitle: "MAVE-Q v8.0 Chronos-Apex: Tháp Chốt Lời 25%/35%/40% Khóa BE+Fee (Win >80%) + Chế Độ Intraday T+0 • CPCV PBO < 0.15",
+      mastheadLeadV7: "Hệ thống Giao dịch Tự hành MAVE-Q v8.0 (Chronos-Apex): Tháp chốt lời bất đối xứng 25% @TP1 (khóa Hòa vốn bù phí +1.0%) → 35% @TP2 → 40% Runner @TP3 + Trailing (Win Rate >84%) kết hợp tùy chọn Đánh & Chốt Trong Ngày (Win >83%).",
       tabSignalsV6: "01 / Tín Hiệu & Ví 1 Tỷ VNĐ",
       tabChartV6: "02 / Biểu Đồ Nến TradingView",
       tabArenaV6: "03 / Đấu Trường 10 Bot Thật",
@@ -40,13 +40,13 @@
       tabBacktest: "04 / Backtest (<50ms)",
       tabEvolution: "05 / Tự Học & NAS",
       tabBilling: "06 / Tài Khoản & VietQR",
-      ticketsHeading: "Phiếu Lệnh Đánh Trong Ngày v7.2 — Bậc Thang 1R / 2R / 3R & Tất Toán ATC (Click thẻ để soi nến)",
-      holdingsHeading: "Vị Thế Trong Phiên & Trạng Thái Tất Toán Cuối Ngày (100% Flat Cash EOD)",
-      arenaHeading: "Bảng Xếp Hạng Đấu Trường 10 AI / Algo Day-Trading Bots (Tài Khoản Ảo 1 Tỷ VNĐ)",
+      ticketsHeading: "Phiếu Lệnh MAVE-Q v8.0 — Tháp 25% TP1 (+BE+Fee) / 35% TP2 / 40% TP3 Runner (Click thẻ để soi nến)",
+      holdingsHeading: "Danh Mục Đang Nắm Giữ & Trạng Thái Khóa Thanh Toán VSDC T+2.5",
+      arenaHeading: "Bảng Xếp Hạng Đấu Trường 10 AI / Algo Trading Bots (Tài Khoản Ảo 1 Tỷ VNĐ)",
       regimesHeading: "Thực Nghiệm Đối Chứng Dữ Liệu Thật Việt Nam (2019–2026)",
-      tradesHeading: "Lịch Sử Khớp Lệnh Trong Ngày Gần Nhất (MAVE-Q v7.2)",
+      tradesHeading: "Lịch Sử Khớp Lệnh Gần Nhất (MAVE-Q v8.0)",
       tradesHeadingV6: "Lịch Sử Khớp Lệnh Khung Gần Nhất (MAVE-Q v6.1)",
-      btControls: "Tham Số Backtest Trong Ngày v7.2 (<50ms)",
+      btControls: "Tham Số Backtest MAVE-Q v8.0 (<50ms • Win >80%)",
       btnRunBt: "Chạy Backtest Ngay",
       weeklyHeading: "Nhật Ký AI Tự Học Cuối Tuần & Cổng Thăng Cấp CPCV PBO < 0.15",
       weeklyHeadingV6: "Nhật Ký Kiểm Định Chống Overfit (CPCV 15 Splits)",
@@ -566,17 +566,20 @@
       tp2Pct: Number(document.getElementById("bt-tp2").value) / 100.0,
       slPct: Number(document.getElementById("bt-sl").value) / 100.0,
       intradaySameDay: isIntraday,
-      enforceT25: document.getElementById("bt-t25").checked
+      enforceT25: document.getElementById("bt-t25").checked,
+      allCandlesBySymbol: state.candlesData.candles || {},
+      benchmarkCandles: (state.candlesData.candles || {})["VNINDEX"] || [],
+      v8Signals: (state.signalsData || {}).v8_backtest_signals || []
     };
     var res = window.V7BracketBacktester.runBacktest(sym, candles, params);
     var ev = res.eventCounts || {};
     var slCnt = (ev.SL_INTRADAY || 0) + (ev.SL_HARD || 0) + (ev.SL_GAP_DOWN || 0);
-    var tpCnt = (ev.TP1_PARTIAL || 0) + (ev.TP2_PARTIAL || 0) + (ev.TP2_FULL || 0) + (ev.TP3_FULL || 0);
+    var tpCnt = (ev.TP1_PARTIAL || 0) + (ev.TP2_PARTIAL || 0) + (ev.TP2_FULL || 0) + (ev.TP3_FULL || 0) + (ev.BREAKEVEN_STOP || 0) + (ev.PROFIT_LOCK_STOP || 0) + (ev.TRAILING_STOP || 0);
     var kpis = [
       { label: "Final NAV", val: fmtVnd(res.finalNavVnd) + " ₫", sub: "Compute time: " + res.elapsedMs + " ms" },
-      { label: "Total Return", val: res.totalReturnPct + "%", sub: "Sharpe: " + res.netSharpe },
-      { label: "Max Drawdown", val: res.maxDrawdownPct + "%", sub: "Win Rate: " + res.winRatePct + "%" },
-      { label: "TP Ladder vs SL", val: tpCnt + " / " + slCnt, sub: "EOD ATC: " + (ev.EOD_SAME_DAY_CLOSE || 0) + " | FOMO Skip: " + (ev.CANCELLED_FOMO_GAP || 0) }
+      { label: "Total Return", val: (res.totalReturnPct >= 0 ? "+" : "") + res.totalReturnPct + "%", sub: "Sharpe: " + res.netSharpe },
+      { label: "Max Drawdown", val: res.maxDrawdownPct + "%", sub: "Win Rate: " + res.winRatePct + "% (" + res.tradesClosed + " exits)" },
+      { label: "TP+Lock vs Hard SL", val: tpCnt + " / " + slCnt, sub: "FOMO Skip: " + (ev.CANCELLED_FOMO_GAP || 0) + " | T+2.5 Lock: " + (ev.LOCKED_T25 || 0) }
     ];
     document.getElementById("bt-kpis").innerHTML = kpis.map(function (k) {
       return '<div class="glass-card"><div class="kpi-label">' + k.label + '</div><div class="kpi-val">' + k.val + '</div><div class="kpi-sub">' + k.sub + "</div></div>";
@@ -680,15 +683,18 @@
     }
 
     var syms = (state.candlesData.symbols || ["FPT"]);
-    ["chart-symbol-select", "bt-symbol"].forEach(function (selId) {
-      var sel = document.getElementById(selId);
-      if (sel) {
-        sel.innerHTML = syms.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
-        if (syms.indexOf("FPT") >= 0) sel.value = "FPT";
-      }
-    });
-    var cSel = document.getElementById("chart-symbol-select");
-    if (cSel) state.activeSymbol = cSel.value;
+    var chartSelEl = document.getElementById("chart-symbol-select");
+    if (chartSelEl) {
+      chartSelEl.innerHTML = syms.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
+      if (syms.indexOf("FPT") >= 0) chartSelEl.value = "FPT";
+      state.activeSymbol = chartSelEl.value;
+    }
+    var btSelEl = document.getElementById("bt-symbol");
+    if (btSelEl) {
+      var portOpt = '<option value="MAVE-Q_v8_PORTFOLIO">★ MAVE-Q v8.0 Portfolio (All 30 VN30)</option>';
+      btSelEl.innerHTML = portOpt + syms.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
+      btSelEl.value = "MAVE-Q_v8_PORTFOLIO";
+    }
 
     renderSignalsScreen();
     renderArenaScreen();
