@@ -1,7 +1,7 @@
 {
   "as_of_date": "2026-11-27",
-  "sha256_seal": "3e6487859da1e3c6cec1cdfa8c2681c64856a3bf630196cf61507f6df5dca63e",
-  "prev_hash": "GENESIS_V7",
+  "sha256_seal": "",
+  "prev_hash": "",
   "genome_id": "v7_hyb_diff_mla_sphere_gdca",
   "v7_tickets": [
     {
