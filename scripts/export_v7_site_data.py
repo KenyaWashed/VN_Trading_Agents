@@ -142,6 +142,7 @@ def main() -> None:
                         "unrealized_pct": round((cur_px / max(1.0, avg_e) - 1.0) * 100.0, 2),
                         "tp1_price": pos.get("tp1_price"),
                         "tp2_price": pos.get("tp2_price"),
+                        "tp3_price": pos.get("tp3_price"),
                         "stop_loss_price": pos.get("stop_loss_price"),
                         "tp1_hit": bool(pos.get("tp1_hit", False)),
                         "settlement_stage": stages[-1] if stages else "PENDING_T0",

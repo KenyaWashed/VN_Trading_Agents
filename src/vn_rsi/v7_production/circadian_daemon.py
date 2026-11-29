@@ -34,6 +34,7 @@ from vn_rsi.models.maveq_v7_engine import (
     MAVEQv7Engine,
     V7ATMOSNASSelector,
     V7NASReport,
+    round_hose_tick,
 )
 from vn_rsi.v7_production.market_calendar import (
     MODE_TRADING_DAY,
@@ -44,6 +45,7 @@ from vn_rsi.v7_production.paper_broker import (
     SignalTicket,
     VirtualPaperBroker,
     build_bars_by_date,
+    compute_vn_risk_shares,
 )
 from vn_rsi.v7_production.rival_bots import (
     BaseBracketBot,
@@ -83,10 +85,11 @@ class CircadianOrchestrator:
         state_dir: str | Path = "artifacts/v7_state",
         ledger_path: str | Path = "logs/v7_live_signals_ledger.jsonl",
         initial_capital_vnd: float = 1_000_000_000.0,
-        top_k: int = 5,
+        top_k: int = 3,
         seed: int = 2026,
-        horizon_days: int = 20,
-        min_alpha_z: float = 0.55,
+        horizon_days: int = 1,
+        min_alpha_z: float = 1.05,
+        intraday_same_day: bool = True,
     ) -> None:
         self.market_rules = market_rules
         self.state_dir = Path(state_dir)
@@ -96,8 +99,9 @@ class CircadianOrchestrator:
         self.initial_capital_vnd = float(initial_capital_vnd)
         self.top_k = int(top_k)
         self.seed = int(seed)
-        self.horizon_days = max(5, int(horizon_days))
+        self.horizon_days = max(1, int(horizon_days))
         self.min_alpha_z = float(min_alpha_z)
+        self.intraday_same_day = bool(intraday_same_day)
         self.calendar = VNMarketCalendar()
         self.rivals: list[BaseBracketBot] = build_9_rival_bots()
 
@@ -122,6 +126,7 @@ class CircadianOrchestrator:
                 calendar=self.calendar,
                 initial_capital_vnd=self.initial_capital_vnd,
                 max_positions=self.top_k,
+                intraday_same_day=self.intraday_same_day,
             )
             for nm in names
         }
@@ -182,6 +187,46 @@ class CircadianOrchestrator:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return str(rec["sha256_seal"])
 
+    def _compute_forward_target(self, panel: dict[str, pd.DataFrame], train_dates: pd.DatetimeIndex) -> pd.DataFrame:
+        close = panel["close"]
+        if self.intraday_same_day and self.horizon_days == 1:
+            open_df = panel.get("open", close).reindex_like(close).fillna(close).clip(lower=1.0)
+            high_df = panel.get("high", close).reindex_like(close).fillna(close)
+            nxt_o = open_df.shift(-1)
+            nxt_c = close.shift(-1)
+            nxt_h = high_df.shift(-1)
+            body_ret = (nxt_c - nxt_o) / nxt_o
+            upside_imp = (nxt_h - nxt_o) / nxt_o
+            # Penalize FOMO gap-ups > +1.0% where intraday tickets cancel or get faded
+            gap_up = (nxt_o / close.clip(lower=1.0)) - 1.0
+            fomo_pen = np.where(gap_up > 0.010, -0.015, 0.0)
+            target = 0.72 * body_ret + 0.28 * upside_imp + fomo_pen
+            return target.reindex(index=train_dates)
+        return (close.shift(-self.horizon_days) / close - 1.0).reindex(index=train_dates)
+
+    @staticmethod
+    def _compute_intraday_sniper_panel(panel: dict[str, pd.DataFrame]) -> dict[str, Any]:
+        """Strictly causal EOD(t) washout + trend resilience features for d+1 intraday Buy-Zone sniper."""
+        close = panel["close"]
+        low_df = panel.get("low", close).reindex_like(close).fillna(close)
+        high_df = panel.get("high", close).reindex_like(close).fillna(close)
+        ret1 = close.pct_change(1, fill_method=None)
+        ret5 = close.pct_change(5, fill_method=None)
+        ret20 = close.pct_change(20, fill_method=None)
+        ret60 = close.pct_change(60, fill_method=None)
+        ibs = (close - low_df) / (high_df - low_df).replace(0, np.nan)
+        mkt5 = ret5.mean(axis=1).fillna(0.0)
+        mkt20 = ret20.mean(axis=1).fillna(0.0)
+        return {
+            "ret1": ret1,
+            "ret5": ret5,
+            "ret20": ret20,
+            "ret60": ret60,
+            "ibs": ibs,
+            "mkt5": mkt5,
+            "mkt20": mkt20,
+        }
+
     def _generate_v7_tickets(
         self,
         engine: MAVEQv7Engine,
@@ -191,39 +236,125 @@ class CircadianOrchestrator:
         regime_label: str,
         as_of_date: str,
         open_positions_count: int = 0,
+        current_equity_vnd: float | None = None,
+        sniper_ctx_at_ts: dict[str, Any] | None = None,
+        is_live_latest: bool = False,
     ) -> list[SignalTicket]:
-        # v7.1 Regime-Adaptive Cash Preservation & Throttling (strictly causal)
-        if regime_label == "Epistemic_Abstain_Cash" or "Bear" in regime_label or "Crunch" in regime_label:
+        # v7.2 Regime-Adaptive Intraday Liquidity-Pocket Sniper (`tradingbot` / `Pro Vàng` adapted to HOSE)
+        if regime_label == "Epistemic_Abstain_Cash" or "Crunch" in regime_label:
+            return []
+        if (not self.intraday_same_day) and ("Bear" in regime_label):
             return []
         slots_left = max(0, self.top_k - int(open_positions_count))
         if slots_left <= 0:
             return []
-        valid = [
-            (str(sym), float(val))
-            for sym, val in sig_row.items()
-            if np.isfinite(val)
-            and float(val) >= self.min_alpha_z
-            and str(sym) in bars_today
-            and not bars_today[str(sym)].is_halted
-        ]
-        valid.sort(key=lambda x: x[1], reverse=True)
-        chosen = valid[:slots_left]
+
+        eq_vnd = float(current_equity_vnd if current_equity_vnd is not None else self.initial_capital_vnd)
+        chosen_modes: list[tuple[str, float, str]] = []
+
+        if self.intraday_same_day and sniper_ctx_at_ts is not None:
+            mkt5_v = float(sniper_ctx_at_ts.get("mkt5", 0.0))
+            mkt20_v = float(sniper_ctx_at_ts.get("mkt20", 0.0))
+            if (not is_live_latest) and (mkt20_v < -0.045 or mkt5_v < -0.032):
+                return []
+            r1_s: pd.Series = sniper_ctx_at_ts["ret1"]
+            r5_s: pd.Series = sniper_ctx_at_ts["ret5"]
+            r20_s: pd.Series = sniper_ctx_at_ts["ret20"]
+            r60_s: pd.Series = sniper_ctx_at_ts["ret60"]
+            ib_s: pd.Series = sniper_ctx_at_ts["ibs"]
+
+            for sym, val in sig_row.items():
+                sym_s = str(sym)
+                if sym_s not in bars_today or bars_today[sym_s].is_halted:
+                    continue
+                az = float(val) if np.isfinite(val) else 0.0
+                r1 = float(r1_s.get(sym_s, np.nan))
+                r5 = float(r5_s.get(sym_s, np.nan))
+                r20 = float(r20_s.get(sym_s, np.nan))
+                r60 = float(r60_s.get(sym_s, np.nan))
+                ib = float(ib_s.get(sym_s, np.nan))
+                if (
+                    np.isfinite(r1)
+                    and np.isfinite(r5)
+                    and np.isfinite(r20)
+                    and np.isfinite(ib)
+                    and r1 <= -0.024
+                    and r5 >= -0.085
+                    and ib <= 0.26
+                    and r20 >= -0.035
+                ):
+                    rank_sc = 10.0 + (-r1 * 30.0) + (0.30 - ib) + 0.25 * float(np.clip(az, -1.0, 2.5))
+                    chosen_modes.append((sym_s, rank_sc, "WASHOUT"))
+                elif (
+                    np.isfinite(r20)
+                    and np.isfinite(r60)
+                    and np.isfinite(r5)
+                    and r20 >= 0.015
+                    and r60 >= 0.010
+                    and r5 >= -0.045
+                ):
+                    rank_sc = 2.0 + r20 * 10.0 + r60 * 5.0 + 0.35 * float(np.clip(az, -1.0, 3.0))
+                    chosen_modes.append((sym_s, rank_sc, "LEADER_DIP"))
+            chosen_modes.sort(key=lambda x: x[1], reverse=True)
+            chosen_modes = chosen_modes[:slots_left]
+        else:
+            valid = [
+                (str(sym), float(val), "NONE")
+                for sym, val in sig_row.items()
+                if np.isfinite(val)
+                and float(val) >= self.min_alpha_z
+                and str(sym) in bars_today
+                and not bars_today[str(sym)].is_halted
+            ]
+            valid.sort(key=lambda x: x[1], reverse=True)
+            chosen_modes = valid[:slots_left]
+
         tickets: list[SignalTicket] = []
-        for sym, sc in chosen:
+        for sym, sc, pb_mode in chosen_modes:
             bar = bars_today[sym]
-            atr = float(np.clip(atr_row.get(sym, 0.024), 0.014, 0.055))
+            atr = float(np.clip(atr_row.get(sym, 0.022), 0.012, 0.048))
+            nxt_flr = round_hose_tick(bar.close * 0.93)
+            nxt_ceil = round_hose_tick(bar.close * 1.07)
+            az_raw = float(sig_row.get(sym, sc)) if np.isfinite(sig_row.get(sym, np.nan)) else 1.2
             br = engine.quantile_head.build_bracket(
                 symbol=sym,
                 close_px=bar.close,
                 atr_pct=atr,
-                alpha_z=sc,
-                floor_px=bar.floor_price,
-                ceiling_px=bar.ceiling_price,
+                alpha_z=max(0.8, az_raw),
+                floor_px=nxt_flr,
+                ceiling_px=nxt_ceil,
+                pullback_mode=pb_mode,
             )
-            # Volatility-normalized conviction sizing (inversely scaled by ATR, bounded [0.70, 1.25]x)
-            inv_vol_mult = float(np.clip(0.025 / atr, 0.70, 1.25))
-            target_vnd = (self.initial_capital_vnd / float(self.top_k)) * inv_vol_mult
-            shares = (int(target_vnd // max(1000.0, br.entry_high)) // 100) * 100
+            mid_e = 0.5 * (br.entry_low + br.entry_high)
+            if self.intraday_same_day:
+                shares = compute_vn_risk_shares(
+                    equity_vnd=eq_vnd,
+                    risk_pct=0.0320,
+                    entry_price=mid_e,
+                    stop_loss_price=br.stop_loss_price,
+                )
+                lock_note = (
+                    "T+0 Intraday (Pro Vàng Rules): Đón Limit vùng hỗ trợ đầu phiên, "
+                    "chốt 50% @TP1 + dời SL Hòa vốn, khóa lãi @TP2, tất toán ATC 14:45"
+                )
+                exec_style = "INTRADAY_SAME_DAY"
+                setup_tag = "Rũ bỏ cạn cung" if pb_mode == "WASHOUT" else "Đón nhúng cổ dẫn dắt"
+                rationale = (
+                    f"[MAVE-Q v7.2 Intraday | {setup_tag}] Alpha={az_raw:+.2f}, "
+                    f"Buy-Zone [{br.entry_low:,.0f}-{br.entry_high:,.0f}], "
+                    f"TP1={br.tp1_price:,.0f} (chốt 50% + dời SL Hòa vốn) / TP2={br.tp2_price:,.0f} / TP3={br.tp3_price:,.0f}, "
+                    f"SL={br.stop_loss_price:,.0f} (R:R={br.risk_reward_ratio:.2f}) — Tất toán trong ngày tại ATC."
+                )
+            else:
+                inv_vol_mult = float(np.clip(0.025 / atr, 0.70, 1.25))
+                target_vnd = (eq_vnd / float(self.top_k)) * inv_vol_mult
+                shares = (int(target_vnd // max(1000.0, br.entry_high)) // 100) * 100
+                lock_note = "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)"
+                exec_style = "SWING_T25"
+                rationale = (
+                    f"[MAVE-Q v7.2 Swing | {regime_label}] Alpha={az_raw:+.2f}, Entry [{br.entry_low:,.0f}-{br.entry_high:,.0f}], "
+                    f"TP1={br.tp1_price:,.0f}/TP2={br.tp2_price:,.0f}, SL={br.stop_loss_price:,.0f} (R:R={br.risk_reward_ratio:.2f})."
+                )
             tickets.append(
                 SignalTicket(
                     symbol=sym,
@@ -238,12 +369,11 @@ class CircadianOrchestrator:
                     risk_reward_ratio=br.risk_reward_ratio,
                     position_size_shares=max(100, shares),
                     confidence_pct=br.confidence_pct,
-                    veteran_rationale_vi=(
-                        f"[MAVE-Q v7.1 | {regime_label}] Alpha={sc:+.2f}, Phân vị Conformal 20d ATR={atr*100:.1f}%, "
-                        f"Entry [{br.entry_low:,.0f}-{br.entry_high:,.0f}], Trần Trên TP1={br.tp1_price:,.0f}/TP2={br.tp2_price:,.0f}, "
-                        f"Trần Dưới SL={br.stop_loss_price:,.0f} (R:R={br.risk_reward_ratio:.2f})."
-                    ),
+                    veteran_rationale_vi=rationale,
+                    t25_lock_note=lock_note,
                     bot_name="MAVE-Q_v7",
+                    tp3_price=br.tp3_price,
+                    execution_style=exec_style,
                 )
             )
         return tickets
@@ -272,7 +402,7 @@ class CircadianOrchestrator:
         dates_idx = pd.DatetimeIndex(close.index)
         safe_end = max(10, len(dates_idx) - (self.horizon_days + 1))
         train_dates = dates_idx[:safe_end]
-        fwd = (close.shift(-self.horizon_days) / close - 1.0).reindex(index=train_dates)
+        fwd = self._compute_forward_target(panel, train_dates)
 
         engine = MAVEQv7Engine(genome=self.active_genome, seed=self.seed, horizon_days=self.horizon_days, top_k=self.top_k)
         engine.fit(panel, train_dates, fwd)
@@ -285,6 +415,17 @@ class CircadianOrchestrator:
 
         d_str = target_d.isoformat()
         sig_ts = dates_idx[-1]
+        sniper_p = self._compute_intraday_sniper_panel(panel)
+        sniper_at_ts = {
+            "ret1": sniper_p["ret1"].loc[sig_ts],
+            "ret5": sniper_p["ret5"].loc[sig_ts],
+            "ret20": sniper_p["ret20"].loc[sig_ts],
+            "ret60": sniper_p["ret60"].loc[sig_ts],
+            "ibs": sniper_p["ibs"].loc[sig_ts],
+            "mkt5": float(sniper_p["mkt5"].loc[sig_ts]),
+            "mkt20": float(sniper_p["mkt20"].loc[sig_ts]),
+        }
+        v7_nav = self.brokers["MAVE-Q_v7"].current_nav(bars_today)
         new_tickets: dict[str, list[SignalTicket]] = {}
         new_tickets["MAVE-Q_v7"] = self._generate_v7_tickets(
             engine,
@@ -294,11 +435,21 @@ class CircadianOrchestrator:
             str(v7_reg.loc[sig_ts]),
             d_str,
             open_positions_count=len(self.brokers["MAVE-Q_v7"].positions),
+            current_equity_vnd=v7_nav,
+            sniper_ctx_at_ts=sniper_at_ts,
+            is_live_latest=True,
         )
         for rival in self.rivals:
             r_sc = rival.compute_score_matrix(panel).loc[sig_ts]
+            r_nav = self.brokers[rival.bot_name].current_nav(bars_today)
             new_tickets[rival.bot_name] = rival.emit_tickets_for_date(
-                r_sc, atr_df.loc[sig_ts], bars_today, d_str, top_k=self.top_k, capital_vnd=self.initial_capital_vnd
+                r_sc,
+                atr_df.loc[sig_ts],
+                bars_today,
+                d_str,
+                top_k=self.top_k,
+                capital_vnd=r_nav,
+                intraday_same_day=self.intraday_same_day,
             )
 
         self.pending_tickets = new_tickets
@@ -484,7 +635,7 @@ class CircadianOrchestrator:
             seg_end = min(len(all_dates), seg_start + refit_every_days)
             tr_end_idx = max(20, seg_start - self.horizon_days)
             tr_dates = full_dates[:tr_end_idx]
-            fwd_tr = (close_full.shift(-self.horizon_days) / close_full - 1.0).reindex(index=tr_dates)
+            fwd_tr = self._compute_forward_target(panel_full, tr_dates)
 
             # Causal weekend self-improvement checkpoint using strictly history <= seg_start - 1
             if enable_weekend_learning and seg_start > warmup_days and (seg_start - last_nas_idx) >= weekend_nas_every_days:
@@ -523,6 +674,7 @@ class CircadianOrchestrator:
         v7_reg_all = pd.concat(v7_reg_parts)
 
         # Replay trading days t = warmup_days .. end using t-1 tickets -> t execution
+        sniper_full = self._compute_intraday_sniper_panel(panel_full)
         pending: dict[str, list[SignalTicket]] = {nm: [] for nm in self.brokers}
         v7_broker = self.brokers["MAVE-Q_v7"]
         for d_idx, d in enumerate(all_dates[warmup_days:]):
@@ -532,25 +684,59 @@ class CircadianOrchestrator:
                 broker.process_trading_day(d, bars_today, pending.get(nm, []))
 
             d_str = d.isoformat()
-            atr_row = atr_full.loc[d_ts] if d_ts in atr_full.index else pd.Series(0.024, index=close_full.columns)
+            atr_row = atr_full.loc[d_ts] if d_ts in atr_full.index else pd.Series(0.022, index=close_full.columns)
             next_pending: dict[str, list[SignalTicket]] = {}
-            # Low-churn 7-session entry cadence for MAVE-Q v7 (exits & T+2.5 run every day!)
-            if d_idx % 7 == 0 and len(v7_broker.positions) < self.top_k:
-                next_pending["MAVE-Q_v7"] = self._generate_v7_tickets(
-                    active_engine,
-                    v7_sig_all.loc[d_ts],
-                    atr_row,
-                    bars_today,
-                    str(v7_reg_all.loc[d_ts]),
-                    d_str,
-                    open_positions_count=len(v7_broker.positions),
-                )
+            is_last_bar = d_idx == (len(all_dates[warmup_days:]) - 1)
+            if self.intraday_same_day:
+                sniper_at_d = {
+                    "ret1": sniper_full["ret1"].loc[d_ts],
+                    "ret5": sniper_full["ret5"].loc[d_ts],
+                    "ret20": sniper_full["ret20"].loc[d_ts],
+                    "ret60": sniper_full["ret60"].loc[d_ts],
+                    "ibs": sniper_full["ibs"].loc[d_ts],
+                    "mkt5": float(sniper_full["mkt5"].loc[d_ts]),
+                    "mkt20": float(sniper_full["mkt20"].loc[d_ts]),
+                }
+                if len(v7_broker.positions) < self.top_k:
+                    next_pending["MAVE-Q_v7"] = self._generate_v7_tickets(
+                        active_engine,
+                        v7_sig_all.loc[d_ts],
+                        atr_row,
+                        bars_today,
+                        str(v7_reg_all.loc[d_ts]),
+                        d_str,
+                        open_positions_count=len(v7_broker.positions),
+                        current_equity_vnd=v7_broker.current_nav(bars_today),
+                        sniper_ctx_at_ts=sniper_at_d,
+                        is_live_latest=is_last_bar,
+                    )
+                else:
+                    next_pending["MAVE-Q_v7"] = []
             else:
-                next_pending["MAVE-Q_v7"] = []
+                if (d_idx % 7 == 0 or is_last_bar) and len(v7_broker.positions) < self.top_k:
+                    next_pending["MAVE-Q_v7"] = self._generate_v7_tickets(
+                        active_engine,
+                        v7_sig_all.loc[d_ts],
+                        atr_row,
+                        bars_today,
+                        str(v7_reg_all.loc[d_ts]),
+                        d_str,
+                        open_positions_count=len(v7_broker.positions),
+                        current_equity_vnd=v7_broker.current_nav(bars_today),
+                    )
+                else:
+                    next_pending["MAVE-Q_v7"] = []
             for rival in self.rivals:
                 r_row = rival_scores[rival.bot_name].loc[d_ts]
+                r_nav = self.brokers[rival.bot_name].current_nav(bars_today)
                 next_pending[rival.bot_name] = rival.emit_tickets_for_date(
-                    r_row, atr_row, bars_today, d_str, top_k=self.top_k, capital_vnd=self.initial_capital_vnd
+                    r_row,
+                    atr_row,
+                    bars_today,
+                    d_str,
+                    top_k=self.top_k,
+                    capital_vnd=r_nav,
+                    intraday_same_day=self.intraday_same_day,
                 )
             pending = next_pending
 

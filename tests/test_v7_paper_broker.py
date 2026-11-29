@@ -10,8 +10,14 @@ import pandas as pd
 from vn_rsi.data.market_rules import load_market_rules
 from vn_rsi.data.providers import SyntheticVNMarketProvider
 from vn_rsi.dsl.ast_spec import compute_feature_panel
+from vn_rsi.models.maveq_v7_engine import check_intraday_geometry, risk_reward_intraday_take_profits
 from vn_rsi.v7_production.market_calendar import VNMarketCalendar
-from vn_rsi.v7_production.paper_broker import DayBar, SignalTicket, VirtualPaperBroker
+from vn_rsi.v7_production.paper_broker import (
+    DayBar,
+    SignalTicket,
+    VirtualPaperBroker,
+    compute_vn_risk_shares,
+)
 from vn_rsi.v7_production.rival_bots import build_9_rival_bots
 
 
@@ -145,3 +151,76 @@ def test_all_9_rival_bots_strict_causality_atol_1e9() -> None:
         sc_b = bot.compute_score_matrix(panel_b).loc[:cut_dt].fillna(0.0).to_numpy()
         diff = float(np.max(np.abs(sc_a - sc_b)))
         assert diff <= 1e-9, f"Look-ahead leakage in {bot.bot_name}: diff={diff}"
+
+
+def test_v72_intraday_same_day_1r_2r_3r_eod_and_7gate_risk() -> None:
+    """Verify v7.2 tradingbot-adapted Intraday Same-Day lifecycle, 7-gate risk filter, & EOD ATC flat close."""
+    rules = load_market_rules("configs/market_rules.yaml")
+    cal = VNMarketCalendar()
+    broker = VirtualPaperBroker(
+        "V72Intraday", rules, cal, initial_capital_vnd=1_000_000_000.0, max_positions=3, intraday_same_day=True
+    )
+
+    # 1. Geometry gate rejects bloated v7.1 swing SL (-8%) in intraday mode
+    bloated = check_intraday_geometry(
+        entry_low=99_000.0, entry_high=100_000.0, stop_loss=91_500.0, tp1_price=112_000.0, ceiling_price=107_000.0
+    )
+    assert bloated.ok is False
+    assert "stop_distance_out_of_range" in bloated.reasons
+
+    # 2. Valid tight 1R/2R/3R intraday ticket (`SL=-1.2%`, `TP1=+1.38%`, `TP2=+2.58%`, `TP3=+3.72%`)
+    tp1, tp2, tp3 = risk_reward_intraday_take_profits(
+        planned_entry=100_000.0, stop_loss=98_800.0, ceiling_price=107_000.0
+    )
+    shares_risk = compute_vn_risk_shares(
+        equity_vnd=1_000_000_000.0, risk_pct=0.0065, entry_price=100_000.0, stop_loss_price=98_800.0
+    )
+    assert shares_risk >= 1_000 and shares_risk % 100 == 0
+
+    def _intra_tkt(sym: str, sig_d: str, sl: float = 98_800.0) -> SignalTicket:
+        return SignalTicket(
+            symbol=sym,
+            signal_date=sig_d,
+            action="BUY_BRACKET",
+            entry_low=99_700.0,
+            entry_high=100_300.0,
+            tp1_price=tp1,
+            tp2_price=tp2,
+            tp3_price=tp3,
+            trailing_stop_pct=0.012,
+            stop_loss_price=sl,
+            risk_reward_ratio=2.15,
+            position_size_shares=2_000,
+            confidence_pct=84.0,
+            veteran_rationale_vi="v7.2 intraday test",
+        )
+
+    # Session 1 (2026-11-23): Hits TP1 & TP2 intraday, closes below TP3 -> remaining 25% exits via EOD_SAME_DAY_CLOSE!
+    broker.process_trading_day(
+        date(2026, 11, 23),
+        {"FPT": _bar("FPT", 100_000, tp2 + 200, 99_600, tp2 - 100)},
+        [_intra_tkt("FPT", "2026-11-23")],
+    )
+    assert broker.event_counts["TP1_PARTIAL"] == 1
+    assert broker.event_counts["TP2_PARTIAL"] == 1
+    assert broker.event_counts["EOD_SAME_DAY_CLOSE"] == 1
+    assert len(broker.positions) == 0  # Strictly flat overnight!
+
+    # Session 2..4: Three consecutive SL_INTRADAY losing days -> triggers Session 5 COOL_DOWN_SKIP!
+    for d_loss in (date(2026, 11, 24), date(2026, 11, 25), date(2026, 11, 26)):
+        broker.process_trading_day(
+            d_loss,
+            {"VCB": _bar("VCB", 100_000, 100_200, 98_200, 98_500)},
+            [_intra_tkt("VCB", d_loss.isoformat())],
+        )
+    assert broker.event_counts["SL_INTRADAY"] == 3
+    assert broker.cooldown_sessions_left == 1
+
+    # Session 5 (2026-11-27): Cool-down skips entry!
+    broker.process_trading_day(
+        date(2026, 11, 27),
+        {"VCB": _bar("VCB", 100_000, 104_500, 99_800, 104_000)},
+        [_intra_tkt("VCB", "2026-11-27")],
+    )
+    assert broker.event_counts["COOL_DOWN_SKIP"] == 1
+    assert len(broker.positions) == 0

@@ -1,14 +1,14 @@
 [
   {
-    "date": "2026-11-27",
+    "date": "2023-04-10",
     "gate_status": "REJECTED_ANTI_OVERFIT",
     "promoted": false,
     "active_genome_id": "v7_hyb_diff_mla_sphere_gdca",
     "candidate_genome_id": "v7_hyb_diff_mla_sphere_gdca",
-    "candidate_pbo": 0.0667,
-    "global_pbo": 0.0667,
-    "candidate_oos_sharpe": 0.1696,
-    "candidate_nas_objective": -0.0951,
+    "candidate_pbo": 0.1333,
+    "global_pbo": 0.1333,
+    "candidate_oos_sharpe": 0.5679,
+    "candidate_nas_objective": 0.1381,
     "incumbent_nas_objective": 0.0,
     "post_mortem": {
       "tp_hits": 0,
@@ -17,7 +17,7 @@
       "t25_locks": 0,
       "floor_traps": 0
     },
-    "digest_vi": "Chu kỳ tự học cuối tuần (2026-11-27): BÁC BỎ ứng viên `v7_hyb_diff_mla_sphere_gdca` (PBO=0.067, Global PBO=0.067, Passed=False, Obj=-0.095 vs Incumbent=0.000). Giữ nguyên kiến trúc an toàn `v7_hyb_diff_mla_sphere_gdca` để bảo vệ tài khoản tuần tới."
+    "digest_vi": "Chu kỳ tự học cuối tuần (2023-04-10): BÁC BỎ ứng viên `v7_hyb_diff_mla_sphere_gdca` (PBO=0.133, Global PBO=0.133, Passed=False, Obj=0.138 vs Incumbent=0.000). Giữ nguyên kiến trúc an toàn `v7_hyb_diff_mla_sphere_gdca` để bảo vệ tài khoản tuần tới."
   },
   {
     "date": "2026-11-27",
@@ -25,38 +25,18 @@
     "promoted": false,
     "active_genome_id": "v7_hyb_diff_mla_sphere_gdca",
     "candidate_genome_id": "v7_hyb_cross_mla_mamba2_gdca",
-    "candidate_pbo": 0.1667,
+    "candidate_pbo": 0.1333,
     "global_pbo": 0.1333,
-    "candidate_oos_sharpe": 0.1745,
-    "candidate_nas_objective": -0.234,
+    "candidate_oos_sharpe": 0.2397,
+    "candidate_nas_objective": -0.1077,
     "incumbent_nas_objective": 0.0,
     "post_mortem": {
-      "tp_hits": 0,
-      "sl_hits": 0,
-      "fomo_gaps_avoided": 0,
+      "tp_hits": 4,
+      "sl_hits": 1,
+      "fomo_gaps_avoided": 3780,
       "t25_locks": 0,
-      "floor_traps": 0
+      "floor_traps": 7
     },
-    "digest_vi": "Chu kỳ tự học cuối tuần (2026-11-27): BÁC BỎ ứng viên `v7_hyb_cross_mla_mamba2_gdca` (PBO=0.167, Global PBO=0.133, Passed=False, Obj=-0.234 vs Incumbent=0.000). Giữ nguyên kiến trúc an toàn `v7_hyb_diff_mla_sphere_gdca` để bảo vệ tài khoản tuần tới."
-  },
-  {
-    "date": "2026-11-27",
-    "gate_status": "REJECTED_ANTI_OVERFIT",
-    "promoted": false,
-    "active_genome_id": "v7_hyb_diff_mla_sphere_gdca",
-    "candidate_genome_id": "v7_hyb_cross_sphere_diff_mla_gdca",
-    "candidate_pbo": 0.1,
-    "global_pbo": 0.1333,
-    "candidate_oos_sharpe": 0.1997,
-    "candidate_nas_objective": -0.1042,
-    "incumbent_nas_objective": 0.0,
-    "post_mortem": {
-      "tp_hits": 0,
-      "sl_hits": 0,
-      "fomo_gaps_avoided": 0,
-      "t25_locks": 0,
-      "floor_traps": 0
-    },
-    "digest_vi": "Chu kỳ tự học cuối tuần (2026-11-27): BÁC BỎ ứng viên `v7_hyb_cross_sphere_diff_mla_gdca` (PBO=0.100, Global PBO=0.133, Passed=False, Obj=-0.104 vs Incumbent=0.000). Giữ nguyên kiến trúc an toàn `v7_hyb_diff_mla_sphere_gdca` để bảo vệ tài khoản tuần tới."
+    "digest_vi": "Chu kỳ tự học cuối tuần (2026-11-27): BÁC BỎ ứng viên `v7_hyb_cross_mla_mamba2_gdca` (PBO=0.133, Global PBO=0.133, Passed=False, Obj=-0.108 vs Incumbent=0.000). Giữ nguyên kiến trúc an toàn `v7_hyb_diff_mla_sphere_gdca` để bảo vệ tài khoản tuần tới."
   }
 ]

@@ -44,7 +44,7 @@ from vn_rsi.models.maveq_v5_chronos import (
 
 
 def round_hose_tick(price: float) -> float:
-    """Round VND equity price to nearest valid HOSE tick step (10 / 50 / 100 VND)."""
+    """Round VND equity price to nearest valid HOSE tick step (10 / 50 / 100 VND, half-up parity with JS)."""
     px = max(100.0, float(price))
     if px < 10_000.0:
         step = 10.0
@@ -52,7 +52,7 @@ def round_hose_tick(price: float) -> float:
         step = 50.0
     else:
         step = 100.0
-    return round(round(px / step) * step, 2)
+    return round(math.floor(px / step + 0.5) * step, 2)
 
 
 @dataclass(frozen=True)
@@ -72,25 +72,96 @@ class BracketPrediction:
     q_low_ret: float
     q_tp1_ret: float
     q_tp2_ret: float
+    tp3_price: float = 0.0
+
+
+@dataclass(frozen=True)
+class IntradayGeometryVerdict:
+    """ Empirical intraday geometry sanity gate adapted from `tradingbot/parser/pro_vang/geometry.py`."""
+
+    ok: bool
+    entry_width_pct: float
+    stop_distance_pct: float
+    reasons: list[str] = field(default_factory=list)
+
+
+def check_intraday_geometry(
+    *,
+    entry_low: float,
+    entry_high: float,
+    stop_loss: float,
+    tp1_price: float,
+    ceiling_price: float,
+    min_entry_width_pct: float = 0.0,
+    max_entry_width_pct: float = 0.048,
+    min_stop_pct: float = 0.0055,
+    max_stop_pct: float = 0.0550,
+) -> IntradayGeometryVerdict:
+    """Reject implausible bloated or inverted intraday signal geometry before order emission."""
+    reasons: list[str] = []
+    mid = 0.5 * (entry_low + entry_high)
+    if mid <= 0.0 or entry_high < entry_low:
+        return IntradayGeometryVerdict(False, 0.0, 0.0, ["entry_range_inverted"])
+    entry_width_pct = (entry_high - entry_low) / mid
+    stop_dist_pct = (mid - stop_loss) / mid
+
+    if not (min_entry_width_pct <= entry_width_pct <= max_entry_width_pct):
+        reasons.append("entry_width_out_of_range")
+    if stop_dist_pct <= 0.0:
+        reasons.append("stop_loss_wrong_side")
+    elif not (min_stop_pct <= stop_dist_pct <= max_stop_pct):
+        reasons.append("stop_distance_out_of_range")
+    if tp1_price <= entry_high:
+        reasons.append("tp1_not_above_entry")
+    if tp1_price > ceiling_price * 1.0001:
+        reasons.append("tp1_above_daily_ceiling")
+
+    return IntradayGeometryVerdict(
+        ok=not reasons,
+        entry_width_pct=round(entry_width_pct, 5),
+        stop_distance_pct=round(stop_dist_pct, 5),
+        reasons=reasons,
+    )
+
+
+def risk_reward_intraday_take_profits(
+    *,
+    planned_entry: float,
+    stop_loss: float,
+    ceiling_price: float,
+    levels: tuple[float, float, float] = (1.15, 2.15, 3.10),
+) -> tuple[float, float, float]:
+    """Generate tight `1R / 2R / 3R` intraday TP ladder modeled on `tradingbot/core/trading_rules.py`."""
+    risk_dist = max(50.0, planned_entry - stop_loss)
+    ceil_cap = round_hose_tick(ceiling_price * 0.997)
+    tp1 = min(ceil_cap, round_hose_tick(planned_entry + risk_dist * levels[0]))
+    tp2 = min(ceil_cap, round_hose_tick(max(tp1, planned_entry + risk_dist * levels[1])))
+    tp3 = min(ceil_cap, round_hose_tick(max(tp2, planned_entry + risk_dist * levels[2])))
+    return tp1, tp2, tp3
 
 
 class ConformalQuantileForecastHead:
-    """Strictly causal Split-Conformal Quantile Head for Bracket Order levels (`Entry / TP1 / TP2 / SL`)."""
+    """Strictly causal Split-Conformal Quantile Head for Bracket Order levels (`Entry / TP1 / TP2 / TP3 / SL`).
+
+    In `v7.2` (`horizon_days == 1`, Intraday Same-Day Mode), uses tight intraday range geometry
+    (`SL ~ 0.9%–1.7%`, `TP1 ~ 1.1%–2.0% [1R]`, `TP2 ~ 2.2%–3.6% [2R]`, `TP3 ~ 3.2%–5.0% [3R]`)
+    modeled on `tradingbot` so positions enter and close cleanly within a single HOSE/HNX session.
+    """
 
     def __init__(
         self,
-        alpha_low: float = 0.15,
-        alpha_tp1: float = 0.72,
-        alpha_tp2: float = 0.85,
-        horizon_days: int = 5,
+        alpha_low: float = 0.20,
+        alpha_tp1: float = 0.68,
+        alpha_tp2: float = 0.84,
+        horizon_days: int = 1,
     ) -> None:
         self.alpha_low = float(alpha_low)
         self.alpha_tp1 = float(alpha_tp1)
         self.alpha_tp2 = float(alpha_tp2)
         self.horizon_days = max(1, int(horizon_days))
-        self.m_low: float = -1.65
-        self.m_tp1: float = 1.95
-        self.m_tp2: float = 3.25
+        self.m_low: float = -0.58 if self.horizon_days == 1 else -1.65
+        self.m_tp1: float = 0.72 if self.horizon_days == 1 else 1.95
+        self.m_tp2: float = 1.38 if self.horizon_days == 1 else 3.25
         self._fitted: bool = False
 
     @staticmethod
@@ -133,8 +204,12 @@ class ConformalQuantileForecastHead:
             q_low = float(np.quantile(norm_ret, self.alpha_low))
             q_tp1 = float(np.quantile(norm_ret, self.alpha_tp1))
             q_tp2 = float(np.quantile(norm_ret, self.alpha_tp2))
-            if self.horizon_days >= 15:
-                # v7.1 T+2.5 Swing Conformal bounds prevent intraday noise SL churn & premature TP1 exits
+            if self.horizon_days == 1:
+                # v7.2 Intraday Same-Day Tight Geometry (SL ~ 0.9%-1.65%, TP1=1R, TP2=2R, TP3=3R)
+                self.m_low = float(np.clip(q_low, -0.68, -0.45))
+                self.m_tp1 = float(np.clip(q_tp1, 0.62, 0.95))
+                self.m_tp2 = float(np.clip(q_tp2, self.m_tp1 + 0.55, 1.75))
+            elif self.horizon_days >= 15:
                 self.m_low = float(np.clip(q_low, -4.80, -4.10))
                 self.m_tp1 = float(np.clip(q_tp1, 5.40, 6.60))
                 self.m_tp2 = float(np.clip(q_tp2, self.m_tp1 + 5.20, 12.60))
@@ -143,9 +218,12 @@ class ConformalQuantileForecastHead:
                 self.m_tp1 = float(np.clip(q_tp1, 1.50, 2.80))
                 self.m_tp2 = float(np.clip(q_tp2, self.m_tp1 + 1.00, 4.60))
         else:
-            self.m_low = -4.50 if self.horizon_days >= 15 else -1.65
-            self.m_tp1 = 6.00 if self.horizon_days >= 15 else 1.95
-            self.m_tp2 = 12.00 if self.horizon_days >= 15 else 3.25
+            if self.horizon_days == 1:
+                self.m_low, self.m_tp1, self.m_tp2 = -0.56, 0.72, 1.40
+            elif self.horizon_days >= 15:
+                self.m_low, self.m_tp1, self.m_tp2 = -4.50, 6.00, 12.00
+            else:
+                self.m_low, self.m_tp1, self.m_tp2 = -1.65, 1.95, 3.25
         self._fitted = True
         return self
 
@@ -157,11 +235,78 @@ class ConformalQuantileForecastHead:
         alpha_z: float,
         floor_px: float,
         ceiling_px: float,
+        pullback_mode: str = "NONE",
     ) -> BracketPrediction:
-        atr = float(np.clip(atr_pct, 0.014, 0.055))
-        conv = float(np.clip(1.0 + 0.10 * max(0.0, alpha_z - 0.5), 0.95, 1.25))
+        atr = float(np.clip(atr_pct, 0.012, 0.048))
+        conv = float(np.clip(1.0 + 0.08 * max(0.0, alpha_z - 0.5), 0.96, 1.18))
 
-        # Entry zone [entry_low, entry_high]: allows mild pullback below close while blocking FOMO gap-ups
+        if self.horizon_days == 1:
+            # v7.2 Intraday Same-Day Buy-Support Zone & 1R/2R/3R Ladder (`tradingbot` / `Pro Vàng` rules)
+            if pullback_mode == "WASHOUT":
+                entry_high = round_hose_tick(min(ceiling_px * 0.985, close_px * 0.990))
+                entry_low = round_hose_tick(max(floor_px * 1.015, min(entry_high * 0.992, close_px * 0.950)))
+                sl_dist_pct = 0.044
+                rr_levels = (0.95, 1.65, 2.30)
+            elif pullback_mode == "LEADER_DIP":
+                entry_high = round_hose_tick(min(ceiling_px * 0.985, close_px * 0.975))
+                entry_low = round_hose_tick(max(floor_px * 1.015, min(entry_high * 0.992, close_px * 0.954)))
+                sl_dist_pct = 0.040
+                rr_levels = (0.95, 1.65, 2.30)
+            else:
+                raw_entry_low = close_px * (1.0 - float(np.clip(0.20 * atr, 0.0025, 0.0065)))
+                raw_entry_high = close_px * (1.0 + float(np.clip(0.15 * atr, 0.0020, 0.0050)))
+                entry_low = round_hose_tick(max(floor_px * 1.005, min(raw_entry_low, close_px * 0.998)))
+                entry_high = round_hose_tick(min(ceiling_px * 0.985, max(entry_low, raw_entry_high)))
+                sl_dist_pct = float(np.clip(abs(self.m_low) * atr, 0.0090, 0.0165))
+                rr_levels = (1.15 * conv, 2.15 * conv, 3.10 * conv)
+
+            if entry_high < entry_low:
+                entry_high = entry_low
+
+            mid_entry = 0.5 * (entry_low + entry_high)
+            sl_px = round_hose_tick(max(floor_px, mid_entry * (1.0 - sl_dist_pct)))
+            if sl_px >= entry_low:
+                sl_px = round_hose_tick(max(floor_px, entry_low * 0.989))
+
+            tp1_px, tp2_px, tp3_px = risk_reward_intraday_take_profits(
+                planned_entry=mid_entry,
+                stop_loss=sl_px,
+                ceiling_price=ceiling_px,
+                levels=rr_levels,
+            )
+            if tp1_px <= entry_high:
+                tp1_px = min(round_hose_tick(ceiling_px * 0.996), round_hose_tick(entry_high * 1.011))
+                tp2_px = min(round_hose_tick(ceiling_px * 0.997), round_hose_tick(max(tp1_px * 1.010, mid_entry * 1.024)))
+                tp3_px = min(round_hose_tick(ceiling_px * 0.998), round_hose_tick(max(tp2_px * 1.009, mid_entry * 1.036)))
+
+            trailing_pct = round(float(np.clip(0.48 * atr, 0.0075, 0.0150)), 4)
+            q_low_ret = round((sl_px / close_px) - 1.0, 4)
+            q_tp1_ret = round((tp1_px / close_px) - 1.0, 4)
+            q_tp2_ret = round((tp2_px / close_px) - 1.0, 4)
+            risk = max(50.0, mid_entry - sl_px)
+            reward = max(50.0, (0.50 * tp1_px + 0.30 * tp2_px + 0.20 * tp3_px) - mid_entry)
+            rr = round(reward / risk, 2)
+            conf_pct = round(float(np.clip(56.0 + 18.0 * math.tanh(max(0.0, alpha_z) * 0.85), 52.0, 94.0)), 1)
+            return BracketPrediction(
+                symbol=symbol,
+                close_price=round(close_px, 2),
+                atr_pct=round(atr, 4),
+                alpha_score=round(alpha_z, 4),
+                entry_low=entry_low,
+                entry_high=entry_high,
+                tp1_price=tp1_px,
+                tp2_price=tp2_px,
+                trailing_stop_pct=trailing_pct,
+                stop_loss_price=sl_px,
+                risk_reward_ratio=rr,
+                confidence_pct=conf_pct,
+                q_low_ret=q_low_ret,
+                q_tp1_ret=q_tp1_ret,
+                q_tp2_ret=q_tp2_ret,
+                tp3_price=tp3_px,
+            )
+
+        # Legacy Multi-Day T+2.5 Swing mode (horizon_days > 1)
         raw_entry_low = close_px * (1.0 - 0.55 * atr)
         raw_entry_high = close_px * (1.0 + 0.30 * atr)
         entry_low = round_hose_tick(max(floor_px, min(raw_entry_low, close_px * 0.995)))
@@ -211,6 +356,7 @@ class ConformalQuantileForecastHead:
             q_low_ret=round(q_low_ret, 4),
             q_tp1_ret=round(q_tp1_ret, 4),
             q_tp2_ret=round(q_tp2_ret, 4),
+            tp3_price=tp2_px,
         )
 
 
@@ -620,14 +766,14 @@ DEFAULT_V7_GENOME = HybridCellGenome(
 
 
 class MAVEQv7Engine:
-    """Production Paper-Trading MAVE-Q v7 Engine (`ATMOS-NAS` + `ConformalQuantileForecastHead`)."""
+    """Production Paper-Trading MAVE-Q v7.2 Engine (`ATMOS-NAS` + Intraday `1R/2R/3R` Conformal Bracket Head)."""
 
     def __init__(
         self,
         genome: HybridCellGenome | None = None,
         seed: int = 2026,
-        horizon_days: int = 20,
-        top_k: int = 5,
+        horizon_days: int = 1,
+        top_k: int = 4,
         exchange_price_limit_pct: float = 0.07,
         preset: str = "auto",
     ) -> None:

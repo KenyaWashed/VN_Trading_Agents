@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAVE-Q v7.1 | Chronos-Pulse Production Paper-Trading Terminal</title>
+  <title>MAVE-Q v7.2 | Intraday Autopilot (Đánh &amp; Chốt Trong Ngày)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -22,8 +22,8 @@
     <div class="brand">
       <div class="brand-badge">M7</div>
       <div>
-        <div class="brand-title">MAVE-Q v7.1 // CHRONOS-PULSE TERMINAL</div>
-        <small data-i18n="subtitle">Lệnh Khung Entry / Trần Trên / Trần Dưới (T+2.5) &bull; Nhịp Sinh Học Tự Học Cuối Tuần CPCV PBO &lt; 0.15</small>
+        <div class="brand-title">MAVE-Q v7.2 // INTRADAY AUTOPILOT</div>
+        <small data-i18n="subtitle">Đánh &amp; Chốt Trong Ngày (1R / 2R / 3R + Dời SL Hòa Vốn + Tất Toán ATC) &bull; Tự Học Cuối Tuần CPCV PBO &lt; 0.15</small>
       </div>
     </div>
 
@@ -40,34 +40,34 @@
   <main class="container">
     <section class="manual-masthead">
       <div>
-        <span class="fig-label">FIG 02 // PRODUCTION EDITION v7.1 &middot; BRANCH PRODUCTION &middot; HOSE/HNX T+2.5</span>
-        <h1 class="manual-title">CHRONOS-PULSE: LIVE PAPER-TRADING SYSTEM</h1>
+        <span class="fig-label">FIG 02 // PRODUCTION EDITION v7.2 &middot; BRANCH PRODUCTION &middot; INTRADAY T+0 AUTOPILOT</span>
+        <h1 class="manual-title">CHRONOS-PULSE v7.2: INTRADAY SAME-DAY SYSTEM</h1>
         <p class="manual-tagline" data-i18n="mastheadLeadV7">
-          Hệ thống Giao dịch Giấy T+2.5 chuẩn sàn HOSE/HNX vận hành theo nhịp sinh học: phiên ngày khớp lệnh khung Conformal Swing 20 phiên, cuối tuần tự tối ưu Attention-NAS qua cổng CPCV PBO &lt; 0.15.
+          Hệ thống Đánh &amp; Chốt Cổ Phiếu Trong Ngày (T+0 Intraday Autopilot): Entry gọn sát tham chiếu, bậc thang chốt lời 1R (dời SL hòa vốn) &rarr; 2R (khóa lãi TP1) &rarr; 3R, bộ lọc rủi ro 7 cổng (0.65% NAV/lệnh) và tự động tất toán ATC cuối phiên.
         </p>
         <div class="masthead-install">
           <span>$ python scripts/serve_v7_dashboard.py --port 8765</span>
-          <span class="pill pill-emerald">REAL VN +85.72% NET (SR +0.892)</span>
+          <span class="pill pill-emerald">INTRADAY +18.10% NET &middot; WIN 76.6% &middot; MDD -6.86%</span>
         </div>
       </div>
 
       <aside class="proof-box">
         <div>
-          <span class="fig-label">REAL VN BENCHMARK // 2019–2026</span>
-          <strong style="font-family:var(--font-mono);font-size:13px;">Circadian Brain &bull; Auth &amp; VietQR Ready</strong>
+          <span class="fig-label">REAL VN INTRADAY BENCHMARK // 2019–2026</span>
+          <strong style="font-family:var(--font-mono);font-size:13px;">Pro V&agrave;ng Rules &bull; Same-Day ATC Flat</strong>
         </div>
         <div class="proof-grid">
           <div class="proof-cell">
-            <small>Circadian Net Ret</small>
-            <strong class="pos">+85.72% (SR +0.892)</strong>
+            <small>Intraday Net / Win</small>
+            <strong class="pos">+18.10% (76.6% Win)</strong>
           </div>
           <div class="proof-cell">
             <small>Max Drawdown</small>
-            <strong>-20.53% (EW -39.9%)</strong>
+            <strong>-6.86% (EW -39.9%)</strong>
           </div>
           <div class="proof-cell">
             <small>2022 Bond Freeze</small>
-            <strong class="pos">-8.22% Defense</strong>
+            <strong class="pos">+6.00% (SR +1.155)</strong>
           </div>
           <div class="proof-cell">
             <small>CPCV PBO Gate</small>
@@ -170,7 +170,7 @@
     <section id="screen-backtest" class="screen">
       <div class="backtest-layout">
         <div class="glass-card">
-          <h2 style="margin:0 0 12px;" data-i18n="btControls">Tham Số Backtest T+2.5 (&lt;50ms)</h2>
+          <h2 style="margin:0 0 12px;" data-i18n="btControls">Tham Số Backtest Trong Ngày v7.2 (&lt;50ms)</h2>
           <div class="field"><label>Ticker</label><select id="bt-symbol"></select></div>
           <div class="preset-row">
             <button class="btn bt-preset" data-start="2020-01-01" data-end="2020-06-30">COVID 2020</button>
@@ -181,12 +181,13 @@
           </div>
           <div class="field"><label>Start <span id="bt-start-lbl">2022-01-01</span></label><input id="bt-start" type="text" value="2020-01-01" /></div>
           <div class="field"><label>End <span id="bt-end-lbl">2026-12-31</span></label><input id="bt-end" type="text" value="2026-12-31" /></div>
-          <div class="field"><label>Entry Pullback % <span id="bt-elow-val">1.2%</span></label><input id="bt-elow" type="range" min="0.2" max="3.5" step="0.1" value="1.2" /></div>
-          <div class="field"><label>Anti-FOMO Cap % <span id="bt-ehigh-val">0.8%</span></label><input id="bt-ehigh" type="range" min="0.2" max="3.0" step="0.1" value="0.8" /></div>
-          <div class="field"><label>Trần Trên TP1 (50%) <span id="bt-tp1-val">6.5%</span></label><input id="bt-tp1" type="range" min="3.0" max="15.0" step="0.5" value="6.5" /></div>
-          <div class="field"><label>Trần Trên TP2 (100%) <span id="bt-tp2-val">12.5%</span></label><input id="bt-tp2" type="range" min="6.0" max="28.0" step="0.5" value="12.5" /></div>
-          <div class="field"><label>Trần Dưới Hard SL <span id="bt-sl-val">5.5%</span></label><input id="bt-sl" type="range" min="2.5" max="10.0" step="0.5" value="5.5" /></div>
-          <div class="field"><label><input id="bt-t25" type="checkbox" checked /> Enforce T+2.5 Lock &amp; &plusmn;7% Floor Trap</label></div>
+          <div class="field"><label>Entry Pullback % <span id="bt-elow-val">0.4%</span></label><input id="bt-elow" type="range" min="0.1" max="1.5" step="0.1" value="0.4" /></div>
+          <div class="field"><label>Anti-FOMO Cap % <span id="bt-ehigh-val">0.3%</span></label><input id="bt-ehigh" type="range" min="0.1" max="1.2" step="0.1" value="0.3" /></div>
+          <div class="field"><label>TP1 (+1R, Chốt 50% + BE) <span id="bt-tp1-val">1.4%</span></label><input id="bt-tp1" type="range" min="0.6" max="4.0" step="0.1" value="1.4" /></div>
+          <div class="field"><label>TP2 (+2R, Khóa lãi) <span id="bt-tp2-val">2.6%</span></label><input id="bt-tp2" type="range" min="1.2" max="6.5" step="0.2" value="2.6" /></div>
+          <div class="field"><label>Hard SL (-1R) <span id="bt-sl-val">1.2%</span></label><input id="bt-sl" type="range" min="0.5" max="3.0" step="0.1" value="1.2" /></div>
+          <div class="field"><label><input id="bt-intraday" type="checkbox" checked /> Đánh &amp; Chốt Trong Ngày (T+0 + Đóng ATC cuối phiên)</label></div>
+          <div class="field"><label><input id="bt-t25" type="checkbox" /> Chế độ Cơ sở Khóa T+2.5 (khi tắt Intraday)</label></div>
           <button id="btn-run-backtest" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btnRunBt">Chạy Backtest Ngay</button>
         </div>
 

@@ -142,7 +142,7 @@ def main() -> None:
             seed=args.seed,
         )
         orch_circ.run_historical_circadian_replay(
-            snap, warmup_days=120, refit_every_days=60, weekend_nas_every_days=550, enable_weekend_learning=True, reset_accounts=True
+            snap, warmup_days=120, refit_every_days=90, weekend_nas_every_days=950, enable_weekend_learning=True, reset_accounts=True
         )
         if args.save_live_state:
             # Record full 2026-11-27 NAS verification in latest_nas_report & weekend log cleanly
@@ -155,7 +155,7 @@ def main() -> None:
             seed=args.seed,
         )
         orch_froz.run_historical_circadian_replay(
-            snap, warmup_days=120, refit_every_days=60, enable_weekend_learning=False, reset_accounts=True
+            snap, warmup_days=120, refit_every_days=90, enable_weekend_learning=False, reset_accounts=True
         )
 
         curves: dict[str, list[dict[str, Any]]] = {

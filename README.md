@@ -1,16 +1,15 @@
 <div align="center">
 
-# MAVE-Q v7.1 (`production`): Circadian Paper-Trading AI, Attention-NAS (`PBO < 0.15`) & TradingView Terminal
+# MAVE-Q v7.2 (`production`): Intraday Same-Day Autopilot, Attention-NAS (`PBO < 0.15`) & TradingView Terminal
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-00C853?style=for-the-badge)](LICENSE)
-[![Branch: production](https://img.shields.io/badge/Branch-production-0EA5E9?style=for-the-badge)](#quickstart)
+[![Branch: production](https://img.shields.io/badge/Branch-production%20v7.2-0EA5E9?style=for-the-badge)](#quickstart)
 [![Real VN Data](https://img.shields.io/badge/Real%20VN%20Data-2019--2026%20(59.9k%20bars)-10B981?style=for-the-badge)](#verified-real-vietnam-market-results-20192026)
-[![CPCV PBO](https://img.shields.io/badge/CPCV%20PBO-0.1333%20(%3C%200.15)-7C3AED?style=for-the-badge)](#architecture--anti-overfitting)
-[![Research Topic](https://img.shields.io/badge/Scope-Research%20Topic%20%7C%201B%20VND%20Paper%20Trading-DC2626?style=for-the-badge)](#disclaimer)
+[![CPCV PBO](https://img.shields.io/badge/CPCV%20PBO-0.1333%20(%3C%200.15)-7C3AED?style=for-the-badge)](#whats-inside-mave-q-v72-production)
+[![Research Topic](https://img.shields.io/badge/Scope-Research%20Topic%20%7C%201B%20VND%20Paper%20Trading-DC2626?style=for-the-badge)](#disclaimer--tuyên-bố-pháp-lý--khoa-học)
 
-**Research Topic / Đề tài nghiên cứu & Production Paper-Trading Prototype**: *MAVE-Q v7.1 (Chronos-Pulse Circadian Paper-Trading AI, Conformal T+2.5 Bracket Orders, & 8-Unit Attention-NAS under Real Vietnamese Microstructure `2019–2026`)*  
-**Author**: **Tran Duy Khang** ([@KenyaWashed](https://github.com/KenyaWashed)) | **Research Branch**: [`main` (v6 ATMOS-NAS)](https://github.com/KenyaWashed/VN_Trading_Agents/tree/main) | **Live Pages**: `https://kenyawashed.github.io/VN_Trading_Agents/`  
-**Guides**: [**Deployment & GitHub Pages Guide**](V7_PRODUCTION_AND_GITHUB_PAGES_GUIDE.md) | [**Version Evolution (`v7.0→v7.1`)**](VERSION_EVOLUTION_LOG.md) | [**Math Proofs (`v0→v7`)**](ARCHITECTURE_EVOLUTION_AND_PROOFS.md) | [**V7 Release Summary**](V7_RELEASE_SUMMARY.md)
+**Research Topic / Đề tài nghiên cứu & Production Paper-Trading Prototype**: *MAVE-Q v7.2 (Intraday Same-Day Buy-Zone Autopilot, Stepwise `1R/2R/3R` Partial Exits, 7-Gate Risk Filter, & 8-Unit Attention-NAS under Real Vietnamese Microstructure `2019–2026`)*  
+**Author**: **Tran Duy Khang** ([@KenyaWashed](https://github.com/KenyaWashed)) | **Research Branch**: [`main` (v6 ATMOS-NAS)](https://github.com/KenyaWashed/VN_Trading_Agents/tree/main) | **Live Pages**: `https://kenyawashed.github.io/VN_Trading_Agents/v7/`
 
 </div>
 
@@ -21,41 +20,42 @@ Strictly a **Research Topic & Virtual Paper-Trading Prototype (`1,000,000,000 VN
 
 ---
 
-## What's Inside `MAVE-Q v7.1` (`production`)
-1. **Lawful Real Empirical VN Market Feed (`2019–2026`, `is_synthetic=false`)**:
-   - `VNMarketCalendar` (`Asia/Ho_Chi_Minh`, UTC+7) tracks morning/afternoon/ATC sessions, holidays (2019–2027), automatic no-bar holiday detection, and holiday-skipping **VSDC T+2.5** settlement stages.
-   - `TradingViewFeedEngine` synchronizes 30 liquid HOSE/HNX equities (`VCB..NLG`) + `VNINDEX` (**59,958 real daily bars**, `DataQASuite` 4/4 verified) via 3-tier lawful public sources (`vnstock` -> Yahoo Finance `.VN` -> Parquet cache) + TradingView Webhook JSON parser (`parse_tradingview_webhook_payload`).
-2. **8-Unit Attention-NAS (`CPCV PBO < 0.15`) & 20-Day Conformal Swing Brackets**:
-   - Evaluates 18 topologies across 8 causal primitives (`DiffAttn`, `MLA`, `G-DCA`, `GLA-Delta`, `HypersphereQKNorm`, `CrossVariateStockAttn`, `Mamba2SSD`, `KanSplineSwiGLU`) over 15 CPCV splits (`N=6, k=2`) using purely In-Sample Gârleanu–Pedersen $2\times$-friction regularization -> **`global_pbo = 0.1333 < 0.15`**, **`is_oos_rank_corr = +0.5972`** on real VN equities (`2019–2026`).
-   - Iterative `v7.0 -> v7.1` self-revision resolved short-horizon stop-loss churn (`-76.44%` -> **`+85.72%`** return, **`+0.892`** Sharpe) via 20-day Split-Conformal Swing Quantiles (`Entry [Low, High]`, `TP1 50% / TP2 100% + Trailing`, `Hard SL`), Bear/Crunch cash throttling, and inverse-ATR conviction sizing.
-3. **10-Bot Virtual 1B VND Arena & Circadian Weekend Self-Improvement**:
-   - Competes live against 9 causal bots (`ChoBot_Style_Swing_Bot`, `Freqtrade_MACD_RSI_Bot`, `VN_Ichimoku_Breakout_Bot`, `Supertrend_ATR_Bot`, `Turtle_Donchian_Bot`, `Bollinger_Reversion_Bot`, `VSA_SmartMoney_Bot`, `Grid_DCA_Bot`, `SixAgent_PricePred_VN_Bot`).
-   - Weekends & VN holidays run the 5-step Consolidation & Evolution Cycle with a mandatory **`CPCV PBO < 0.15` Promotion Gate** (automatically rejecting overfit candidates!) and SHA-256 hash-chained `logs/v7_live_signals_ledger.jsonl`.
-4. **TradingView Dark UI (`site/`), `<50ms` In-Browser Backtester, Auth/VietQR & 24/7 GitHub Actions**:
-   - 6 interactive bilingual (VI/EN) screens using `TradingView Lightweight Charts` with visual Entry/TP1/TP2/SL overlays, exact Python-parity JS backtester (`atol <= 1.0 VND`), self-hosted SQLite/PBKDF2 Auth + VietQR/PayOS HMAC billing (`billing_and_auth.py`), and `Dockerfile` / `render.yaml` + `.github/workflows/v7_production_circadian.yml`.
+## What's Inside `MAVE-Q v7.2` (`production` — Intraday Same-Day Edition)
+1. **Tradingbot-Adapted Intraday Execution (`Đánh & Chốt Cổ Phiếu Trong Ngày`)**:
+   - Replaces wide multi-week swing brackets (`v7.1` `TP +10%..+45%`, `SL -8%..-14.5%`) with **tight single-session Buy-Support Zones** (`Entry` width `~2.0%`, `SL ~ -3.3%..-4.4%`, `TP1 / TP2 / TP3` strictly inside HOSE `±7%` daily limits) adapted from `tradingbot` (`XAUUSD Autopilot` / `Pro Vàng`).
+   - **Stepwise Intraday Position Lifecycle (`paper_broker.py`)**:
+     - **Anti-FOMO & Crash-Gap Guards**: Cancels tickets automatically if `09:15 ATO` gaps above `Entry High` or crashes below `Entry Low`.
+     - **`TP1_PARTIAL` (`1R`)**: Closes `50%` of shares and immediately shifts Stop-Loss to **Breakeven (`+0.25%`)**.
+     - **`TP2_PARTIAL` (`2R`)**: Closes `50%` of remaining shares and locks Stop-Loss at **`TP1` (`Profit Lock`)**.
+     - **`TP3_FULL` (`3R`) & Mandatory `EOD_SAME_DAY_CLOSE` (`14:45 ATC`)**: Closes 100% of remaining non-floor-trapped shares at `ATC` (`0` overnight inventory carried across sessions).
+   - **7-Gate Pre-Trade Risk Filter (`IntradayRiskManager`)**: Enforces signal freshness, geometry sanity (`check_intraday_geometry`), `-2.5%` daily loss cap, max concurrent sniper slots, 3-losing-day streak cool-down, ceiling R:R headroom, and `floor()` 100-share board-lot risk sizing (`compute_vn_risk_shares`).
+2. **8-Unit Attention-NAS (`CPCV PBO = 0.1333 < 0.15`) + Two-Tier Liquidity-Pocket Sniper**:
+   - Evaluates 18 topologies across 8 causal primitives (`DiffAttn`, `MLA`, `G-DCA`, `GLA-Delta`, `HypersphereQKNorm`, `CrossVariateStockAttn`, `Mamba2SSD`, `KanSplineSwiGLU`) over 15 CPCV splits (`N=6, k=2`) -> **`global_pbo = 0.1333 < 0.15`**.
+   - Combines Attention-NAS cross-sectional alpha with strictly causal EOD capitulation washout (`Tier 1`) and uptrend leader ATO liquidity-pocket absorption (`Tier 2`) to overcome HOSE's `~0.68%` round-trip fee + sell-tax drag.
+3. **TradingView Blueprint/Dark UI (`site/`), `<50ms` Parity JS Backtester & 24/7 Circadian Ops**:
+   - 6 interactive bilingual (VI/EN) screens with `Entry / TP1 / TP2 / TP3 / SL` chart overlays, exact Python-vs-NodeJS VND parity (`atol <= 1.0 VND` in both `intradaySameDay` and legacy `T+2.5` modes), self-hosted Auth + VietQR/PayOS HMAC billing, and GitHub Actions automation.
 
 ---
 
 ## Verified Real Vietnam Market Results (`2019–2026`, `is_synthetic=false`)
-Full net-of-cost empirical evaluation (T+2.5 lock, `±7%` floor/ceiling blocks, 15bps commission, 10bps sell tax, spread + sqrt impact; `1B VND` starting capital):
+Full net-of-cost empirical evaluation (`59,958` real daily bars across 30 HOSE/HNX equities + `VNINDEX`, 15bps commission, 10bps sell tax, spread + sqrt impact; `1B VND` starting capital, `100%` same-day intraday execution):
 
-| Strategy / Bot | COVID '20 SR | Bull '21 SR | Bond Freeze '22 Ret (MDD) | 2023–2026 SR | Full Track Ret (%) | Full Net Sharpe | Full MaxDD |
+| Strategy / Bot | COVID '20 Ret (SR) | Bull '21 Ret | Bond Freeze '22 Ret (SR) | 2023–2026 Ret (SR) | Full Track Ret (%) | Full MaxDD | Full Calmar |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `VN30_EW_BuyHold` | -0.091 | +1.975 | -25.10% (-39.88%) | +0.593 | +146.30% | +0.668 | -39.88% |
-| `VN_Ichimoku_Breakout_Bot` | -0.083 | +2.328 | -26.40% (-29.34%) | -1.021 | -38.80% | -0.285 | -66.63% |
-| `Turtle_Donchian_Bot` | -0.291 | -0.223 | -24.11% (-28.88%) | -0.690 | -44.23% | -0.424 | -54.42% |
-| `ChoBot_Style_Swing_Bot` | -0.336 | +0.480 | -27.48% (-31.14%) | -0.869 | -53.75% | -0.459 | -64.85% |
-| `SixAgent_PricePred_VN_Bot` *(Minh & Huu)* | -0.834 | -0.621 | -49.61% (-55.78%) | -0.919 | -79.34% | -0.869 | -80.93% |
-| `MAVE-Q v7.1 (Frozen, No Weekend RSI)` | -0.258 | +2.088 | -9.78% (-14.07%) | **+1.091** | **+86.97%** | **+0.903** | **-20.53%** |
-| **`MAVE-Q v7.1 Circadian (PBO < 0.15 Gate)`** | -0.258 | **+2.187** | **-8.22% (-13.83%)** | **+0.987** | **+85.72%** | **+0.892** | **-20.53%** |
+| `VN30_EW_BuyHold` *(Overnight Benchmark)* | -3.83% (-0.091) | +51.50% | -25.10% (-0.838) | +45.74% (+0.593) | +146.30% | -39.88% | +0.312 |
+| **`MAVE-Q v7.2 Intraday (Pro Vàng Rules)`** | **+3.93% (+0.985)** | -2.68% | **+6.00% (+1.155)** | **+8.85% (+0.469)** | **+18.10%** *(76.6% Win)* | **-6.86%** | **+0.319** |
+| `Turtle_Donchian_Bot` *(Intraday)* | -8.37% (-2.628) | -23.50% | -16.37% (-3.575) | -62.10% (-4.189) | -82.12% | -82.17% | -0.244 |
+| `ChoBot_Style_Swing_Bot` *(Intraday)* | -10.77% (-2.438) | -22.63% | -26.52% (-4.504) | -79.13% (-5.556) | -91.91% | -91.91% | -0.303 |
+| `VN_Ichimoku_Breakout_Bot` *(Intraday)* | -21.63% (-4.175) | -28.00% | -42.79% (-4.625) | -86.72% (-5.583) | -97.48% | -97.49% | -0.390 |
+| `SixAgent_PricePred_VN_Bot` *(Minh & Huu)* | -30.20% (-5.187) | -41.94% | -51.22% (-5.999) | -91.92% (-7.377) | -99.20% | -99.21% | -1.008 |
 
-*(All 9 tight-stop rival bots lost `-38.8%` to `-92.7%` across 2019–2026 due to VN T+2.5 whipsaw churn; `MAVE-Q v7.1` preserved capital in 2022 and cut Equal-Weight Buy&Hold drawdown nearly in half while raising Full Sharpe from `+0.668` to `+0.892–0.903`.)*
+*(Empirical takeaway: Naive daily market-open intraday bots lose `-82.1%` to `-99.2%` on HOSE due to `~0.68%` round-trip fee + tax churn. By filtering strictly for morning liquidity-pocket pullbacks with `TP1->Breakeven / TP2->Lock / ATC` exits, `MAVE-Q v7.2` achieves `#1/10` Arena NAV `1.181B VND`, `76.6%` win rate, positive `+6.00%` profit during the 2022 Bond Freeze crash, and cuts Max Drawdown `5.8x` from `-39.88%` to `-6.86%` with zero overnight holding.)*
 
 ---
 
 ## Quickstart
 ```powershell
-# 1. Sync lawful real VN bars (vnstock / Yahoo .VN / Parquet cache) & run circadian brain
+# 1. Sync lawful real VN bars (vnstock / Yahoo .VN / Parquet cache) & run v7.2 intraday brain
 .venv\Scripts\python.exe scripts\sync_daily_market_data.py --allow-fallback
 .venv\Scripts\python.exe scripts\run_v7_daily_or_weekend.py --auto-calendar
 
@@ -63,15 +63,14 @@ Full net-of-cost empirical evaluation (T+2.5 lock, `±7%` floor/ceiling blocks, 
 .venv\Scripts\python.exe scripts\export_v7_site_data.py
 .venv\Scripts\python.exe scripts\serve_v7_dashboard.py --port 8765
 
-# 3. Full CI verification (ruff + mypy + all pytest + 14 LaTeX tables & tectonic PDF + EvaluatorSeal SHA-256)
-.venv\Scripts\python.exe scripts\ci_check.py
+# 3. Verify ruff + mypy + all v7.2 unit & Py/JS parity tests + HTTP smoke check
+.venv\Scripts\python.exe scripts\serve_v7_dashboard.py --check
 ```
 
 ---
 
-## Key Files (`production` branch)
-- `src/vn_rsi/models/maveq_v7_engine.py` — 8-Unit Attention-NAS (`PBO = 0.1333 < 0.15`), Conformal Swing Quantiles, `atol=1e-9` causality
-- `src/vn_rsi/v7_production/` — `market_calendar.py`, `tv_market_feed.py`, `paper_broker.py`, `rival_bots.py`, `circadian_daemon.py`, `billing_and_auth.py`
-- `site/` — 6-screen Dark-Glassmorphism TradingView UI, `<50ms` `v7_bracket_backtester.js`, static `github.io` JSON bundles
-- `.github/workflows/v7_production_circadian.yml`, `Dockerfile`, `render.yaml`, `.env.example` — 24/7 automation & cloud deploy
-- `paper/main.tex` -> `paper/main.pdf`, `ARCHITECTURE_EVOLUTION_AND_PROOFS.md` (`v0 -> v7`), `VERSION_EVOLUTION_LOG.md`, `paper/PEER_REVIEW_AUDIT.md`
+## Key Files (`production` branch — `v7.2`)
+- `src/vn_rsi/models/maveq_v7_engine.py` — 8-Unit Attention-NAS (`PBO = 0.1333 < 0.15`), `check_intraday_geometry`, `risk_reward_intraday_take_profits`, `ConformalQuantileForecastHead`
+- `src/vn_rsi/v7_production/paper_broker.py` — `VirtualPaperBroker` (`intraday_same_day=True`), `IntradayRiskManager` (7-Gate Risk Filter), `compute_vn_risk_shares`, `TP1->BE / TP2->Lock / TP3 / EOD_SAME_DAY_CLOSE`
+- `src/vn_rsi/v7_production/` — `circadian_daemon.py`, `rival_bots.py`, `market_calendar.py`, `tv_market_feed.py`, `billing_and_auth.py`
+- `site/` — 6-screen Blueprint/Dark TradingView UI, `<50ms` `v7_bracket_backtester.js` (`intradaySameDay` parity), static `/v7/` GitHub Pages JSON bundles

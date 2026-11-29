@@ -170,6 +170,116 @@ def test_js_syntax_and_python_js_bracket_parity() -> None:
     assert bt_info["ms"] < 50.0
 
 
+def test_python_js_v72_intraday_same_day_parity() -> None:
+    """Verify exact VND/NAV/event parity between Python `intraday_same_day=True` and JS `intradaySameDay: true`."""
+    node_exe = shutil.which("node")
+    assert node_exe is not None
+
+    cal = VNMarketCalendar()
+    rules = load_market_rules(REPO_ROOT / "configs/market_rules.yaml")
+    broker = VirtualPaperBroker(
+        "PARITY_V72", rules, calendar=cal, initial_capital_vnd=1_000_000_000.0, max_positions=2, intraday_same_day=True
+    )
+
+    # 4 sessions covering: (1) TP1+TP2+EOD_SAME_DAY_CLOSE, (2) TP1+BREAKEVEN_STOP, (3) TP1+TP2+TP3_FULL, (4) SL_INTRADAY
+    sessions = [
+        (date(2026, 11, 23), (100_000.0, 102_800.0, 99_600.0, 102_200.0)),
+        (date(2026, 11, 24), (100_000.0, 101_600.0, 99_700.0, 100_000.0)),
+        (date(2026, 11, 25), (100_000.0, 104_200.0, 99_800.0, 104_000.0)),
+        (date(2026, 11, 26), (100_000.0, 100_300.0, 98_400.0, 98_600.0)),
+    ]
+    js_days: list[dict[str, object]] = []
+    for d, (o, h, low_p, c) in sessions:
+        tkt = SignalTicket(
+            symbol="FPT",
+            signal_date=d.isoformat(),
+            action="BUY_BRACKET",
+            entry_low=99_700.0,
+            entry_high=100_300.0,
+            tp1_price=101_400.0,
+            tp2_price=102_600.0,
+            tp3_price=103_800.0,
+            trailing_stop_pct=0.012,
+            stop_loss_price=98_800.0,
+            risk_reward_ratio=2.17,
+            position_size_shares=2_000,
+            confidence_pct=85.0,
+            veteran_rationale_vi="v7.2 parity",
+        )
+        bar = DayBar(
+            symbol="FPT",
+            exchange="HOSE",
+            open=o,
+            high=h,
+            low=low_p,
+            close=c,
+            ceiling_price=107_000.0,
+            floor_price=93_000.0,
+            adv_20d=2e11,
+            hit_ceiling=False,
+            hit_floor=False,
+            is_halted=False,
+        )
+        broker.process_trading_day(d, {"FPT": bar}, [tkt])
+        js_days.append(
+            {
+                "date": d.isoformat(),
+                "barsBySymbol": {
+                    "FPT": {
+                        "symbol": "FPT",
+                        "exchange": "HOSE",
+                        "open": o,
+                        "high": h,
+                        "low": low_p,
+                        "close": c,
+                        "ceiling": 107_000.0,
+                        "floor": 93_000.0,
+                        "adv20d": 2e11,
+                        "hitCeiling": False,
+                        "hitFloor": False,
+                        "isHalted": False,
+                    }
+                },
+                "pendingTickets": [
+                    {
+                        "symbol": "FPT",
+                        "action": "BUY_BRACKET",
+                        "entryLow": 99_700.0,
+                        "entryHigh": 100_300.0,
+                        "tp1Price": 101_400.0,
+                        "tp2Price": 102_600.0,
+                        "tp3Price": 103_800.0,
+                        "stopLossPrice": 98_800.0,
+                        "trailingStopPct": 0.012,
+                        "positionSizeShares": 2_000,
+                    }
+                ],
+            }
+        )
+
+    proc = subprocess.run(
+        [
+            node_exe,
+            "-e",
+            "const bt = require('./site/js/v7_bracket_backtester.js');"
+            "const days = JSON.parse(process.argv[1]);"
+            "console.log(JSON.stringify(bt.simulateTicketsSeries(days, { initialCapitalVnd: 1e9, maxPositions: 2, intradaySameDay: true })));",
+            json.dumps(js_days),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Node v7.2 parity run failed: {proc.stderr}"
+    js_out = json.loads(proc.stdout)
+
+    for ev in ("BUY_FILLED", "TP1_PARTIAL", "TP2_PARTIAL", "TP3_FULL", "BREAKEVEN_STOP", "EOD_SAME_DAY_CLOSE", "SL_INTRADAY"):
+        assert broker.event_counts[ev] == js_out["eventCounts"][ev], f"Mismatch on {ev}: py={broker.event_counts[ev]} js={js_out['eventCounts'][ev]}"
+    assert abs(broker.cash_vnd - float(js_out["cashVnd"])) <= 1.0
+    assert abs(broker.realized_pnl_vnd - float(js_out["realizedPnlVnd"])) <= 1.0
+
+
 def test_site_data_present_if_exported() -> None:
     """When site/data JSONs exist, scripts/serve_v7_dashboard.py --check must pass HTTP 200 smoke test."""
     meta_path = REPO_ROOT / "site/data/meta.json"
