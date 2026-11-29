@@ -27,6 +27,9 @@ on:
           - force_daily_trade
           - force_weekend_self_improve
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 permissions:
   contents: write
   pages: write
@@ -81,7 +84,12 @@ jobs:
         run: |
           git config user.name "maveq-v7-circadian-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f artifacts/v7_state/*.json logs/v7_live_signals_ledger.jsonl site/data/
+          shopt -s nullglob
+          for p in artifacts/v7_state/*.json logs/v7_live_signals_ledger.jsonl site/data; do
+            if [ -e "$p" ]; then
+              git add -f "$p"
+            fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore(v7-circadian): automated daily/weekend paper-trading & web state sync [skip ci]"
             git push origin production
@@ -91,6 +99,8 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload site artifact for GitHub Pages
         uses: actions/upload-pages-artifact@v3

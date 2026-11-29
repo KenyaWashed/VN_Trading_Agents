@@ -10,8 +10,7 @@ COPY src/ ./src/
 COPY configs/ ./configs/
 COPY scripts/ ./scripts/
 COPY site/ ./site/
-COPY artifacts/v7_state/ ./artifacts/v7_state/
-COPY logs/v7_live_signals_ledger.jsonl ./logs/v7_live_signals_ledger.jsonl
+RUN mkdir -p artifacts/v7_state logs
 
 RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -e .
 
