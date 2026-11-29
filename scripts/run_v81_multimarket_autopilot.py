@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -52,7 +53,10 @@ def run_v81_cycle(
     *,
     sync_live_bars: bool = False,
     recompute_cpcv: bool = False,
+    verbose: bool = True,
 ) -> dict[str, Any]:
+    if verbose:
+        print("[MAVE-Q v8.1] [1/4] Đồng bộ dữ liệu đa thị trường (26 mã Global + VN30)...", file=sys.stderr, flush=True)
     state_dir = REPO_ROOT / "artifacts/v81_state"
     state_dir.mkdir(parents=True, exist_ok=True)
     state_path = state_dir / "v81_v9_multimarket_state.json"
@@ -63,8 +67,21 @@ def run_v81_cycle(
         "2019-01-02",
         None,
         force_refresh=sync_live_bars,
+        verbose=verbose,
     )
+    if verbose:
+        print(
+            "[MAVE-Q v8.1] [2/4] Quét tin tức trực tuyến (Yahoo SPY/MSCI, Google News, VnExpress)...",
+            file=sys.stderr,
+            flush=True,
+        )
     news_digest = LiveNewsMacroHarvester(news_path).fetch_live_digest(allow_cached_fallback=True)
+    if verbose:
+        print(
+            f"[MAVE-Q v8.1] [3/4] Đã lọc {news_digest.get('headlines_count', 0)} tin ({news_digest.get('news_regime_tone')}); đang chạy định tuyến Bandit & ví 100,000 VNĐ...",
+            file=sys.stderr,
+            flush=True,
+        )
 
     existing: dict[str, Any] = {}
     if state_path.exists() and not recompute_cpcv:
@@ -161,6 +178,8 @@ def run_v81_cycle(
         "champion_100k_recent_trades": existing["champion_100k_recent_trades"],
     }
     state_path.write_text(json.dumps(state_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    if verbose:
+        print(f"[MAVE-Q v8.1] [4/4] Hoàn tất! Niêm phong SHA-256: {seal[:16]}...", file=sys.stderr, flush=True)
     return {
         "status": "OK",
         "as_of_date": latest_date,

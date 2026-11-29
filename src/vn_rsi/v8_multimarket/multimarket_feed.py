@@ -8,9 +8,10 @@ fractional global ETFs/equities/crypto alongside `1`-share Vietnam odd-lots with
 from __future__ import annotations
 
 import json
+import sys
 import time
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -105,17 +106,48 @@ class MultiMarketFeedSynchronizer:
         start_date: str = "2019-01-02",
         end_date: str | None = None,
         force_refresh: bool = False,
+        verbose: bool = False,
     ) -> MultiMarketBundle:
         end_str = end_date or datetime.now(UTC).date().isoformat()
         bars_parquet = self.cache_dir / "multimarket_bars.parquet"
         macro_parquet = self.cache_dir / "macro_aux.parquet"
         manifest_path = self.cache_dir / "manifest.json"
 
-        if (not force_refresh) and bars_parquet.exists() and macro_parquet.exists() and manifest_path.exists():
+        has_cache = bars_parquet.exists() and macro_parquet.exists() and manifest_path.exists()
+        if (not force_refresh) and has_cache:
+            if verbose:
+                print("  [Feed] Đang nạp nhanh bộ nhớ đệm Parquet đa thị trường...", file=sys.stderr, flush=True)
             return self._load_cached(bars_parquet, macro_parquet, manifest_path)
+
+        # Fast incremental tail refresh (~25 recent days) when cache already exists!
+        fetch_start = start_date
+        cached_bars_df: pd.DataFrame | None = None
+        cached_macro_df: pd.DataFrame | None = None
+        if force_refresh and has_cache:
+            try:
+                cached_bars_df = pd.read_parquet(bars_parquet)
+                cached_macro_df = pd.read_parquet(macro_parquet)
+                max_dt = pd.to_datetime(cached_bars_df["date"]).max()
+                fetch_start = (max_dt - timedelta(days=20)).date().isoformat()
+                if verbose:
+                    print(
+                        f"  [Feed] Đồng bộ tăng trưởng nhanh từ {fetch_start} -> {end_str} (kế thừa cache 2019–2026)...",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+            except Exception:
+                cached_bars_df = None
+                cached_macro_df = None
+                fetch_start = start_date
 
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         frames: list[pd.DataFrame] = []
+        if cached_bars_df is not None and not cached_bars_df.empty:
+            frames.append(
+                cached_bars_df[
+                    ["date", "symbol", "market_pool", "currency", "open", "high", "low", "close", "volume"]
+                ].copy()
+            )
         fetched_global = 0
 
         # 1. Load Vietnam equities + VNINDEX from existing verified real snapshot first
@@ -133,12 +165,16 @@ class MultiMarketFeedSynchronizer:
                 )
 
         # 2. Fetch FX (`VND=X`) and `^VIX`
-        fx_df = self.tv_feed._fetch_yahoo_chart("VND=X", start_date, end_str)
+        if verbose:
+            print("  [Feed] Quét tỷ giá USD/VND (VND=X) & chỉ số biến động ^VIX...", file=sys.stderr, flush=True)
+        fx_df = self.tv_feed._fetch_yahoo_chart("VND=X", fetch_start, end_str)
         time.sleep(self.tv_feed.rate_limit_seconds)
-        vix_df = self.tv_feed._fetch_yahoo_chart("^VIX", start_date, end_str)
+        vix_df = self.tv_feed._fetch_yahoo_chart("^VIX", fetch_start, end_str)
         time.sleep(self.tv_feed.rate_limit_seconds)
 
         # 3. Fetch Global ETFs / Stocks / Gold / Crypto & merge VN Odd-Lot Leaders
+        global_specs = [s for s in GLOBAL_ASSET_SPECS if s.market_pool != "VN_HOSE_ODD_LOT"]
+        g_idx = 0
         for spec in GLOBAL_ASSET_SPECS:
             if spec.market_pool == "VN_HOSE_ODD_LOT" and spec.symbol in vn_bars_map:
                 vdf = vn_bars_map[spec.symbol]
@@ -158,9 +194,17 @@ class MultiMarketFeedSynchronizer:
                 frames.append(sub.sort_values("date").drop_duplicates("date"))
                 continue
 
-            gdf = self.tv_feed._fetch_yahoo_chart(spec.yahoo_ticker, start_date, end_str)
+            g_idx += 1
+            if verbose:
+                print(
+                    f"  [Feed {g_idx:02d}/{len(global_specs):02d}] {spec.symbol:5s} ({spec.market_pool})...",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            gdf = self.tv_feed._fetch_yahoo_chart(spec.yahoo_ticker, fetch_start, end_str)
             time.sleep(self.tv_feed.rate_limit_seconds)
-            if gdf is not None and len(gdf) >= 100:
+            min_rows = 1 if cached_bars_df is not None else 100
+            if gdf is not None and len(gdf) >= min_rows:
                 fetched_global += 1
                 sub = pd.DataFrame(
                     {
@@ -178,38 +222,44 @@ class MultiMarketFeedSynchronizer:
                 frames.append(sub.sort_values("date").drop_duplicates("date"))
 
         is_synth = False
-        if fetched_global < 6:
-            # Offline deterministic fallback only if network is completely unavailable
+        if fetched_global < 6 and cached_bars_df is None:
+            # Offline deterministic fallback only if network AND local cache are completely unavailable
             frames.extend(self._build_offline_global_fallback(start_date, end_str))
             is_synth = True
 
-        all_bars = pd.concat(frames, ignore_index=True).sort_values(["symbol", "date"]).reset_index(drop=True)
+        all_bars = (
+            pd.concat(frames, ignore_index=True)
+            .sort_values(["symbol", "date"])
+            .drop_duplicates(subset=["symbol", "date"], keep="last")
+            .reset_index(drop=True)
+        )
         all_dates = pd.DatetimeIndex(sorted(all_bars["date"].unique()))
 
+        fx_parts: list[pd.Series] = []
+        vix_parts: list[pd.Series] = []
+        if cached_macro_df is not None and not cached_macro_df.empty:
+            c_idx = pd.to_datetime(cached_macro_df["date"]).dt.normalize()
+            if "usdvnd" in cached_macro_df:
+                fx_parts.append(pd.Series(cached_macro_df["usdvnd"].to_numpy(dtype=float), index=c_idx))
+            if "vix" in cached_macro_df:
+                vix_parts.append(pd.Series(cached_macro_df["vix"].to_numpy(dtype=float), index=c_idx))
+
         if fx_df is not None and not fx_df.empty:
-            fx_s = (
+            fx_parts.append(
                 pd.Series(fx_df["close"].to_numpy(dtype=float), index=pd.to_datetime(fx_df["date"]).dt.normalize())
-                .groupby(level=0)
-                .last()
-                .reindex(all_dates)
-                .ffill()
-                .bfill()
             )
-            # Guard obvious Yahoo glitches outside [20_000, 30_000] VND/USD
+        if fx_parts:
+            fx_s = pd.concat(fx_parts).groupby(level=0).last().reindex(all_dates).ffill().bfill()
             fx_s = fx_s.where((fx_s >= 20_000.0) & (fx_s <= 30_000.0)).ffill().bfill().fillna(25_400.0)
         else:
             fx_s = pd.Series(25_400.0, index=all_dates)
 
         if vix_df is not None and not vix_df.empty:
-            vix_s = (
+            vix_parts.append(
                 pd.Series(vix_df["close"].to_numpy(dtype=float), index=pd.to_datetime(vix_df["date"]).dt.normalize())
-                .groupby(level=0)
-                .last()
-                .reindex(all_dates)
-                .ffill()
-                .bfill()
-                .fillna(18.0)
             )
+        if vix_parts:
+            vix_s = pd.concat(vix_parts).groupby(level=0).last().reindex(all_dates).ffill().bfill().fillna(18.0)
         else:
             vix_s = pd.Series(18.0, index=all_dates)
 
