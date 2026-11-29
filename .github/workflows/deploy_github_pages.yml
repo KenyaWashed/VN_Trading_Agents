@@ -32,6 +32,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: production
+          path: _prod_ref
+          sparse-checkout: site
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -43,12 +49,21 @@ jobs:
           python scripts/fetch_real_vn_data.py --allow-fallback --overwrite
           python scripts/run_live_bot_arena.py --mode live-step
           python scripts/export_web_bundles.py
+      - name: Assemble dual Pages bundle (/ for v6.1, /v7/ for v7.1)
+        run: |
+          rm -rf _pages_dist
+          mkdir -p _pages_dist
+          cp -r site/* _pages_dist/
+          if [ -d "_prod_ref/site" ]; then
+            mkdir -p _pages_dist/v7
+            cp -r _prod_ref/site/* _pages_dist/v7/
+          fi
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: "site"
+          path: "_pages_dist"
 
   deploy:
     needs: build-and-deploy
