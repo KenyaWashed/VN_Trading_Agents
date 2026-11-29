@@ -1,4 +1,4 @@
-name: MAVE-Q v8.0 Production Circadian Pipeline & GitHub Pages
+name: MAVE-Q v7.3 Production Circadian Pipeline & GitHub Pages
 
 on:
   push:
@@ -92,10 +92,10 @@ jobs:
             fi
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(v8-circadian): automated daily/weekend paper-trading & web state sync [skip ci]"
+            git commit -m "chore(v7.3-circadian): automated daily/weekend paper-trading & web state sync [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
-            echo "No v8 state changes to commit."
+            echo "No v7.3 state changes to commit."
           fi
 
       - name: Configure GitHub Pages
@@ -103,11 +103,12 @@ jobs:
         with:
           enablement: true
 
-      - name: Assemble unified v8.0 Pages bundle (root /, /v8/, and /v7/)
+      - name: Assemble unified v7.3 Pages bundle (root /, /v7.3/, /v7/, and /v8/)
         run: |
           rm -rf _pages_dist
-          mkdir -p _pages_dist _pages_dist/v7 _pages_dist/v8
+          mkdir -p _pages_dist _pages_dist/v7.3 _pages_dist/v7 _pages_dist/v8
           cp -r site/* _pages_dist/
+          cp -r site/* _pages_dist/v7.3/
           cp -r site/* _pages_dist/v7/
           cp -r site/* _pages_dist/v8/
 

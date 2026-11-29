@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAVE-Q v8.0 | Chronos-Apex (Win &gt;81% &bull; Tháp Chốt Lời &amp; Intraday)</title>
+  <title>MAVE-Q v7.3 | Production Apex-Conformal (Win &gt;82% &bull; Sharpe +0.81 &amp; Intraday)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -20,16 +20,15 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">M8</div>
+      <div class="brand-badge">7.3</div>
       <div>
-        <div class="brand-title">MAVE-Q v8.0 // CHRONOS-APEX AUTOPILOT</div>
-        <small data-i18n="subtitle">MAVE-Q v8.0 Chronos-Apex: Tháp Chốt Lời 25%/35%/40% Khóa BE+Fee (Win &gt;80%) + Chế Độ Intraday T+0 &bull; CPCV PBO &lt; 0.15</small>
+        <div class="brand-title">MAVE-Q v7.3 // PRODUCTION APEX-CONFORMAL</div>
+        <small data-i18n="subtitle">MAVE-Q v7.3 Apex-Conformal: Tháp 20%/45%/35% Khóa BE+Fee (Sharpe +0.81, Win &gt;82%) + Chế Độ Intraday T+0 &bull; CPCV PBO &lt; 0.15</small>
       </div>
     </div>
 
     <div class="controls">
       <span id="server-mode-pill" class="pill pill-blue">Static / github.io</span>
-      <a href="https://kenyawashed.github.io/VN_Trading_Agents/" class="btn" title="Mở cổng nghiên cứu MAVE-Q v6.1">&#8592; v6.1 RESEARCH</a>
       <button id="btn-run-daily" class="btn btn-primary" style="display:none" data-i18n="btnRunDaily">Cập Nhật Phiên Hôm Nay</button>
       <button id="btn-run-weekend" class="btn btn-accent" style="display:none" data-i18n="btnRunWeekend">Tự Học Cuối Tuần</button>
       <button id="btn-theme-toggle" class="btn">DARK MODE</button>
@@ -40,34 +39,34 @@
   <main class="container">
     <section class="manual-masthead">
       <div>
-        <span class="fig-label">FIG 02 // PRODUCTION EDITION v8.0 &middot; BRANCH PRODUCTION &middot; CHRONOS-APEX PYRAMID &amp; INTRADAY</span>
-        <h1 class="manual-title">CHRONOS-APEX v8.0: &gt;81% WIN PYRAMID SYSTEM</h1>
+        <span class="fig-label">FIG 02 // PRODUCTION EDITION v7.3 &middot; POPPERIAN VERIFIED &middot; APEX-CONFORMAL &amp; INTRADAY</span>
+        <h1 class="manual-title">MAVE-Q v7.3: APEX-CONFORMAL PRODUCTION</h1>
         <p class="manual-tagline" data-i18n="mastheadLeadV7">
-          Hệ thống Giao dịch Tự hành MAVE-Q v8.0 (Chronos-Apex): Tháp chốt lời bất đối xứng 25% @TP1 (khóa Hòa vốn bù phí +1.0%) &rarr; 35% @TP2 &rarr; 40% Runner @TP3 + Trailing (Win Rate 81.25%, FPT 91.11%) kết hợp tùy chọn Đánh &amp; Chốt Trong Ngày (Win 83.21%).
+          Hệ thống Giao dịch Tự hành MAVE-Q v7.3 (Production Apex-Conformal): Bác bỏ lỗi cắt sớm cùng nến &amp; bóp nghẹt SL non của v8.0, kết hợp chốt 20% @TP1 (+3.5%) &rarr; 45% @TP2 Conformal (khóa lãi &ge; BE+Fee) &rarr; 35% Runner @TP3 + Trailing cùng chế độ Intraday v7.2.
         </p>
         <div class="masthead-install">
           <span>$ python scripts/serve_v7_dashboard.py --port 8765</span>
-          <span class="pill pill-emerald">ARENA +31.44% (WIN 81.25%) &middot; FPT +55.61% (WIN 91.11%)</span>
+          <span class="pill pill-emerald">ARENA +69.39% (SR 0.85, WIN 82.1%) &middot; PORT +94.51% (SR 0.91)</span>
         </div>
       </div>
 
       <aside class="proof-box">
         <div>
           <span class="fig-label">REAL VN BENCHMARK // 2019–2026</span>
-          <strong style="font-family:var(--font-mono);font-size:13px;">v8.0 Pyramid &bull; Intraday &bull; VietQR</strong>
+          <strong style="font-family:var(--font-mono);font-size:13px;">v7.3 Apex &bull; v7.2 Intraday &bull; VietQR</strong>
         </div>
         <div class="proof-grid">
           <div class="proof-cell">
-            <small>Arena Net / Win</small>
-            <strong class="pos">+31.44% (81.25% Win)</strong>
+            <small>v7.3 Arena Net / Win</small>
+            <strong class="pos" id="hero-arena-stat">+69.39% (82.12% Win)</strong>
           </div>
           <div class="proof-cell">
-            <small>Backtest FPT / Intra</small>
-            <strong class="pos">+55.6% (91.1%) / 83.2%</strong>
+            <small>Backtest Port / FPT</small>
+            <strong class="pos">+94.5% (80.8%) / +80.6%</strong>
           </div>
           <div class="proof-cell">
             <small>Max Drawdown</small>
-            <strong>-18.28% (Intra -5.7%)</strong>
+            <strong>-17.15% .. -20.66%</strong>
           </div>
           <div class="proof-cell">
             <small>CPCV PBO Gate</small>
@@ -183,8 +182,8 @@
           <div class="field"><label>End <span id="bt-end-lbl">2026-12-31</span></label><input id="bt-end" type="text" value="2026-12-31" /></div>
           <div class="field"><label>Entry Pullback % <span id="bt-elow-val">1.5%</span></label><input id="bt-elow" type="range" min="0.3" max="5.0" step="0.1" value="1.5" /></div>
           <div class="field"><label>Anti-FOMO Cap % <span id="bt-ehigh-val">0.8%</span></label><input id="bt-ehigh" type="range" min="0.2" max="3.0" step="0.1" value="0.8" /></div>
-          <div class="field"><label>TP1 (Chốt 25% + Khóa BE+Fee) <span id="bt-tp1-val">3.3%</span></label><input id="bt-tp1" type="range" min="1.5" max="8.0" step="0.1" value="3.3" /></div>
-          <div class="field"><label>TP2 (Chốt 35%, Gồng 40% Runner) <span id="bt-tp2-val">14.0%</span></label><input id="bt-tp2" type="range" min="6.0" max="28.0" step="0.5" value="14.0" /></div>
+          <div class="field"><label>TP1 (Chốt 20% Thu Hoạch Sớm) <span id="bt-tp1-val">3.5%</span></label><input id="bt-tp1" type="range" min="1.5" max="8.0" step="0.1" value="3.5" /></div>
+          <div class="field"><label>TP2 Conformal (Chốt 45% + Khóa Lãi) <span id="bt-tp2-val">14.0%</span></label><input id="bt-tp2" type="range" min="6.0" max="28.0" step="0.5" value="14.0" /></div>
           <div class="field"><label>Conformal Hard SL <span id="bt-sl-val">10.5%</span></label><input id="bt-sl" type="range" min="2.0" max="14.5" step="0.5" value="10.5" /></div>
           <div class="field"><label><input id="bt-intraday" type="checkbox" /> Chế độ Đánh &amp; Chốt Trong Ngày (T+0 + ATC, Win ~83%)</label></div>
           <div class="field"><label><input id="bt-t25" type="checkbox" checked /> Thực thi Khóa Thanh Toán VSDC T+2.5</label></div>
@@ -267,8 +266,8 @@
     </section>
 
     <footer class="manual-footer">
-      <span>MAVE-Q v7.1 Production Prototype // Branch: <code>production</code> // Zero Live Brokerage Routing</span>
-      <span><a href="https://kenyawashed.github.io/VN_Trading_Agents/">Switch to MAVE-Q v6.1 Research Portal &#8599;</a> &middot; <a href="https://github.com/KenyaWashed/VN_Trading_Agents/tree/production" target="_blank" rel="noopener noreferrer">Source (production)</a></span>
+      <span>MAVE-Q v7.3 Production Prototype // Branches: <code>production</code> &amp; <code>main</code> // Zero Live Brokerage Routing</span>
+      <span><a href="https://github.com/KenyaWashed/VN_Trading_Agents" target="_blank" rel="noopener noreferrer">GitHub Repository (v7.3) &#8599;</a></span>
     </footer>
   </main>
 </body>

@@ -409,6 +409,71 @@ def test_python_js_v8_pyramid_parity() -> None:
     assert abs(broker.realized_pnl_vnd - float(js_out["realizedPnlVnd"])) <= 1.0
 
 
+def test_v73_no_same_bar_premature_trailing_and_persistent_summary() -> None:
+    """Verify v7.3 fixes v8.0's same-bar morning-dip trailing bug AND preserves full-history summary across reloads."""
+    cal = VNMarketCalendar()
+    rules = load_market_rules(REPO_ROOT / "configs/market_rules.yaml")
+    broker = VirtualPaperBroker(
+        "PARITY_V73", rules, calendar=cal, initial_capital_vnd=1_000_000_000.0, max_positions=2, v8_pyramid_mode=True
+    )
+    dates: list[date] = []
+    cur = date(2024, 3, 4)
+    while len(dates) < 5:
+        if cal.is_trading_day(cur):
+            dates.append(cur)
+        cur += timedelta(days=1)
+
+    tkt = SignalTicket(
+        symbol="FPT",
+        signal_date="2024-03-01",
+        action="BUY_BRACKET",
+        entry_low=99_000.0,
+        entry_high=100_500.0,
+        tp1_price=103_500.0,
+        tp2_price=114_000.0,
+        tp3_price=126_000.0,
+        trailing_stop_pct=0.08,
+        stop_loss_price=91_000.0,
+        risk_reward_ratio=2.5,
+        position_size_shares=5_000,
+        confidence_pct=86.0,
+        veteran_rationale_vi="v7.3 regression check",
+    )
+    # Day 3 (AVAILABLE_T25): Opens at 100,000, dips to 99,400 in the morning, then surges to 104,200 hitting TP1!
+    # Old buggy v8.0 dumped the remaining shares at 100,000 as TRAILING_STOP; v7.3 MUST keep 4,000 runner shares open!
+    seq = [
+        (100_000.0, 100_400.0, 99_600.0, 100_100.0),
+        (100_100.0, 100_800.0, 99_800.0, 100_500.0),
+        (100_500.0, 101_200.0, 100_000.0, 100_800.0),
+        (100_000.0, 104_200.0, 99_400.0, 104_000.0),
+        (112_000.0, 127_000.0, 111_500.0, 126_500.0),
+    ]
+    for i, d in enumerate(dates):
+        o, h, low_p, c = seq[i]
+        bar = DayBar("FPT", "HOSE", o, h, low_p, c, round(c * 1.07, 0), round(c * 0.93, 0), 2e11, False, False, False)
+        broker.process_trading_day(d, {"FPT": bar}, [tkt] if i == 0 else [])
+        if i == 3:
+            assert broker.event_counts["TP1_PARTIAL"] == 1
+            assert broker.event_counts["TRAILING_STOP"] == 0
+            assert "FPT" in broker.positions and broker.positions["FPT"].total_shares == 4_000
+
+    sm_orig = broker.performance_summary()
+    assert sm_orig["win_rate"] == 1.0
+    assert sm_orig["position_win_rate"] == 1.0
+    assert sm_orig["positions_closed"] == 1
+
+    # Simulate truncation reload (`from_dict`) and ensure full-history counters & Sharpe remain 100% intact
+    dumped = broker.to_dict()
+    dumped["trade_log"] = []
+    dumped["equity_curve"] = dumped["equity_curve"][-2:]
+    reloaded = VirtualPaperBroker.from_dict(dumped, rules, calendar=cal)
+    sm_reloaded = reloaded.performance_summary()
+    assert sm_reloaded["net_sharpe"] == sm_orig["net_sharpe"]
+    assert sm_reloaded["win_rate"] == sm_orig["win_rate"] == 1.0
+    assert sm_reloaded["trades_closed"] == sm_orig["trades_closed"] == 3
+    assert sm_reloaded["position_win_rate"] == 1.0
+
+
 def test_site_data_present_if_exported() -> None:
     """When site/data JSONs exist, scripts/serve_v7_dashboard.py --check must pass HTTP 200 smoke test."""
     meta_path = REPO_ROOT / "site/data/meta.json"

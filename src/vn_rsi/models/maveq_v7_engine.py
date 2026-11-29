@@ -327,12 +327,12 @@ class ConformalQuantileForecastHead:
 
         sl_px = round_hose_tick(min(entry_low * 0.985, close_px * (1.0 + q_low_ret)))
         mid_entry = 0.5 * (entry_low + entry_high)
-        if pullback_mode == "V8_PYRAMID" and self.horizon_days >= 15:
-            tp1_px = round_hose_tick(max(entry_high * 1.018, mid_entry * 1.033))
-            tp2_px = round_hose_tick(max(tp1_px * 1.065, close_px * (1.0 + q_tp1_ret)))
-            tp3_px = round_hose_tick(max(tp2_px * 1.080, close_px * (1.0 + q_tp2_ret)))
+        if pullback_mode in ("V73_APEX", "V8_PYRAMID") and self.horizon_days >= 15:
+            tp1_px = round_hose_tick(max(entry_high * 1.018, mid_entry * 1.035))
+            tp2_px = round_hose_tick(max(tp1_px * 1.055, close_px * (1.0 + q_tp1_ret)))
+            tp3_px = round_hose_tick(max(tp2_px * 1.060, close_px * (1.0 + q_tp2_ret)))
             risk = max(100.0, mid_entry - sl_px)
-            reward = max(100.0, (0.25 * tp1_px + 0.35 * tp2_px + 0.40 * tp3_px) - mid_entry)
+            reward = max(100.0, (0.20 * tp1_px + 0.45 * tp2_px + 0.35 * tp3_px) - mid_entry)
             rr = round(reward / risk, 2)
         else:
             tp1_px = round_hose_tick(max(entry_high * 1.032, close_px * (1.0 + q_tp1_ret)))
