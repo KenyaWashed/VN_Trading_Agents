@@ -1,16 +1,16 @@
 {
-  "updated_at_utc": "2026-12-02T05:53:22.670084+00:00",
+  "updated_at_utc": "2026-12-03T10:20:57.129324+00:00",
   "production_version": "v8.1",
   "research_version": "v9.0",
   "is_synthetic": false,
   "provider_name": "RealEmpiricalVNFeed(yahoo_finance_vn)",
   "date_min": "2019-01-02",
-  "date_max": "2026-12-02",
+  "date_max": "2026-12-03",
   "symbols_count": 48,
   "vn_symbols_count": 30,
   "multimarket_symbols_count": 26,
-  "total_bars": 113749,
+  "total_bars": 113808,
   "qa_passed": true,
-  "ledger_entries_count": 2,
+  "ledger_entries_count": 3,
   "disclaimer": "Research Topic / Production Paper-Trading Prototype (100% Virtual VND Account — Zero Live Brokerage Connection — Not Investment Advice)."
 }
