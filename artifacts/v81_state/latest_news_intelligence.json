@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-12-04T17:06:26.023211+00:00",
+  "fetched_at_utc": "2026-12-06T09:58:29.767403+00:00",
   "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0736,
-  "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0383,
+  "global_msci_spy_sentiment": 0.0045,
+  "vietnam_macro_sentiment": -0.112,
+  "safe_haven_demand": 0.0333,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
@@ -11,9 +11,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Kevin Hassett Says November Jobs Report Doesn’t Signal Weakness: It’s 'What Full Employment Looks Like'",
-      "published": "Fri, 04 Dec 2026 16:34:49 +0000",
-      "link": "https://stocktwits.com/news-articles/markets/equity/kevin-hassett-says-november-jobs-report-doesn-t-signal-weakness-it-s-what-full-employment-looks-like/cN5ITdeR9sO?.tsrc=rss",
+      "title": "Jim Cramer Says Put Half Your Savings in Index Funds as a Hedge Against Your Own Mistakes",
+      "published": "Sun, 06 Dec 2026 00:17:56 +0000",
+      "link": "https://247wallst.com/investing/2026/12/05/jim-cramer-says-put-half-your-savings-in-index-funds-as-a-hedge-against-your-own-mistakes/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -21,9 +21,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "S&P 500 Crashes: How Long Until Your Savings Recover?",
-      "published": "Fri, 04 Dec 2026 15:25:30 +0000",
-      "link": "https://www.trefis.com/stock/spy/articles/631597/s-p-500-crash-how-long-until-your-savings-recover/2026-12-04?.tsrc=rss",
+      "title": "Peter Schiff Warns Bitcoin Could Be Headed For Zero As AI Threatens To Crack Its Encryption: ‘Beginning Of The End’",
+      "published": "Sun, 06 Dec 2026 08:44:36 +0000",
+      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/peter-schiff-warns-bitcoin-headed-for-zero-ai-threatens-encryption/cN5fPvwR9sx?.tsrc=rss",
       "sentiment_score": -0.5598,
       "safe_haven_bias": 0.25,
       "rumor_discounted": false
@@ -31,9 +31,19 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Bitcoin slides closer to $50,000 as tech doubts deepen",
-      "published": "Fri, 04 Dec 2026 16:56:17 +0000",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/most-asian-stocks-build-gains-024809051.html?.tsrc=rss",
+      "title": "Why could Bitcoin struggle more than Ethereum with quantum-security upgrades?",
+      "published": "Sun, 06 Dec 2026 08:15:55 +0000",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/why-could-bitcoin-struggle-more-081555438.html?.tsrc=rss",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Bitcoin holders lock in a record $4 billion in single-day losses",
+      "published": "Sun, 06 Dec 2026 08:14:21 +0000",
+      "link": "https://99bitcoins.com/news/bitcoin-4b-record-realized-losses-glassnode/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -41,9 +51,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Bitcoin devs move to address quantum computing threat",
-      "published": "Fri, 04 Dec 2026 16:52:22 +0000",
-      "link": "https://finance.yahoo.com/video/bitcoin-devs-move-to-address-quantum-computing-threat-165222018.html?.tsrc=rss",
+      "title": "Nine Bitcoin Core Devs Pledge Post-Quantum Proposals by End of January 2027",
+      "published": "Sun, 06 Dec 2026 08:13:54 +0000",
+      "link": "https://cryptonews.com/news/bitcoin-core-devs-post-quantum-proposals-january-2027/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -51,9 +61,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Metaplanet may sell some bitcoin, scraps 100K target",
-      "published": "Fri, 04 Dec 2026 16:50:14 +0000",
-      "link": "https://finance.yahoo.com/video/metaplanet-may-sell-some-bitcoin-scraps-100k-target-165014630.html?.tsrc=rss",
+      "title": "Bitcoin hovers near $44k as security overhaul and mounting losses grip market",
+      "published": "Sun, 06 Dec 2026 06:04:07 +0000",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-hovers-near-44k-security-060407781.html?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -61,9 +71,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Dormant early-era bitcoin wallets move 800 BTC, all named in New York lawsuit",
-      "published": "Fri, 04 Dec 2026 16:45:36 +0000",
-      "link": "https://finance.yahoo.com/video/dormant-early-era-bitcoin-wallets-move-800-btc-all-named-in-new-york-lawsuit-164536198.html?.tsrc=rss",
+      "title": "Robert Kiyosaki Cites a Bitcoin Purchase Price Market Data Does Not Support",
+      "published": "Sun, 06 Dec 2026 06:01:29 +0000",
+      "link": "https://beincrypto.com/kiyosaki-bitcoin-purchase-price-market-data/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -71,9 +81,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "If you invested $1,000 in 5 cryptos Trump picked for America's reserve: here's what you'd have",
-      "published": "Fri, 04 Dec 2026 16:45:00 +0000",
-      "link": "https://www.thestreet.com/crypto/markets/if-you-invested-1000-in-5-cryptos-trump-picked-for-americas-reserve-heres-what-youd-have?.tsrc=rss",
+      "title": "Is Bitcoin's Quantum Scare Overblown? What a $100,000 Comeback Would Take.",
+      "published": "Sun, 06 Dec 2026 05:13:02 +0000",
+      "link": "https://www.fool.com/investing/2026/12/05/is-bitcoin-s-quantum-scare-overblown-what-a-usd100-000-comeback-would-take/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -81,31 +91,31 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "OpenAI revenue miss triggers selloff in AI stocks",
-      "published": "Fri, 04 Dec 2026 16:38:59 +0000",
-      "link": "http://videos.coindesk.com/previews/h7J77ZwL?.tsrc=rss",
-      "sentiment_score": -0.5598,
-      "safe_haven_bias": 0.25,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bitcoin Is Down More Than 50% From Its High. History Says It's Clear What Comes Next.",
-      "published": "Fri, 04 Dec 2026 16:37:02 +0000",
-      "link": "https://www.fool.com/investing/2026/12/04/bitcoin-is-down-more-than-50-from-its-high-history-says-its-clear-what-comes-next/?.tsrc=rss",
-      "sentiment_score": 0.0,
+      "title": "Robert Kiyosaki Dumps All Crypto, Ending Years of Bitcoin Bullishness",
+      "published": "Sun, 06 Dec 2026 04:55:19 +0000",
+      "link": "https://beincrypto.com/robert-kiyosaki-sells-all-crypto-ai/?.tsrc=rss",
+      "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "US Jobs Shock Won't Stop the Fed: What Happens to Bitcoin, Gold and Stocks Now?",
-      "published": "Fri, 04 Dec 2026 16:34:19 +0000",
-      "link": "https://beincrypto.com/fed-rate-hike-bets-jobs-report-bitcoin/?.tsrc=rss",
+      "title": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q; Four Stocks In Buy Areas",
+      "published": "Sun, 06 Dec 2026 03:47:20 +0000",
+      "link": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss",
       "sentiment_score": 0.0,
-      "safe_haven_bias": 0.4,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "Futures: Bitcoin, Nvidia, Fed Hike, 23-Hour Trading In Focus - Investor's Business Daily",
+      "published": "Sun, 06 Dec 2026 03:47:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQODBLbnU0UTFldDVQNktuMFBka2M1U1dyYWthWkQwOHBHTXc0Zk5Xd0pNSEs1OWhhME5qZl9OTlhwZ2lrbDNfU04zT25vbklCV3NsZGVuUVZCTzM3RGgyNmgzV0twT0pwaWlFVkRZNmpWUm5QXzc5WlFmdDFuYjhBaHdSSnpmZUZlaGx1ZEpqWjI2bU5aVlZZTV9WZ0tqUFVMWVFqR3gwWEpMd1dBRVlQdmV4U2dNNDZuN210RnhCMHhuc2xySXFhczRrTHJ2SWM?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
@@ -161,16 +171,6 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Michael Burry Weighs Peter Schiff’s S&P 500 Crash Warning As UBS Flags Fed Risk — Rare October Hike Odds Hit 70% - Yahoo Finance",
-      "published": "Tue, 29 Sep 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNUYzRThDanRWTzN6eHBqSlRCMWplNlVhQVVIRjRBcmQzdF9qRlVWd1JhcWVVbVdxTmRrYnpENXlxbVNBcU94bmJ2VklxU0pHdzMzLUgyT2Nyd0dqaFRjWDJWU05lVVFDT1J4NlBuN3FRblp4NnM1X2xsQXhvd2NLcFMtaTlxUzB6Yl9wU0luTmZPX1phOEUzaHYzaTUwc28?oc=5",
-      "sentiment_score": -0.8524,
-      "safe_haven_bias": 0.25,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
       "title": "Why the S&P 500 had its best month in over 5 years despite Middle East uncertainty - Chase Bank",
       "published": "Wed, 06 May 2026 07:00:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZ0V4WHY2Mm9HbnpKUFFLc0dTVVZYb3ZGNUdjcmdac21WeG9BLS1iYU1TRzdZVXBacDlkenYxY0lhN3QyaFFlaUlxZVk2bHZzTmdlOGkwcGhYRno5cmtNWm9jRXZKbTZNTnFJaW50THZfMGlQQTMxV2RZaDIxYU9yaUliS1lKeFNxLUFtcVpwSDRZREViZWlJWmRVVDRZMldXbjh3ekJhcEt4STNBRldBRm55T2cxbjl1NTI3X3JqNmJLUQ?oc=5",
@@ -181,11 +181,11 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - Benzinga",
-      "published": "Wed, 25 Nov 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaE1xaDF5RmVkUWgwV01VUzJ4UWhVUlV5ajlZV1Iyc1J6TllVaExjaXhUeDVPQ2ZpcmFCZjZhQ1RzeFdkSzY3a0E4RkNVYmw2N3Q5S1pkeHJRQmVjX2NuUHJMZ3pUcVZaT2ZPeHJtN29udzMxT0ZVQnUxSjZ0aVU3bUhRd3NSbnNrSG93R2huTk9mS0pHYXZZX1ZGclJmWERYSEV1YVlFWlZkWjZRQkRxaVN2eFF6T3c?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
+      "title": "Michael Burry Weighs Peter Schiff’s S&P 500 Crash Warning As UBS Flags Fed Risk — Rare October Hike Odds Hit 70% - Yahoo Finance",
+      "published": "Tue, 29 Sep 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNUYzRThDanRWTzN6eHBqSlRCMWplNlVhQVVIRjRBcmQzdF9qRlVWd1JhcWVVbVdxTmRrYnpENXlxbVNBcU94bmJ2VklxU0pHdzMzLUgyT2Nyd0dqaFRjWDJWU05lVVFDT1J4NlBuN3FRblp4NnM1X2xsQXhvd2NLcFMtaTlxUzB6Yl9wU0luTmZPX1phOEUzaHYzaTUwc28?oc=5",
+      "sentiment_score": -0.8524,
+      "safe_haven_bias": 0.25,
       "rumor_discounted": false
     }
   ]
