@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-11T01:39:02.227732+00:00",
-  "last_processed_date": "2026-12-10",
+  "updated_at_utc": "2026-12-11T09:04:54.935331+00:00",
+  "last_processed_date": "2026-12-11",
   "active_genome": {
     "genome_id": "v7_hyb_diff_mla_sphere_gdca",
     "layers": [
@@ -1989,15 +1989,16 @@
         1708792298.0,
         1714667298.0,
         1705552298.0,
-        1709062298.0
+        1709062298.0,
+        1703157298.0
       ],
       "summary": {
         "bot_name": "MAVE-Q_v7",
-        "nav_vnd": 1709062298.0,
-        "total_return_pct": 70.91,
-        "ann_net_return": 0.072,
-        "net_sharpe": 0.858,
-        "calmar_ratio": 0.348,
+        "nav_vnd": 1703157298.0,
+        "total_return_pct": 70.32,
+        "ann_net_return": 0.0715,
+        "net_sharpe": 0.852,
+        "calmar_ratio": 0.346,
         "max_drawdown": -0.2066,
         "win_rate": 0.8212,
         "position_win_rate": 0.5811,
@@ -2122,14 +2123,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 1610186691.0,
-          "cash_vnd": 1000677971.0,
-          "equity_vnd": 609508720.0,
-          "drawdown": -0.03413,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 1610186691.0,
@@ -5321,6 +5314,14 @@
           "equity_vnd": 699575000.0,
           "drawdown": -0.09196,
           "open_positions": 3
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 1703157298.0,
+          "cash_vnd": 1009487298.0,
+          "equity_vnd": 693670000.0,
+          "drawdown": -0.0951,
+          "open_positions": 3
         }
       ],
       "trade_log": [
@@ -7732,16 +7733,16 @@
       "max_positions": 4,
       "intraday_same_day": false,
       "v8_pyramid_mode": false,
-      "cash_vnd": 154155967.74,
-      "realized_pnl_vnd": -384800181.96,
+      "cash_vnd": 233548075.32,
+      "realized_pnl_vnd": -388883074.38,
       "peak_nav_vnd": 1155907862.2,
-      "max_drawdown": -0.728589,
+      "max_drawdown": -0.729591,
       "loss_day_streak": 0,
       "cooldown_sessions_left": 0,
       "lot_seq": 552,
-      "total_sells_all": 762,
+      "total_sells_all": 763,
       "winning_sells_all": 424,
-      "positions_closed_all": 550,
+      "positions_closed_all": 551,
       "winning_positions_all": 244,
       "active_pos_pnl": {},
       "full_nav_history": [
@@ -9688,21 +9689,22 @@
         313725968.0,
         314940968.0,
         314805968.0,
-        315345968.0
+        315345968.0,
+        312568075.0
       ],
       "summary": {
         "bot_name": "ChoBot_Style_Swing_Bot",
-        "nav_vnd": 315345968.0,
-        "total_return_pct": -68.47,
-        "ann_net_return": -0.139,
-        "net_sharpe": -0.735,
-        "calmar_ratio": -0.191,
-        "max_drawdown": -0.7286,
-        "win_rate": 0.5564,
-        "position_win_rate": 0.4436,
-        "trades_closed": 762,
-        "positions_closed": 550,
-        "realized_pnl_vnd": -384800182.0,
+        "nav_vnd": 312568075.0,
+        "total_return_pct": -68.74,
+        "ann_net_return": -0.1399,
+        "net_sharpe": -0.741,
+        "calmar_ratio": -0.192,
+        "max_drawdown": -0.7296,
+        "win_rate": 0.5557,
+        "position_win_rate": 0.4428,
+        "trades_closed": 763,
+        "positions_closed": 551,
+        "realized_pnl_vnd": -388883074.0,
         "event_counts": {
           "BUY_FILLED": 552,
           "CANCELLED_FOMO_GAP": 237,
@@ -9719,7 +9721,7 @@
           "EOD_SAME_DAY_CLOSE": 0,
           "TRAILING_STOP": 95,
           "SL_INTRADAY": 0,
-          "SL_HARD": 245,
+          "SL_HARD": 246,
           "SL_GAP_DOWN": 93,
           "LOCKED_T25": 142,
           "FLOOR_TRAPPED": 24
@@ -9741,36 +9743,12 @@
         "EOD_SAME_DAY_CLOSE": 0,
         "TRAILING_STOP": 95,
         "SL_INTRADAY": 0,
-        "SL_HARD": 245,
+        "SL_HARD": 246,
         "SL_GAP_DOWN": 93,
         "LOCKED_T25": 142,
         "FLOOR_TRAPPED": 24
       },
       "positions": {
-        "POW": {
-          "symbol": "POW",
-          "tp1_price": 13900.0,
-          "tp2_price": 14400.0,
-          "tp3_price": 14400.0,
-          "stop_loss_price": 12650.0,
-          "trailing_stop_pct": 0.0374,
-          "tp1_hit": false,
-          "tp2_hit": false,
-          "peak_price": 13600.0,
-          "floor_trapped_events": 0,
-          "t25_locked_events": 0,
-          "lots": [
-            {
-              "lot_id": "ChoBot_Style_Swing_Bot_2026-11-18_POW_550",
-              "symbol": "POW",
-              "shares": 6300,
-              "buy_date": "2026-11-18",
-              "available_eod_date": "2026-11-23",
-              "entry_price": 13250.0,
-              "status": "AVAILABLE_T25"
-            }
-          ]
-        },
         "SAB": {
           "symbol": "SAB",
           "tp1_price": 45750.0,
@@ -9797,14 +9775,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 517286670.0,
-          "cash_vnd": 12296328.0,
-          "equity_vnd": 504990342.0,
-          "drawdown": -0.55248,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 513831245.0,
@@ -12996,21 +12966,17 @@
           "equity_vnd": 161190000.0,
           "drawdown": -0.72719,
           "open_positions": 2
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 312568075.0,
+          "cash_vnd": 233548075.0,
+          "equity_vnd": 79020000.0,
+          "drawdown": -0.72959,
+          "open_positions": 1
         }
       ],
       "trade_log": [
-        {
-          "date": "2025-10-20",
-          "bot": "ChoBot_Style_Swing_Bot",
-          "symbol": "MWG",
-          "side": "SELL",
-          "reason": "TRAILING_STOP",
-          "shares": 800,
-          "price": 78291.85,
-          "fee_vnd": 233960.0,
-          "pnl_vnd": 959518.0,
-          "pnl_pct": 0.0156
-        },
         {
           "date": "2025-10-20",
           "bot": "ChoBot_Style_Swing_Bot",
@@ -15398,6 +15364,18 @@
           "fee_vnd": 229083.0,
           "pnl_vnd": 0,
           "pnl_pct": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "ChoBot_Style_Swing_Bot",
+          "symbol": "POW",
+          "side": "SELL",
+          "reason": "SL_HARD",
+          "shares": 6300,
+          "price": 12650.0,
+          "fee_vnd": 302892.0,
+          "pnl_vnd": -4082892.0,
+          "pnl_pct": -0.0489
         }
       ]
     },
@@ -15407,16 +15385,16 @@
       "max_positions": 4,
       "intraday_same_day": false,
       "v8_pyramid_mode": false,
-      "cash_vnd": 2883533.52,
-      "realized_pnl_vnd": -525725630.72,
+      "cash_vnd": 73178731.65,
+      "realized_pnl_vnd": -532230432.59,
       "peak_nav_vnd": 1246725437.83,
-      "max_drawdown": -0.875856,
+      "max_drawdown": -0.87602,
       "loss_day_streak": 0,
       "cooldown_sessions_left": 0,
       "lot_seq": 632,
-      "total_sells_all": 871,
+      "total_sells_all": 873,
       "winning_sells_all": 489,
-      "positions_closed_all": 628,
+      "positions_closed_all": 630,
       "winning_positions_all": 273,
       "active_pos_pnl": {},
       "full_nav_history": [
@@ -17363,21 +17341,22 @@
         155448534.0,
         156813534.0,
         154773534.0,
-        157428534.0
+        157428534.0,
+        154568732.0
       ],
       "summary": {
         "bot_name": "Freqtrade_MACD_RSI_Bot",
-        "nav_vnd": 157428534.0,
-        "total_return_pct": -84.26,
-        "ann_net_return": -0.2132,
-        "net_sharpe": -0.985,
-        "calmar_ratio": -0.243,
-        "max_drawdown": -0.8759,
-        "win_rate": 0.5614,
-        "position_win_rate": 0.4347,
-        "trades_closed": 871,
-        "positions_closed": 628,
-        "realized_pnl_vnd": -525725631.0,
+        "nav_vnd": 154568732.0,
+        "total_return_pct": -84.54,
+        "ann_net_return": -0.215,
+        "net_sharpe": -0.995,
+        "calmar_ratio": -0.245,
+        "max_drawdown": -0.876,
+        "win_rate": 0.5601,
+        "position_win_rate": 0.4333,
+        "trades_closed": 873,
+        "positions_closed": 630,
+        "realized_pnl_vnd": -532230433.0,
         "event_counts": {
           "BUY_FILLED": 632,
           "CANCELLED_FOMO_GAP": 151,
@@ -17395,7 +17374,7 @@
           "TRAILING_STOP": 126,
           "SL_INTRADAY": 0,
           "SL_HARD": 280,
-          "SL_GAP_DOWN": 101,
+          "SL_GAP_DOWN": 103,
           "LOCKED_T25": 206,
           "FLOOR_TRAPPED": 33
         }
@@ -17417,35 +17396,11 @@
         "TRAILING_STOP": 126,
         "SL_INTRADAY": 0,
         "SL_HARD": 280,
-        "SL_GAP_DOWN": 101,
+        "SL_GAP_DOWN": 103,
         "LOCKED_T25": 206,
         "FLOOR_TRAPPED": 33
       },
       "positions": {
-        "VHM": {
-          "symbol": "VHM",
-          "tp1_price": 66600.0,
-          "tp2_price": 69800.0,
-          "tp3_price": 69800.0,
-          "stop_loss_price": 58100.0,
-          "trailing_stop_pct": 0.0549,
-          "tp1_hit": false,
-          "tp2_hit": false,
-          "peak_price": 62100.0,
-          "floor_trapped_events": 1,
-          "t25_locked_events": 0,
-          "lots": [
-            {
-              "lot_id": "Freqtrade_MACD_RSI_Bot_2026-11-09_VHM_628",
-              "symbol": "VHM",
-              "shares": 600,
-              "buy_date": "2026-11-09",
-              "available_eod_date": "2026-11-12",
-              "entry_price": 62000.0,
-              "status": "AVAILABLE_T25"
-            }
-          ]
-        },
         "STB": {
           "symbol": "STB",
           "tp1_price": 74700.0,
@@ -17466,30 +17421,6 @@
               "buy_date": "2026-11-19",
               "available_eod_date": "2026-11-24",
               "entry_price": 70600.0,
-              "status": "AVAILABLE_T25"
-            }
-          ]
-        },
-        "POW": {
-          "symbol": "POW",
-          "tp1_price": 14000.0,
-          "tp2_price": 14500.0,
-          "tp3_price": 14500.0,
-          "stop_loss_price": 12700.0,
-          "trailing_stop_pct": 0.0395,
-          "tp1_hit": false,
-          "tp2_hit": false,
-          "peak_price": 13400.0,
-          "floor_trapped_events": 0,
-          "t25_locked_events": 0,
-          "lots": [
-            {
-              "lot_id": "Freqtrade_MACD_RSI_Bot_2026-11-26_POW_631",
-              "symbol": "POW",
-              "shares": 3000,
-              "buy_date": "2026-11-26",
-              "available_eod_date": "2026-12-01",
-              "entry_price": 13200.0,
               "status": "AVAILABLE_T25"
             }
           ]
@@ -17520,14 +17451,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 344794230.0,
-          "cash_vnd": 45854072.0,
-          "equity_vnd": 298940158.0,
-          "drawdown": -0.72344,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 344794230.0,
@@ -20719,33 +20642,17 @@
           "equity_vnd": 154545000.0,
           "drawdown": -0.87373,
           "open_positions": 4
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 154568732.0,
+          "cash_vnd": 73178732.0,
+          "equity_vnd": 81390000.0,
+          "drawdown": -0.87602,
+          "open_positions": 2
         }
       ],
       "trade_log": [
-        {
-          "date": "2026-01-13",
-          "bot": "Freqtrade_MACD_RSI_Bot",
-          "symbol": "FPT",
-          "side": "BUY",
-          "reason": "BUY_FILLED",
-          "shares": 800,
-          "price": 87400.0,
-          "fee_vnd": 191583.0,
-          "pnl_vnd": 0,
-          "pnl_pct": 0.0
-        },
-        {
-          "date": "2026-01-14",
-          "bot": "Freqtrade_MACD_RSI_Bot",
-          "symbol": "VIB",
-          "side": "SELL",
-          "reason": "TRAILING_STOP",
-          "shares": 2400,
-          "price": 15666.82,
-          "fee_vnd": 141414.0,
-          "pnl_vnd": 738962.0,
-          "pnl_pct": 0.0201
-        },
         {
           "date": "2026-01-14",
           "bot": "Freqtrade_MACD_RSI_Bot",
@@ -23121,6 +23028,30 @@
           "fee_vnd": 112581.0,
           "pnl_vnd": 0,
           "pnl_pct": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "Freqtrade_MACD_RSI_Bot",
+          "symbol": "VHM",
+          "side": "SELL",
+          "reason": "SL_GAP_DOWN",
+          "shares": 600,
+          "price": 54100.0,
+          "fee_vnd": 121181.0,
+          "pnl_vnd": -4861181.0,
+          "pnl_pct": -0.1307
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "Freqtrade_MACD_RSI_Bot",
+          "symbol": "POW",
+          "side": "SELL",
+          "reason": "SL_GAP_DOWN",
+          "shares": 3000,
+          "price": 12700.0,
+          "fee_vnd": 143621.0,
+          "pnl_vnd": -1643621.0,
+          "pnl_pct": -0.0415
         }
       ]
     },
@@ -25086,14 +25017,15 @@
         362761899.0,
         363216899.0,
         363496899.0,
-        364231899.0
+        364231899.0,
+        363566899.0
       ],
       "summary": {
         "bot_name": "VN_Ichimoku_Breakout_Bot",
-        "nav_vnd": 364231899.0,
-        "total_return_pct": -63.58,
-        "ann_net_return": -0.1228,
-        "net_sharpe": -0.445,
+        "nav_vnd": 363566899.0,
+        "total_return_pct": -63.64,
+        "ann_net_return": -0.1229,
+        "net_sharpe": -0.446,
         "calmar_ratio": -0.15,
         "max_drawdown": -0.8201,
         "win_rate": 0.5853,
@@ -25195,14 +25127,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 739212207.0,
-          "cash_vnd": 379857207.0,
-          "equity_vnd": 359355000.0,
-          "drawdown": -0.63334,
-          "open_positions": 2
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 742365021.0,
@@ -28394,6 +28318,14 @@
           "equity_vnd": 185955000.0,
           "drawdown": -0.81934,
           "open_positions": 2
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 363566899.0,
+          "cash_vnd": 178276899.0,
+          "equity_vnd": 185290000.0,
+          "drawdown": -0.81967,
+          "open_positions": 2
         }
       ],
       "trade_log": [
@@ -30805,16 +30737,16 @@
       "max_positions": 4,
       "intraday_same_day": false,
       "v8_pyramid_mode": false,
-      "cash_vnd": 75325561.31,
-      "realized_pnl_vnd": -321106186.04,
+      "cash_vnd": 137546971.52,
+      "realized_pnl_vnd": -323864775.83,
       "peak_nav_vnd": 1482193303.14,
-      "max_drawdown": -0.810379,
+      "max_drawdown": -0.81201,
       "loss_day_streak": 0,
       "cooldown_sessions_left": 0,
       "lot_seq": 681,
-      "total_sells_all": 938,
+      "total_sells_all": 939,
       "winning_sells_all": 521,
-      "positions_closed_all": 678,
+      "positions_closed_all": 679,
       "winning_positions_all": 304,
       "active_pos_pnl": {},
       "full_nav_history": [
@@ -32761,21 +32693,22 @@
         281055561.0,
         281375561.0,
         282865561.0,
-        281555561.0
+        281555561.0,
+        278636972.0
       ],
       "summary": {
         "bot_name": "Supertrend_ATR_Bot",
-        "nav_vnd": 281555561.0,
-        "total_return_pct": -71.84,
-        "ann_net_return": -0.1516,
-        "net_sharpe": -0.625,
-        "calmar_ratio": -0.187,
-        "max_drawdown": -0.8104,
-        "win_rate": 0.5554,
-        "position_win_rate": 0.4484,
-        "trades_closed": 938,
-        "positions_closed": 678,
-        "realized_pnl_vnd": -321106186.0,
+        "nav_vnd": 278636972.0,
+        "total_return_pct": -72.14,
+        "ann_net_return": -0.1527,
+        "net_sharpe": -0.631,
+        "calmar_ratio": -0.188,
+        "max_drawdown": -0.812,
+        "win_rate": 0.5548,
+        "position_win_rate": 0.4477,
+        "trades_closed": 939,
+        "positions_closed": 679,
+        "realized_pnl_vnd": -323864776.0,
         "event_counts": {
           "BUY_FILLED": 681,
           "CANCELLED_FOMO_GAP": 198,
@@ -32792,7 +32725,7 @@
           "EOD_SAME_DAY_CLOSE": 0,
           "TRAILING_STOP": 107,
           "SL_INTRADAY": 0,
-          "SL_HARD": 295,
+          "SL_HARD": 296,
           "SL_GAP_DOWN": 123,
           "LOCKED_T25": 218,
           "FLOOR_TRAPPED": 42
@@ -32814,7 +32747,7 @@
         "EOD_SAME_DAY_CLOSE": 0,
         "TRAILING_STOP": 107,
         "SL_INTRADAY": 0,
-        "SL_HARD": 295,
+        "SL_HARD": 296,
         "SL_GAP_DOWN": 123,
         "LOCKED_T25": 218,
         "FLOOR_TRAPPED": 42
@@ -32840,30 +32773,6 @@
               "buy_date": "2026-11-26",
               "available_eod_date": "2026-12-01",
               "entry_price": 43800.0,
-              "status": "AVAILABLE_T25"
-            }
-          ]
-        },
-        "GAS": {
-          "symbol": "GAS",
-          "tp1_price": 76100.0,
-          "tp2_price": 78800.0,
-          "tp3_price": 78800.0,
-          "stop_loss_price": 69400.0,
-          "trailing_stop_pct": 0.037,
-          "tp1_hit": false,
-          "tp2_hit": false,
-          "peak_price": 73400.0,
-          "floor_trapped_events": 0,
-          "t25_locked_events": 0,
-          "lots": [
-            {
-              "lot_id": "Supertrend_ATR_Bot_2026-12-02_GAS_680",
-              "symbol": "GAS",
-              "shares": 900,
-              "buy_date": "2026-12-02",
-              "available_eod_date": "2026-12-07",
-              "entry_price": 72200.0,
               "status": "AVAILABLE_T25"
             }
           ]
@@ -32894,14 +32803,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 452485395.0,
-          "cash_vnd": 55539233.0,
-          "equity_vnd": 396946162.0,
-          "drawdown": -0.69472,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 452485395.0,
@@ -36093,21 +35994,17 @@
           "equity_vnd": 206230000.0,
           "drawdown": -0.81004,
           "open_positions": 3
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 278636972.0,
+          "cash_vnd": 137546972.0,
+          "equity_vnd": 141090000.0,
+          "drawdown": -0.81201,
+          "open_positions": 2
         }
       ],
       "trade_log": [
-        {
-          "date": "2026-01-16",
-          "bot": "Supertrend_ATR_Bot",
-          "symbol": "GVR",
-          "side": "SELL",
-          "reason": "TP2_FULL",
-          "shares": 4400,
-          "price": 36887.67,
-          "fee_vnd": 618086.0,
-          "pnl_vnd": 22427662.0,
-          "pnl_pct": 0.161
-        },
         {
           "date": "2026-01-16",
           "bot": "Supertrend_ATR_Bot",
@@ -38495,6 +38392,18 @@
           "fee_vnd": 196563.0,
           "pnl_vnd": 0,
           "pnl_pct": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "Supertrend_ATR_Bot",
+          "symbol": "GAS",
+          "side": "SELL",
+          "reason": "SL_HARD",
+          "shares": 900,
+          "price": 69400.0,
+          "fee_vnd": 238590.0,
+          "pnl_vnd": -2758590.0,
+          "pnl_pct": -0.0425
         }
       ]
     },
@@ -40460,6 +40369,7 @@
         432081609.0,
         432081609.0,
         432081609.0,
+        432081609.0,
         432081609.0
       ],
       "summary": {
@@ -40520,14 +40430,6 @@
       },
       "positions": {},
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 632502222.0,
-          "cash_vnd": 169872570.0,
-          "equity_vnd": 462629652.0,
-          "drawdown": -0.52177,
-          "open_positions": 3
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 634890938.0,
@@ -43719,6 +43621,14 @@
           "equity_vnd": 0.0,
           "drawdown": -0.67331,
           "open_positions": 0
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 432081609.0,
+          "cash_vnd": 432081609.0,
+          "equity_vnd": 0.0,
+          "drawdown": -0.67331,
+          "open_positions": 0
         }
       ],
       "trade_log": [
@@ -46130,16 +46040,16 @@
       "max_positions": 4,
       "intraday_same_day": false,
       "v8_pyramid_mode": false,
-      "cash_vnd": 2177425.21,
-      "realized_pnl_vnd": -724608143.96,
+      "cash_vnd": 22739555.18,
+      "realized_pnl_vnd": -725246013.99,
       "peak_nav_vnd": 1030529734.86,
-      "max_drawdown": -0.918613,
+      "max_drawdown": -0.919236,
       "loss_day_streak": 0,
       "cooldown_sessions_left": 0,
       "lot_seq": 693,
-      "total_sells_all": 937,
+      "total_sells_all": 938,
       "winning_sells_all": 484,
-      "positions_closed_all": 689,
+      "positions_closed_all": 690,
       "winning_positions_all": 275,
       "active_pos_pnl": {},
       "full_nav_history": [
@@ -48086,21 +47996,22 @@
         85567425.0,
         85737425.0,
         84967425.0,
-        84787425.0
+        84787425.0,
+        83229555.0
       ],
       "summary": {
         "bot_name": "Bollinger_Reversion_Bot",
-        "nav_vnd": 84787425.0,
-        "total_return_pct": -91.52,
-        "ann_net_return": -0.2739,
-        "net_sharpe": -1.298,
-        "calmar_ratio": -0.298,
-        "max_drawdown": -0.9186,
-        "win_rate": 0.5165,
-        "position_win_rate": 0.3991,
-        "trades_closed": 937,
-        "positions_closed": 689,
-        "realized_pnl_vnd": -724608144.0,
+        "nav_vnd": 83229555.0,
+        "total_return_pct": -91.68,
+        "ann_net_return": -0.2755,
+        "net_sharpe": -1.308,
+        "calmar_ratio": -0.3,
+        "max_drawdown": -0.9192,
+        "win_rate": 0.516,
+        "position_win_rate": 0.3986,
+        "trades_closed": 938,
+        "positions_closed": 690,
+        "realized_pnl_vnd": -725246014.0,
         "event_counts": {
           "BUY_FILLED": 693,
           "CANCELLED_FOMO_GAP": 204,
@@ -48118,7 +48029,7 @@
           "TRAILING_STOP": 101,
           "SL_INTRADAY": 0,
           "SL_HARD": 309,
-          "SL_GAP_DOWN": 144,
+          "SL_GAP_DOWN": 145,
           "LOCKED_T25": 303,
           "FLOOR_TRAPPED": 33
         }
@@ -48140,7 +48051,7 @@
         "TRAILING_STOP": 101,
         "SL_INTRADAY": 0,
         "SL_HARD": 309,
-        "SL_GAP_DOWN": 144,
+        "SL_GAP_DOWN": 145,
         "LOCKED_T25": 303,
         "FLOOR_TRAPPED": 33
       },
@@ -48165,30 +48076,6 @@
               "buy_date": "2026-11-18",
               "available_eod_date": "2026-11-23",
               "entry_price": 69200.0,
-              "status": "AVAILABLE_T25"
-            }
-          ]
-        },
-        "VIB": {
-          "symbol": "VIB",
-          "tp1_price": 13850.0,
-          "tp2_price": 14350.0,
-          "tp3_price": 14350.0,
-          "stop_loss_price": 12950.0,
-          "trailing_stop_pct": 0.035,
-          "tp1_hit": false,
-          "tp2_hit": false,
-          "peak_price": 13500.0,
-          "floor_trapped_events": 0,
-          "t25_locked_events": 0,
-          "lots": [
-            {
-              "lot_id": "Bollinger_Reversion_Bot_2026-11-23_VIB_690",
-              "symbol": "VIB",
-              "shares": 1600,
-              "buy_date": "2026-11-23",
-              "available_eod_date": "2026-11-26",
-              "entry_price": 13250.0,
               "status": "AVAILABLE_T25"
             }
           ]
@@ -48243,14 +48130,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 150362434.0,
-          "cash_vnd": 26935878.0,
-          "equity_vnd": 123426556.0,
-          "drawdown": -0.85409,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 150362434.0,
@@ -51442,21 +51321,17 @@
           "equity_vnd": 82610000.0,
           "drawdown": -0.91772,
           "open_positions": 4
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 83229555.0,
+          "cash_vnd": 22739555.0,
+          "equity_vnd": 60490000.0,
+          "drawdown": -0.91924,
+          "open_positions": 3
         }
       ],
       "trade_log": [
-        {
-          "date": "2026-01-09",
-          "bot": "Bollinger_Reversion_Bot",
-          "symbol": "NLG",
-          "side": "SELL",
-          "reason": "SL_HARD",
-          "shares": 1200,
-          "price": 29050.0,
-          "fee_vnd": 131877.0,
-          "pnl_vnd": -1871877.0,
-          "pnl_pct": -0.0511
-        },
         {
           "date": "2026-01-09",
           "bot": "Bollinger_Reversion_Bot",
@@ -53844,6 +53719,18 @@
           "fee_vnd": 58323.0,
           "pnl_vnd": 0,
           "pnl_pct": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "Bollinger_Reversion_Bot",
+          "symbol": "VIB",
+          "side": "SELL",
+          "reason": "SL_GAP_DOWN",
+          "shares": 1600,
+          "price": 12900.0,
+          "fee_vnd": 77870.0,
+          "pnl_vnd": -637870.0,
+          "pnl_pct": -0.0301
         }
       ]
     },
@@ -55809,15 +55696,16 @@
         369304510.0,
         370094510.0,
         368304510.0,
-        371304510.0
+        371304510.0,
+        365994510.0
       ],
       "summary": {
         "bot_name": "VSA_SmartMoney_Bot",
-        "nav_vnd": 371304510.0,
-        "total_return_pct": -62.87,
-        "ann_net_return": -0.1206,
-        "net_sharpe": -0.606,
-        "calmar_ratio": -0.176,
+        "nav_vnd": 365994510.0,
+        "total_return_pct": -63.4,
+        "ann_net_return": -0.1222,
+        "net_sharpe": -0.616,
+        "calmar_ratio": -0.178,
         "max_drawdown": -0.6858,
         "win_rate": 0.581,
         "position_win_rate": 0.4645,
@@ -55942,14 +55830,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 378307926.0,
-          "cash_vnd": 108087162.0,
-          "equity_vnd": 270220764.0,
-          "drawdown": -0.65309,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 378307926.0,
@@ -59141,6 +59021,14 @@
           "equity_vnd": 275250000.0,
           "drawdown": -0.65951,
           "open_positions": 3
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 365994510.0,
+          "cash_vnd": 96054510.0,
+          "equity_vnd": 269940000.0,
+          "drawdown": -0.66438,
+          "open_positions": 3
         }
       ],
       "trade_log": [
@@ -61552,18 +61440,20 @@
       "max_positions": 4,
       "intraday_same_day": false,
       "v8_pyramid_mode": false,
-      "cash_vnd": 3412900.92,
-      "realized_pnl_vnd": -734839101.87,
+      "cash_vnd": 28568580.43,
+      "realized_pnl_vnd": -736173422.36,
       "peak_nav_vnd": 1046685421.34,
       "max_drawdown": -0.933885,
       "loss_day_streak": 0,
       "cooldown_sessions_left": 0,
       "lot_seq": 675,
-      "total_sells_all": 927,
-      "winning_sells_all": 505,
-      "positions_closed_all": 671,
+      "total_sells_all": 929,
+      "winning_sells_all": 506,
+      "positions_closed_all": 672,
       "winning_positions_all": 283,
-      "active_pos_pnl": {},
+      "active_pos_pnl": {
+        "FPT": 684716.27
+      },
       "full_nav_history": [
         1000000000.0,
         1008432062.0,
@@ -63508,21 +63398,22 @@
         71542901.0,
         71662901.0,
         70252901.0,
-        70322901.0
+        70322901.0,
+        69848580.0
       ],
       "summary": {
         "bot_name": "Grid_DCA_Bot",
-        "nav_vnd": 70322901.0,
-        "total_return_pct": -92.97,
-        "ann_net_return": -0.2913,
-        "net_sharpe": -1.199,
+        "nav_vnd": 69848580.0,
+        "total_return_pct": -93.02,
+        "ann_net_return": -0.2918,
+        "net_sharpe": -1.202,
         "calmar_ratio": -0.312,
         "max_drawdown": -0.9339,
-        "win_rate": 0.5448,
-        "position_win_rate": 0.4218,
-        "trades_closed": 927,
-        "positions_closed": 671,
-        "realized_pnl_vnd": -734839102.0,
+        "win_rate": 0.5447,
+        "position_win_rate": 0.4211,
+        "trades_closed": 929,
+        "positions_closed": 672,
+        "realized_pnl_vnd": -736173422.0,
         "event_counts": {
           "BUY_FILLED": 675,
           "CANCELLED_FOMO_GAP": 217,
@@ -63530,7 +63421,7 @@
           "CANCELLED_OUT_OF_ZONE": 26,
           "GATE_REJECTED": 0,
           "COOL_DOWN_SKIP": 0,
-          "TP1_PARTIAL": 258,
+          "TP1_PARTIAL": 259,
           "TP2_PARTIAL": 0,
           "TP2_FULL": 134,
           "TP3_FULL": 0,
@@ -63540,7 +63431,7 @@
           "TRAILING_STOP": 113,
           "SL_INTRADAY": 0,
           "SL_HARD": 275,
-          "SL_GAP_DOWN": 147,
+          "SL_GAP_DOWN": 148,
           "LOCKED_T25": 266,
           "FLOOR_TRAPPED": 54
         }
@@ -63552,7 +63443,7 @@
         "CANCELLED_OUT_OF_ZONE": 26,
         "GATE_REJECTED": 0,
         "COOL_DOWN_SKIP": 0,
-        "TP1_PARTIAL": 258,
+        "TP1_PARTIAL": 259,
         "TP2_PARTIAL": 0,
         "TP2_FULL": 134,
         "TP3_FULL": 0,
@@ -63562,7 +63453,7 @@
         "TRAILING_STOP": 113,
         "SL_INTRADAY": 0,
         "SL_HARD": 275,
-        "SL_GAP_DOWN": 147,
+        "SL_GAP_DOWN": 148,
         "LOCKED_T25": 266,
         "FLOOR_TRAPPED": 54
       },
@@ -63572,45 +63463,21 @@
           "tp1_price": 47100.0,
           "tp2_price": 49250.0,
           "tp3_price": 49250.0,
-          "stop_loss_price": 41300.0,
+          "stop_loss_price": 44000.0,
           "trailing_stop_pct": 0.0527,
-          "tp1_hit": false,
+          "tp1_hit": true,
           "tp2_hit": false,
-          "peak_price": 46090.45,
+          "peak_price": 48100.0,
           "floor_trapped_events": 0,
           "t25_locked_events": 0,
           "lots": [
             {
               "lot_id": "Grid_DCA_Bot_2026-11-23_FPT_672",
               "symbol": "FPT",
-              "shares": 400,
+              "shares": 200,
               "buy_date": "2026-11-23",
               "available_eod_date": "2026-11-26",
               "entry_price": 43900.0,
-              "status": "AVAILABLE_T25"
-            }
-          ]
-        },
-        "PNJ": {
-          "symbol": "PNJ",
-          "tp1_price": 14000.0,
-          "tp2_price": 14900.0,
-          "tp3_price": 14900.0,
-          "stop_loss_price": 11750.0,
-          "trailing_stop_pct": 0.0716,
-          "tp1_hit": false,
-          "tp2_hit": false,
-          "peak_price": 12750.0,
-          "floor_trapped_events": 0,
-          "t25_locked_events": 1,
-          "lots": [
-            {
-              "lot_id": "Grid_DCA_Bot_2026-11-26_PNJ_673",
-              "symbol": "PNJ",
-              "shares": 1400,
-              "buy_date": "2026-11-26",
-              "available_eod_date": "2026-12-01",
-              "entry_price": 12650.0,
               "status": "AVAILABLE_T25"
             }
           ]
@@ -63665,14 +63532,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 159045482.0,
-          "cash_vnd": 71045736.0,
-          "equity_vnd": 87999746.0,
-          "drawdown": -0.84805,
-          "open_positions": 3
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 158746564.0,
@@ -66864,33 +66723,17 @@
           "equity_vnd": 66910000.0,
           "drawdown": -0.93281,
           "open_positions": 4
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 69848580.0,
+          "cash_vnd": 28568580.0,
+          "equity_vnd": 41280000.0,
+          "drawdown": -0.93327,
+          "open_positions": 3
         }
       ],
       "trade_log": [
-        {
-          "date": "2026-02-24",
-          "bot": "Grid_DCA_Bot",
-          "symbol": "VJC",
-          "side": "SELL",
-          "reason": "TP1_PARTIAL",
-          "shares": 100,
-          "price": 143400.0,
-          "fee_vnd": 53510.0,
-          "pnl_vnd": 1156490.0,
-          "pnl_pct": 0.0881
-        },
-        {
-          "date": "2026-02-24",
-          "bot": "Grid_DCA_Bot",
-          "symbol": "VND",
-          "side": "SELL",
-          "reason": "TP1_PARTIAL",
-          "shares": 800,
-          "price": 18850.0,
-          "fee_vnd": 56380.0,
-          "pnl_vnd": 943620.0,
-          "pnl_pct": 0.067
-        },
         {
           "date": "2026-02-24",
           "bot": "Grid_DCA_Bot",
@@ -69266,6 +69109,30 @@
           "fee_vnd": 46522.0,
           "pnl_vnd": 0,
           "pnl_pct": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "Grid_DCA_Bot",
+          "symbol": "FPT",
+          "side": "SELL",
+          "reason": "TP1_PARTIAL",
+          "shares": 200,
+          "price": 47500.0,
+          "fee_vnd": 35284.0,
+          "pnl_vnd": 684716.0,
+          "pnl_pct": 0.078
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "Grid_DCA_Bot",
+          "symbol": "PNJ",
+          "side": "SELL",
+          "reason": "SL_GAP_DOWN",
+          "shares": 1400,
+          "price": 11250.0,
+          "fee_vnd": 59037.0,
+          "pnl_vnd": -2019037.0,
+          "pnl_pct": -0.114
         }
       ]
     },
@@ -69275,16 +69142,16 @@
       "max_positions": 4,
       "intraday_same_day": false,
       "v8_pyramid_mode": false,
-      "cash_vnd": 1095516.35,
-      "realized_pnl_vnd": -431347450.18,
+      "cash_vnd": 116973509.35,
+      "realized_pnl_vnd": -436749457.18,
       "peak_nav_vnd": 1210743088.31,
-      "max_drawdown": -0.798962,
+      "max_drawdown": -0.798988,
       "loss_day_streak": 0,
       "cooldown_sessions_left": 0,
       "lot_seq": 698,
-      "total_sells_all": 971,
+      "total_sells_all": 973,
       "winning_sells_all": 565,
-      "positions_closed_all": 694,
+      "positions_closed_all": 696,
       "winning_positions_all": 320,
       "active_pos_pnl": {},
       "full_nav_history": [
@@ -71231,21 +71098,22 @@
         243405516.0,
         246945516.0,
         249025516.0,
-        249185516.0
+        249185516.0,
+        243373509.0
       ],
       "summary": {
         "bot_name": "SixAgent_PricePred_VN_Bot",
-        "nav_vnd": 249185516.0,
-        "total_return_pct": -75.08,
-        "ann_net_return": -0.1649,
-        "net_sharpe": -0.756,
-        "calmar_ratio": -0.206,
+        "nav_vnd": 243373509.0,
+        "total_return_pct": -75.66,
+        "ann_net_return": -0.1674,
+        "net_sharpe": -0.77,
+        "calmar_ratio": -0.209,
         "max_drawdown": -0.799,
-        "win_rate": 0.5819,
-        "position_win_rate": 0.4611,
-        "trades_closed": 971,
-        "positions_closed": 694,
-        "realized_pnl_vnd": -431347450.0,
+        "win_rate": 0.5807,
+        "position_win_rate": 0.4598,
+        "trades_closed": 973,
+        "positions_closed": 696,
+        "realized_pnl_vnd": -436749457.0,
         "event_counts": {
           "BUY_FILLED": 698,
           "CANCELLED_FOMO_GAP": 209,
@@ -71262,7 +71130,7 @@
           "EOD_SAME_DAY_CLOSE": 0,
           "TRAILING_STOP": 140,
           "SL_INTRADAY": 0,
-          "SL_HARD": 273,
+          "SL_HARD": 275,
           "SL_GAP_DOWN": 133,
           "LOCKED_T25": 216,
           "FLOOR_TRAPPED": 37
@@ -71284,36 +71152,12 @@
         "EOD_SAME_DAY_CLOSE": 0,
         "TRAILING_STOP": 140,
         "SL_INTRADAY": 0,
-        "SL_HARD": 273,
+        "SL_HARD": 275,
         "SL_GAP_DOWN": 133,
         "LOCKED_T25": 216,
         "FLOOR_TRAPPED": 37
       },
       "positions": {
-        "POW": {
-          "symbol": "POW",
-          "tp1_price": 13900.0,
-          "tp2_price": 14400.0,
-          "tp3_price": 14400.0,
-          "stop_loss_price": 12650.0,
-          "trailing_stop_pct": 0.0374,
-          "tp1_hit": false,
-          "tp2_hit": false,
-          "peak_price": 13600.0,
-          "floor_trapped_events": 0,
-          "t25_locked_events": 0,
-          "lots": [
-            {
-              "lot_id": "SixAgent_PricePred_VN_Bot_2026-11-18_POW_694",
-              "symbol": "POW",
-              "shares": 4800,
-              "buy_date": "2026-11-18",
-              "available_eod_date": "2026-11-23",
-              "entry_price": 13250.0,
-              "status": "AVAILABLE_T25"
-            }
-          ]
-        },
         "STB": {
           "symbol": "STB",
           "tp1_price": 73500.0,
@@ -71334,30 +71178,6 @@
               "buy_date": "2026-11-20",
               "available_eod_date": "2026-11-25",
               "entry_price": 68500.0,
-              "status": "AVAILABLE_T25"
-            }
-          ]
-        },
-        "GAS": {
-          "symbol": "GAS",
-          "tp1_price": 76400.0,
-          "tp2_price": 79100.0,
-          "tp3_price": 79100.0,
-          "stop_loss_price": 69500.0,
-          "trailing_stop_pct": 0.038,
-          "tp1_hit": false,
-          "tp2_hit": false,
-          "peak_price": 72500.0,
-          "floor_trapped_events": 0,
-          "t25_locked_events": 0,
-          "lots": [
-            {
-              "lot_id": "SixAgent_PricePred_VN_Bot_2026-12-03_GAS_697",
-              "symbol": "GAS",
-              "shares": 800,
-              "buy_date": "2026-12-03",
-              "available_eod_date": "2026-12-08",
-              "entry_price": 72100.0,
               "status": "AVAILABLE_T25"
             }
           ]
@@ -71388,14 +71208,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-26",
-          "nav_vnd": 266168343.0,
-          "cash_vnd": 37938869.0,
-          "equity_vnd": 228229474.0,
-          "drawdown": -0.78016,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-27",
           "nav_vnd": 266168343.0,
@@ -74587,33 +74399,17 @@
           "equity_vnd": 248090000.0,
           "drawdown": -0.79419,
           "open_positions": 4
+        },
+        {
+          "date": "2026-12-11",
+          "nav_vnd": 243373509.0,
+          "cash_vnd": 116973509.0,
+          "equity_vnd": 126400000.0,
+          "drawdown": -0.79899,
+          "open_positions": 2
         }
       ],
       "trade_log": [
-        {
-          "date": "2026-01-08",
-          "bot": "SixAgent_PricePred_VN_Bot",
-          "symbol": "TCB",
-          "side": "BUY",
-          "reason": "BUY_FILLED",
-          "shares": 3700,
-          "price": 23850.0,
-          "fee_vnd": 243025.0,
-          "pnl_vnd": 0,
-          "pnl_pct": 0.0
-        },
-        {
-          "date": "2026-01-09",
-          "bot": "SixAgent_PricePred_VN_Bot",
-          "symbol": "MBB",
-          "side": "SELL",
-          "reason": "TP2_FULL",
-          "shares": 3900,
-          "price": 22850.0,
-          "fee_vnd": 333489.0,
-          "pnl_vnd": 5711511.0,
-          "pnl_pct": 0.0688
-        },
         {
           "date": "2026-01-09",
           "bot": "SixAgent_PricePred_VN_Bot",
@@ -76989,6 +76785,30 @@
           "fee_vnd": 179646.0,
           "pnl_vnd": 0,
           "pnl_pct": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "SixAgent_PricePred_VN_Bot",
+          "symbol": "POW",
+          "side": "SELL",
+          "reason": "SL_HARD",
+          "shares": 4800,
+          "price": 12650.0,
+          "fee_vnd": 229998.0,
+          "pnl_vnd": -3109998.0,
+          "pnl_pct": -0.0489
+        },
+        {
+          "date": "2026-12-11",
+          "bot": "SixAgent_PricePred_VN_Bot",
+          "symbol": "GAS",
+          "side": "SELL",
+          "reason": "SL_HARD",
+          "shares": 800,
+          "price": 69500.0,
+          "fee_vnd": 212009.0,
+          "pnl_vnd": -2292009.0,
+          "pnl_pct": -0.0397
         }
       ]
     }
@@ -76996,13 +76816,456 @@
   "pending_tickets": {
     "MAVE-Q_v7": [],
     "ChoBot_Style_Swing_Bot": [],
-    "Freqtrade_MACD_RSI_Bot": [],
+    "Freqtrade_MACD_RSI_Bot": [
+      {
+        "symbol": "FPT",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 46900.0,
+        "entry_high": 48050.0,
+        "tp1_price": 51100.0,
+        "tp2_price": 53600.0,
+        "trailing_stop_pct": 0.0552,
+        "stop_loss_price": 44550.0,
+        "risk_reward_ratio": 1.67,
+        "position_size_shares": 800,
+        "confidence_pct": 66.0,
+        "veteran_rationale_vi": "[Freqtrade_MACD_RSI_Bot] MACD Histogram cắt lên > 0 kết hợp lọc quá mua RSI(14) (Intraday 1R/2R/3R, ATR=3.7%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Freqtrade_MACD_RSI_Bot",
+        "tp3_price": 53600.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "DGC",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 33700.0,
+        "entry_high": 34350.0,
+        "tp1_price": 36200.0,
+        "tp2_price": 37650.0,
+        "trailing_stop_pct": 0.0459,
+        "stop_loss_price": 32250.0,
+        "risk_reward_ratio": 1.63,
+        "position_size_shares": 1100,
+        "confidence_pct": 62.7,
+        "veteran_rationale_vi": "[Freqtrade_MACD_RSI_Bot] MACD Histogram cắt lên > 0 kết hợp lọc quá mua RSI(14) (Intraday 1R/2R/3R, ATR=3.1%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Freqtrade_MACD_RSI_Bot",
+        "tp3_price": 37650.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "GVR",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 28550.0,
+        "entry_high": 29100.0,
+        "tp1_price": 30600.0,
+        "tp2_price": 31800.0,
+        "trailing_stop_pct": 0.044,
+        "stop_loss_price": 27400.0,
+        "risk_reward_ratio": 1.67,
+        "position_size_shares": 1300,
+        "confidence_pct": 62.2,
+        "veteran_rationale_vi": "[Freqtrade_MACD_RSI_Bot] MACD Histogram cắt lên > 0 kết hợp lọc quá mua RSI(14) (Intraday 1R/2R/3R, ATR=2.9%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Freqtrade_MACD_RSI_Bot",
+        "tp3_price": 31800.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "VNM",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 54100.0,
+        "entry_high": 54700.0,
+        "tp1_price": 56600.0,
+        "tp2_price": 58600.0,
+        "trailing_stop_pct": 0.035,
+        "stop_loss_price": 52800.0,
+        "risk_reward_ratio": 2.0,
+        "position_size_shares": 700,
+        "confidence_pct": 57.8,
+        "veteran_rationale_vi": "[Freqtrade_MACD_RSI_Bot] MACD Histogram cắt lên > 0 kết hợp lọc quá mua RSI(14) (Intraday 1R/2R/3R, ATR=1.8%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Freqtrade_MACD_RSI_Bot",
+        "tp3_price": 58600.0,
+        "execution_style": "SWING_T25"
+      }
+    ],
     "VN_Ichimoku_Breakout_Bot": [],
-    "Supertrend_ATR_Bot": [],
+    "Supertrend_ATR_Bot": [
+      {
+        "symbol": "VIC",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 244500.0,
+        "entry_high": 249400.0,
+        "tp1_price": 262400.0,
+        "tp2_price": 272800.0,
+        "trailing_stop_pct": 0.045,
+        "stop_loss_price": 234500.0,
+        "risk_reward_ratio": 1.66,
+        "position_size_shares": 200,
+        "confidence_pct": 65.2,
+        "veteran_rationale_vi": "[Supertrend_ATR_Bot] Bám xu hướng Supertrend ATR(10, mult=2.8) (Intraday 1R/2R/3R, ATR=3.0%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Supertrend_ATR_Bot",
+        "tp3_price": 272800.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "DGC",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 33700.0,
+        "entry_high": 34350.0,
+        "tp1_price": 36200.0,
+        "tp2_price": 37650.0,
+        "trailing_stop_pct": 0.0459,
+        "stop_loss_price": 32250.0,
+        "risk_reward_ratio": 1.63,
+        "position_size_shares": 2000,
+        "confidence_pct": 64.5,
+        "veteran_rationale_vi": "[Supertrend_ATR_Bot] Bám xu hướng Supertrend ATR(10, mult=2.8) (Intraday 1R/2R/3R, ATR=3.1%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Supertrend_ATR_Bot",
+        "tp3_price": 37650.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "FPT",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 46900.0,
+        "entry_high": 48050.0,
+        "tp1_price": 51100.0,
+        "tp2_price": 53600.0,
+        "trailing_stop_pct": 0.0552,
+        "stop_loss_price": 44550.0,
+        "risk_reward_ratio": 1.67,
+        "position_size_shares": 1400,
+        "confidence_pct": 57.8,
+        "veteran_rationale_vi": "[Supertrend_ATR_Bot] Bám xu hướng Supertrend ATR(10, mult=2.8) (Intraday 1R/2R/3R, ATR=3.7%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Supertrend_ATR_Bot",
+        "tp3_price": 53600.0,
+        "execution_style": "SWING_T25"
+      }
+    ],
     "Turtle_Donchian_Bot": [],
-    "Bollinger_Reversion_Bot": [],
-    "VSA_SmartMoney_Bot": [],
-    "Grid_DCA_Bot": [],
-    "SixAgent_PricePred_VN_Bot": []
+    "Bollinger_Reversion_Bot": [
+      {
+        "symbol": "VRE",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 22600.0,
+        "entry_high": 23000.0,
+        "tp1_price": 24000.0,
+        "tp2_price": 24850.0,
+        "trailing_stop_pct": 0.0371,
+        "stop_loss_price": 21850.0,
+        "risk_reward_ratio": 1.71,
+        "position_size_shares": 900,
+        "confidence_pct": 71.2,
+        "veteran_rationale_vi": "[Bollinger_Reversion_Bot] Bắt hồi kỹ thuật khi giá chạm vùng quá bán dưới Bollinger Band (20, 2) (Intraday 1R/2R/3R, ATR=2.5%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Bollinger_Reversion_Bot",
+        "tp3_price": 24850.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "POW",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 12550.0,
+        "entry_high": 12700.0,
+        "tp1_price": 13250.0,
+        "tp2_price": 13700.0,
+        "trailing_stop_pct": 0.035,
+        "stop_loss_price": 12150.0,
+        "risk_reward_ratio": 1.79,
+        "position_size_shares": 1600,
+        "confidence_pct": 70.7,
+        "veteran_rationale_vi": "[Bollinger_Reversion_Bot] Bắt hồi kỹ thuật khi giá chạm vùng quá bán dưới Bollinger Band (20, 2) (Intraday 1R/2R/3R, ATR=2.3%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Bollinger_Reversion_Bot",
+        "tp3_price": 13700.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "VIB",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 12700.0,
+        "entry_high": 12850.0,
+        "tp1_price": 13300.0,
+        "tp2_price": 13750.0,
+        "trailing_stop_pct": 0.035,
+        "stop_loss_price": 12450.0,
+        "risk_reward_ratio": 2.31,
+        "position_size_shares": 1600,
+        "confidence_pct": 70.7,
+        "veteran_rationale_vi": "[Bollinger_Reversion_Bot] Bắt hồi kỹ thuật khi giá chạm vùng quá bán dưới Bollinger Band (20, 2) (Intraday 1R/2R/3R, ATR=1.6%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Bollinger_Reversion_Bot",
+        "tp3_price": 13750.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "SSI",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 18000.0,
+        "entry_high": 18250.0,
+        "tp1_price": 18950.0,
+        "tp2_price": 19600.0,
+        "trailing_stop_pct": 0.035,
+        "stop_loss_price": 17450.0,
+        "risk_reward_ratio": 1.7,
+        "position_size_shares": 1100,
+        "confidence_pct": 70.6,
+        "veteran_rationale_vi": "[Bollinger_Reversion_Bot] Bắt hồi kỹ thuật khi giá chạm vùng quá bán dưới Bollinger Band (20, 2) (Intraday 1R/2R/3R, ATR=2.2%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Bollinger_Reversion_Bot",
+        "tp3_price": 19600.0,
+        "execution_style": "SWING_T25"
+      }
+    ],
+    "VSA_SmartMoney_Bot": [
+      {
+        "symbol": "DGC",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 33700.0,
+        "entry_high": 34350.0,
+        "tp1_price": 36200.0,
+        "tp2_price": 37650.0,
+        "trailing_stop_pct": 0.0459,
+        "stop_loss_price": 32250.0,
+        "risk_reward_ratio": 1.63,
+        "position_size_shares": 2600,
+        "confidence_pct": 68.0,
+        "veteran_rationale_vi": "[VSA_SmartMoney_Bot] Phân tích VSA Wyckoff: Stopping Volume / No Supply thanh khoản cạn (Intraday 1R/2R/3R, ATR=3.1%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "VSA_SmartMoney_Bot",
+        "tp3_price": 37650.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "TCB",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 20800.0,
+        "entry_high": 21150.0,
+        "tp1_price": 22100.0,
+        "tp2_price": 22850.0,
+        "trailing_stop_pct": 0.0387,
+        "stop_loss_price": 20050.0,
+        "risk_reward_ratio": 1.62,
+        "position_size_shares": 4300,
+        "confidence_pct": 64.9,
+        "veteran_rationale_vi": "[VSA_SmartMoney_Bot] Phân tích VSA Wyckoff: Stopping Volume / No Supply thanh khoản cạn (Intraday 1R/2R/3R, ATR=2.6%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "VSA_SmartMoney_Bot",
+        "tp3_price": 22850.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "SAB",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 43600.0,
+        "entry_high": 44100.0,
+        "tp1_price": 45650.0,
+        "tp2_price": 47250.0,
+        "trailing_stop_pct": 0.035,
+        "stop_loss_price": 42550.0,
+        "risk_reward_ratio": 2.0,
+        "position_size_shares": 2000,
+        "confidence_pct": 61.9,
+        "veteran_rationale_vi": "[VSA_SmartMoney_Bot] Phân tích VSA Wyckoff: Stopping Volume / No Supply thanh khoản cạn (Intraday 1R/2R/3R, ATR=1.7%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "VSA_SmartMoney_Bot",
+        "tp3_price": 47250.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "VNM",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 54100.0,
+        "entry_high": 54700.0,
+        "tp1_price": 56600.0,
+        "tp2_price": 58600.0,
+        "trailing_stop_pct": 0.035,
+        "stop_loss_price": 52800.0,
+        "risk_reward_ratio": 2.0,
+        "position_size_shares": 1600,
+        "confidence_pct": 59.4,
+        "veteran_rationale_vi": "[VSA_SmartMoney_Bot] Phân tích VSA Wyckoff: Stopping Volume / No Supply thanh khoản cạn (Intraday 1R/2R/3R, ATR=1.8%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "VSA_SmartMoney_Bot",
+        "tp3_price": 58600.0,
+        "execution_style": "SWING_T25"
+      }
+    ],
+    "Grid_DCA_Bot": [
+      {
+        "symbol": "KDH",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 12950.0,
+        "entry_high": 13250.0,
+        "tp1_price": 14100.0,
+        "tp2_price": 14800.0,
+        "trailing_stop_pct": 0.0551,
+        "stop_loss_price": 12300.0,
+        "risk_reward_ratio": 1.69,
+        "position_size_shares": 1300,
+        "confidence_pct": 71.0,
+        "veteran_rationale_vi": "[Grid_DCA_Bot] Rải lưới mua trung bình giá khi cổ phiếu chiết khấu -5% đến -18% từ đỉnh 20p (Intraday 1R/2R/3R, ATR=3.7%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Grid_DCA_Bot",
+        "tp3_price": 14800.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "NLG",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 19650.0,
+        "entry_high": 20050.0,
+        "tp1_price": 21250.0,
+        "tp2_price": 22200.0,
+        "trailing_stop_pct": 0.0511,
+        "stop_loss_price": 18700.0,
+        "risk_reward_ratio": 1.63,
+        "position_size_shares": 800,
+        "confidence_pct": 70.9,
+        "veteran_rationale_vi": "[Grid_DCA_Bot] Rải lưới mua trung bình giá khi cổ phiếu chiết khấu -5% đến -18% từ đỉnh 20p (Intraday 1R/2R/3R, ATR=3.4%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Grid_DCA_Bot",
+        "tp3_price": 22200.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "PNJ",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 11700.0,
+        "entry_high": 12100.0,
+        "tp1_price": 13100.0,
+        "tp2_price": 13900.0,
+        "trailing_stop_pct": 0.072,
+        "stop_loss_price": 10950.0,
+        "risk_reward_ratio": 1.68,
+        "position_size_shares": 1400,
+        "confidence_pct": 70.8,
+        "veteran_rationale_vi": "[Grid_DCA_Bot] Rải lưới mua trung bình giá khi cổ phiếu chiết khấu -5% đến -18% từ đỉnh 20p (Intraday 1R/2R/3R, ATR=4.8%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Grid_DCA_Bot",
+        "tp3_price": 13900.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "VHM",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 54100.0,
+        "entry_high": 55400.0,
+        "tp1_price": 58900.0,
+        "tp2_price": 61800.0,
+        "trailing_stop_pct": 0.0551,
+        "stop_loss_price": 51400.0,
+        "risk_reward_ratio": 1.67,
+        "position_size_shares": 300,
+        "confidence_pct": 68.8,
+        "veteran_rationale_vi": "[Grid_DCA_Bot] Rải lưới mua trung bình giá khi cổ phiếu chiết khấu -5% đến -18% từ đỉnh 20p (Intraday 1R/2R/3R, ATR=3.7%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "Grid_DCA_Bot",
+        "tp3_price": 61800.0,
+        "execution_style": "SWING_T25"
+      }
+    ],
+    "SixAgent_PricePred_VN_Bot": [
+      {
+        "symbol": "DGC",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 33700.0,
+        "entry_high": 34350.0,
+        "tp1_price": 36200.0,
+        "tp2_price": 37650.0,
+        "trailing_stop_pct": 0.0459,
+        "stop_loss_price": 32250.0,
+        "risk_reward_ratio": 1.63,
+        "position_size_shares": 1700,
+        "confidence_pct": 63.7,
+        "veteran_rationale_vi": "[SixAgent_PricePred_VN_Bot] Biểu quyết 6 Tác tử dự báo hướng giá (Minh & Huu 2026 IEEE Access) (Intraday 1R/2R/3R, ATR=3.1%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "SixAgent_PricePred_VN_Bot",
+        "tp3_price": 37650.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "FPT",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 46900.0,
+        "entry_high": 48050.0,
+        "tp1_price": 51100.0,
+        "tp2_price": 53600.0,
+        "trailing_stop_pct": 0.0552,
+        "stop_loss_price": 44550.0,
+        "risk_reward_ratio": 1.67,
+        "position_size_shares": 1200,
+        "confidence_pct": 63.7,
+        "veteran_rationale_vi": "[SixAgent_PricePred_VN_Bot] Biểu quyết 6 Tác tử dự báo hướng giá (Minh & Huu 2026 IEEE Access) (Intraday 1R/2R/3R, ATR=3.7%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "SixAgent_PricePred_VN_Bot",
+        "tp3_price": 53600.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "GVR",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 28550.0,
+        "entry_high": 29100.0,
+        "tp1_price": 30600.0,
+        "tp2_price": 31800.0,
+        "trailing_stop_pct": 0.044,
+        "stop_loss_price": 27400.0,
+        "risk_reward_ratio": 1.67,
+        "position_size_shares": 2100,
+        "confidence_pct": 63.7,
+        "veteran_rationale_vi": "[SixAgent_PricePred_VN_Bot] Biểu quyết 6 Tác tử dự báo hướng giá (Minh & Huu 2026 IEEE Access) (Intraday 1R/2R/3R, ATR=2.9%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "SixAgent_PricePred_VN_Bot",
+        "tp3_price": 31800.0,
+        "execution_style": "SWING_T25"
+      },
+      {
+        "symbol": "VIC",
+        "signal_date": "2026-12-11",
+        "action": "BUY_BRACKET",
+        "entry_low": 244500.0,
+        "entry_high": 249400.0,
+        "tp1_price": 262400.0,
+        "tp2_price": 272800.0,
+        "trailing_stop_pct": 0.045,
+        "stop_loss_price": 234500.0,
+        "risk_reward_ratio": 1.66,
+        "position_size_shares": 200,
+        "confidence_pct": 63.7,
+        "veteran_rationale_vi": "[SixAgent_PricePred_VN_Bot] Biểu quyết 6 Tác tử dự báo hướng giá (Minh & Huu 2026 IEEE Access) (Intraday 1R/2R/3R, ATR=3.0%).",
+        "t25_lock_note": "Khóa T+2.5 (mua phiên T, chiều T+2 hàng về, bán chủ động từ T+3 EOD)",
+        "bot_name": "SixAgent_PricePred_VN_Bot",
+        "tp3_price": 272800.0,
+        "execution_style": "SWING_T25"
+      }
+    ]
   }
 }
