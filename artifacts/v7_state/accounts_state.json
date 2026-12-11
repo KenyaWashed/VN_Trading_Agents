@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-09T23:31:05.921713+00:00",
-  "last_processed_date": "2026-12-09",
+  "updated_at_utc": "2026-12-11T01:39:02.227732+00:00",
+  "last_processed_date": "2026-12-10",
   "active_genome": {
     "genome_id": "v7_hyb_diff_mla_sphere_gdca",
     "layers": [
@@ -1988,15 +1988,16 @@
         1708597298.0,
         1708792298.0,
         1714667298.0,
-        1705552298.0
+        1705552298.0,
+        1709062298.0
       ],
       "summary": {
         "bot_name": "MAVE-Q_v7",
-        "nav_vnd": 1705552298.0,
-        "total_return_pct": 70.56,
-        "ann_net_return": 0.0717,
-        "net_sharpe": 0.855,
-        "calmar_ratio": 0.347,
+        "nav_vnd": 1709062298.0,
+        "total_return_pct": 70.91,
+        "ann_net_return": 0.072,
+        "net_sharpe": 0.858,
+        "calmar_ratio": 0.348,
         "max_drawdown": -0.2066,
         "win_rate": 0.8212,
         "position_win_rate": 0.5811,
@@ -2121,14 +2122,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 1610571832.0,
-          "cash_vnd": 1000677971.0,
-          "equity_vnd": 609893861.0,
-          "drawdown": -0.03389,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 1610186691.0,
@@ -5319,6 +5312,14 @@
           "cash_vnd": 1009487298.0,
           "equity_vnd": 696065000.0,
           "drawdown": -0.09382,
+          "open_positions": 3
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 1709062298.0,
+          "cash_vnd": 1009487298.0,
+          "equity_vnd": 699575000.0,
+          "drawdown": -0.09196,
           "open_positions": 3
         }
       ],
@@ -9686,14 +9687,15 @@
         317505968.0,
         313725968.0,
         314940968.0,
-        314805968.0
+        314805968.0,
+        315345968.0
       ],
       "summary": {
         "bot_name": "ChoBot_Style_Swing_Bot",
-        "nav_vnd": 314805968.0,
-        "total_return_pct": -68.52,
-        "ann_net_return": -0.1393,
-        "net_sharpe": -0.736,
+        "nav_vnd": 315345968.0,
+        "total_return_pct": -68.47,
+        "ann_net_return": -0.139,
+        "net_sharpe": -0.735,
         "calmar_ratio": -0.191,
         "max_drawdown": -0.7286,
         "win_rate": 0.5564,
@@ -9795,14 +9797,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 500961673.0,
-          "cash_vnd": 12296328.0,
-          "equity_vnd": 488665345.0,
-          "drawdown": -0.56661,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 517286670.0,
@@ -12993,6 +12987,14 @@
           "cash_vnd": 154155968.0,
           "equity_vnd": 160650000.0,
           "drawdown": -0.72765,
+          "open_positions": 2
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 315345968.0,
+          "cash_vnd": 154155968.0,
+          "equity_vnd": 161190000.0,
+          "drawdown": -0.72719,
           "open_positions": 2
         }
       ],
@@ -17360,15 +17362,16 @@
         160758534.0,
         155448534.0,
         156813534.0,
-        154773534.0
+        154773534.0,
+        157428534.0
       ],
       "summary": {
         "bot_name": "Freqtrade_MACD_RSI_Bot",
-        "nav_vnd": 154773534.0,
-        "total_return_pct": -84.52,
-        "ann_net_return": -0.215,
-        "net_sharpe": -0.996,
-        "calmar_ratio": -0.246,
+        "nav_vnd": 157428534.0,
+        "total_return_pct": -84.26,
+        "ann_net_return": -0.2132,
+        "net_sharpe": -0.985,
+        "calmar_ratio": -0.243,
         "max_drawdown": -0.8759,
         "win_rate": 0.5614,
         "position_win_rate": 0.4347,
@@ -17517,14 +17520,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 345062120.0,
-          "cash_vnd": 47961786.0,
-          "equity_vnd": 297100334.0,
-          "drawdown": -0.72323,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 344794230.0,
@@ -20715,6 +20710,14 @@
           "cash_vnd": 2883534.0,
           "equity_vnd": 151890000.0,
           "drawdown": -0.87586,
+          "open_positions": 4
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 157428534.0,
+          "cash_vnd": 2883534.0,
+          "equity_vnd": 154545000.0,
+          "drawdown": -0.87373,
           "open_positions": 4
         }
       ],
@@ -25082,14 +25085,15 @@
         368556930.0,
         362761899.0,
         363216899.0,
-        363496899.0
+        363496899.0,
+        364231899.0
       ],
       "summary": {
         "bot_name": "VN_Ichimoku_Breakout_Bot",
-        "nav_vnd": 363496899.0,
-        "total_return_pct": -63.65,
-        "ann_net_return": -0.1231,
-        "net_sharpe": -0.446,
+        "nav_vnd": 364231899.0,
+        "total_return_pct": -63.58,
+        "ann_net_return": -0.1228,
+        "net_sharpe": -0.445,
         "calmar_ratio": -0.15,
         "max_drawdown": -0.8201,
         "win_rate": 0.5853,
@@ -25191,14 +25195,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 741789224.0,
-          "cash_vnd": 114571134.0,
-          "equity_vnd": 627218090.0,
-          "drawdown": -0.63206,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 739212207.0,
@@ -28389,6 +28385,14 @@
           "cash_vnd": 178276899.0,
           "equity_vnd": 185220000.0,
           "drawdown": -0.8197,
+          "open_positions": 2
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 364231899.0,
+          "cash_vnd": 178276899.0,
+          "equity_vnd": 185955000.0,
+          "drawdown": -0.81934,
           "open_positions": 2
         }
       ],
@@ -32756,14 +32760,15 @@
         285730573.0,
         281055561.0,
         281375561.0,
-        282865561.0
+        282865561.0,
+        281555561.0
       ],
       "summary": {
         "bot_name": "Supertrend_ATR_Bot",
-        "nav_vnd": 282865561.0,
-        "total_return_pct": -71.71,
-        "ann_net_return": -0.1511,
-        "net_sharpe": -0.622,
+        "nav_vnd": 281555561.0,
+        "total_return_pct": -71.84,
+        "ann_net_return": -0.1516,
+        "net_sharpe": -0.625,
         "calmar_ratio": -0.187,
         "max_drawdown": -0.8104,
         "win_rate": 0.5554,
@@ -32889,14 +32894,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 447498749.0,
-          "cash_vnd": 55539233.0,
-          "equity_vnd": 391959516.0,
-          "drawdown": -0.69808,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 452485395.0,
@@ -36087,6 +36084,14 @@
           "cash_vnd": 75325561.0,
           "equity_vnd": 207540000.0,
           "drawdown": -0.80916,
+          "open_positions": 3
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 281555561.0,
+          "cash_vnd": 75325561.0,
+          "equity_vnd": 206230000.0,
+          "drawdown": -0.81004,
           "open_positions": 3
         }
       ],
@@ -40454,13 +40459,14 @@
         432081609.0,
         432081609.0,
         432081609.0,
+        432081609.0,
         432081609.0
       ],
       "summary": {
         "bot_name": "Turtle_Donchian_Bot",
         "nav_vnd": 432081609.0,
         "total_return_pct": -56.79,
-        "ann_net_return": -0.1032,
+        "ann_net_return": -0.1031,
         "net_sharpe": -0.551,
         "calmar_ratio": -0.153,
         "max_drawdown": -0.6733,
@@ -40514,14 +40520,6 @@
       },
       "positions": {},
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 629619656.0,
-          "cash_vnd": 246547431.0,
-          "equity_vnd": 383072225.0,
-          "drawdown": -0.52395,
-          "open_positions": 3
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 632502222.0,
@@ -43708,6 +43706,14 @@
         },
         {
           "date": "2026-12-09",
+          "nav_vnd": 432081609.0,
+          "cash_vnd": 432081609.0,
+          "equity_vnd": 0.0,
+          "drawdown": -0.67331,
+          "open_positions": 0
+        },
+        {
+          "date": "2026-12-10",
           "nav_vnd": 432081609.0,
           "cash_vnd": 432081609.0,
           "equity_vnd": 0.0,
@@ -48079,14 +48085,15 @@
         86831806.0,
         85567425.0,
         85737425.0,
-        84967425.0
+        84967425.0,
+        84787425.0
       ],
       "summary": {
         "bot_name": "Bollinger_Reversion_Bot",
-        "nav_vnd": 84967425.0,
-        "total_return_pct": -91.5,
-        "ann_net_return": -0.2738,
-        "net_sharpe": -1.297,
+        "nav_vnd": 84787425.0,
+        "total_return_pct": -91.52,
+        "ann_net_return": -0.2739,
+        "net_sharpe": -1.298,
         "calmar_ratio": -0.298,
         "max_drawdown": -0.9186,
         "win_rate": 0.5165,
@@ -48236,14 +48243,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 149222568.0,
-          "cash_vnd": 10397674.0,
-          "equity_vnd": 138824894.0,
-          "drawdown": -0.8552,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 150362434.0,
@@ -51434,6 +51433,14 @@
           "cash_vnd": 2177425.0,
           "equity_vnd": 82790000.0,
           "drawdown": -0.91755,
+          "open_positions": 4
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 84787425.0,
+          "cash_vnd": 2177425.0,
+          "equity_vnd": 82610000.0,
+          "drawdown": -0.91772,
           "open_positions": 4
         }
       ],
@@ -55801,15 +55808,16 @@
         373211608.0,
         369304510.0,
         370094510.0,
-        368304510.0
+        368304510.0,
+        371304510.0
       ],
       "summary": {
         "bot_name": "VSA_SmartMoney_Bot",
-        "nav_vnd": 368304510.0,
-        "total_return_pct": -63.17,
-        "ann_net_return": -0.1216,
-        "net_sharpe": -0.612,
-        "calmar_ratio": -0.177,
+        "nav_vnd": 371304510.0,
+        "total_return_pct": -62.87,
+        "ann_net_return": -0.1206,
+        "net_sharpe": -0.606,
+        "calmar_ratio": -0.176,
         "max_drawdown": -0.6858,
         "win_rate": 0.581,
         "position_win_rate": 0.4645,
@@ -55934,14 +55942,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 376796090.0,
-          "cash_vnd": 108087162.0,
-          "equity_vnd": 268708928.0,
-          "drawdown": -0.65447,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 378307926.0,
@@ -59132,6 +59132,14 @@
           "cash_vnd": 96054510.0,
           "equity_vnd": 272250000.0,
           "drawdown": -0.66226,
+          "open_positions": 3
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 371304510.0,
+          "cash_vnd": 96054510.0,
+          "equity_vnd": 275250000.0,
+          "drawdown": -0.65951,
           "open_positions": 3
         }
       ],
@@ -63499,14 +63507,15 @@
         72634394.0,
         71542901.0,
         71662901.0,
-        70252901.0
+        70252901.0,
+        70322901.0
       ],
       "summary": {
         "bot_name": "Grid_DCA_Bot",
-        "nav_vnd": 70252901.0,
+        "nav_vnd": 70322901.0,
         "total_return_pct": -92.97,
-        "ann_net_return": -0.2915,
-        "net_sharpe": -1.2,
+        "ann_net_return": -0.2913,
+        "net_sharpe": -1.199,
         "calmar_ratio": -0.312,
         "max_drawdown": -0.9339,
         "win_rate": 0.5448,
@@ -63656,14 +63665,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 159317028.0,
-          "cash_vnd": 52133476.0,
-          "equity_vnd": 107183552.0,
-          "drawdown": -0.84779,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 159045482.0,
@@ -66854,6 +66855,14 @@
           "cash_vnd": 3412901.0,
           "equity_vnd": 66840000.0,
           "drawdown": -0.93288,
+          "open_positions": 4
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 70322901.0,
+          "cash_vnd": 3412901.0,
+          "equity_vnd": 66910000.0,
+          "drawdown": -0.93281,
           "open_positions": 4
         }
       ],
@@ -71221,15 +71230,16 @@
         252465716.0,
         243405516.0,
         246945516.0,
-        249025516.0
+        249025516.0,
+        249185516.0
       ],
       "summary": {
         "bot_name": "SixAgent_PricePred_VN_Bot",
-        "nav_vnd": 249025516.0,
-        "total_return_pct": -75.1,
-        "ann_net_return": -0.1651,
-        "net_sharpe": -0.757,
-        "calmar_ratio": -0.207,
+        "nav_vnd": 249185516.0,
+        "total_return_pct": -75.08,
+        "ann_net_return": -0.1649,
+        "net_sharpe": -0.756,
+        "calmar_ratio": -0.206,
         "max_drawdown": -0.799,
         "win_rate": 0.5819,
         "position_win_rate": 0.4611,
@@ -71378,14 +71388,6 @@
         }
       },
       "equity_curve": [
-        {
-          "date": "2025-05-23",
-          "nav_vnd": 264470481.0,
-          "cash_vnd": 37938869.0,
-          "equity_vnd": 226531612.0,
-          "drawdown": -0.78156,
-          "open_positions": 4
-        },
         {
           "date": "2025-05-26",
           "nav_vnd": 266168343.0,
@@ -74576,6 +74578,14 @@
           "cash_vnd": 1095516.0,
           "equity_vnd": 247930000.0,
           "drawdown": -0.79432,
+          "open_positions": 4
+        },
+        {
+          "date": "2026-12-10",
+          "nav_vnd": 249185516.0,
+          "cash_vnd": 1095516.0,
+          "equity_vnd": 248090000.0,
+          "drawdown": -0.79419,
           "open_positions": 4
         }
       ],
