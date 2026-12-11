@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-12-11T01:39:04.036949+00:00",
+  "fetched_at_utc": "2026-12-11T09:06:26.644228+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": -0.0869,
   "vietnam_macro_sentiment": -0.056,
-  "safe_haven_demand": 0.0817,
+  "safe_haven_demand": 0.0683,
   "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
@@ -31,11 +31,11 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Your Gold ETF Has a Tax Surprise Most Retirees Don’t See Coming",
-      "published": "Thu, 10 Dec 2026 20:26:00 +0000",
-      "link": "https://247wallst.com/personal-finance/2026/12/10/your-gold-etf-has-a-tax-surprise-most-retirees-dont-see-coming/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.4,
+      "title": "Morgan Stanley’s Mike Wilson Says New ‘Cyclical Bull’ Began in November, Sees S&P 500 Hitting 8,700 as Early as June 2027",
+      "published": "Fri, 11 Dec 2026 04:30:05 +0000",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-mike-wilson-says-043005391.html?.tsrc=rss",
+      "sentiment_score": 0.5005,
+      "safe_haven_bias": 0.0,
       "rumor_discounted": false
     },
     {
@@ -71,9 +71,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Analyst sees Bitcoin crashing to $27K",
-      "published": "Fri, 11 Dec 2026 00:45:00 +0000",
-      "link": "https://www.thestreet.com/crypto/markets/analyst-sees-bitcoin-crashing-to-27k?.tsrc=rss",
+      "title": "Cramer's Margin Warning Extends to Bitcoin as Leverage Meets a Hiking Fed",
+      "published": "Fri, 11 Dec 2026 06:00:00 +0000",
+      "link": "https://beincrypto.com/cramer-margin-warning-bitcoin-leverage/?.tsrc=rss",
       "sentiment_score": -0.5598,
       "safe_haven_bias": 0.25,
       "rumor_discounted": false
@@ -81,19 +81,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Riot Platforms Stock Has The Bull Case Changed After Activist Pressure?",
-      "published": "Fri, 11 Dec 2026 00:17:36 +0000",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/riot-platforms-stock-bull-case-001736072.html?.tsrc=rss",
-      "sentiment_score": 0.5005,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "'Rich Dad Poor Dad' author recommends crypto after selling entire portfolio",
-      "published": "Thu, 10 Dec 2026 23:02:00 +0000",
-      "link": "https://www.thestreet.com/crypto/markets/rich-dad-poor-dad-author-recommends-crypto-after-selling-entire-portfolio?.tsrc=rss",
+      "title": "\"Rich Dad Poor Dad\" Author Robert Kiyosaki Just Sold All His Bitcoin. Here's Why That's a Misguided Move.",
+      "published": "Fri, 11 Dec 2026 04:39:29 +0000",
+      "link": "https://www.fool.com/investing/2026/12/10/rich-dad-poor-dad-author-robert-kiyosaki-just-sold-all-his-bitcoin-here-s-why-that-s-a-misguided-move/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -101,9 +91,19 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Crypto Market Today, Dec. 10: Bitcoin Falls Back Below $50,000 as Sticky Inflation and Quantum Computing Fears Rattle Crypto",
-      "published": "Thu, 10 Dec 2026 22:48:38 +0000",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/10/crypto-market-today-dec-10-bitcoin-falls-back-below-usd50-000-as-sticky-inflation-and-quantum-computing-fears-rattle-crypto/?.tsrc=rss",
+      "title": "Strive Inc. (ASST) Investors Head for the Exits. What’s Happening?",
+      "published": "Fri, 11 Dec 2026 03:13:51 +0000",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/strive-inc-asst-investors-head-031351426.html?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Bitcoin dips below $47k, but set for first positive week in 10",
+      "published": "Fri, 11 Dec 2026 02:44:52 +0000",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-dips-below-47k-set-024452951.html?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -111,9 +111,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - State Street SPDR S&P 500 ETF Trust (ARCA:SPY) - Benzinga",
-      "published": "Thu, 10 Dec 2026 06:17:45 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMHg3SzJ4S1pKY1dkYURKaUxZR1d2MXM0NFVBdjdxN2F3MjB2ZGVfY1JZXzdYckJfRThvVFR5Q3ZEM1RrdXZ6elZwM2NPLUJGb0FEbkZ0R2ZqWXpQTkJ6QXBrU2duT1ZYSW1CdXZvMDFpVVppV2hEZWh3UzU0bmNlTWpTTy1pS1NEMDVIU19KS2VEZ1FsdVhGWjUtTWJLbURhN1FfN0Q2M21Ldw?oc=5",
+      "title": "The S&P 500 Fell 2.9% The Day After A Fed Hike. Here’s What Followed The Last 22 Drops Like It - Trefis",
+      "published": "Fri, 11 Dec 2026 07:50:28 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaklON0VKOHdIQl9JQzVZRFlzNkJEXzk3MmYyU182Qnh1ZFUyYVI0U2VaUzRqYUNzSXp0NU51dWhWYkR2RHpMOVU1QkJ0MnRaWVVsdDJabjZqV2lrYnJhMzNaOTZHZnNIM1FUNFFUanpWaGZLT1l5aU1jWWpEZzg0WUFSM3JMdHptdzVIS0JLa3ZSNHJfRXdFNXZVZENkLTFZLXJlamNEaHExOGkydmdoTERfVUhZbE90RWljWWtlSUxMUHM1QmljbFprWFh2VWVfNVhQVFNNWTl1MDRrd3NtWnF1QQ?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -121,21 +121,11 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500 Today: NVIDIA-Backed Data Center Delay Rattles Markets - 24/7 Wall St.",
-      "published": "Thu, 10 Dec 2026 13:20:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUGpqM0gtUG96a2t5emZQSVNkV0xEQ0I5SjJkbHlYMURBUFBYcHNtVFhXQnIyVEJualVxTF9rZUluRmhJZnM3aHpsTlpmS3RkTVlaMmo5WmhlN1RaRlJYUjNkc2RBUHZTRUxBa0d3ZjUtX3NOMGZxeTI0c2VPdUhHZGNCUHRMbGlIck9KOWk3RmcyZ0E4T1pRcmE5S1I4SWNJMUthcU9kdw?oc=5",
+      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - Benzinga",
+      "published": "Wed, 09 Dec 2026 05:58:20 GMT",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUnBnd1Q4ZmRiNkJpeXFtVDlibng1V2lLV0NTVE1qYV9fNk10WnpYR0NFT0Zja3R1QmRGczdfZTZhVUdfbjFERjhYei02RmVsdjMzVlJPcE85d1dmUHc1R19TOEczMUVGUTV4T1gwdGJ3VkxRLTVWdDNCOWZNMHdNYXRMZ0F4b1ZNcFBGTy16UXpsdDZTV0hCVlFPLWgyVHk1RndHb1FFc0dmVjU4eHFWNU5ZRnJfVlE?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "S&P 500 Braces for Fed Rate Hike: Can the Index Hold 7,200 Under Chair Warsh? - Trefis",
-      "published": "Mon, 07 Dec 2026 11:42:38 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSlJKOFJJc0gzWVdoZ0tFSThZVERNektvSUFwMHV1VERLeDRlRjZ4QnZ3aGlFU01qbWxBVEVaSktLYW45Z3RVVGZ0c25DZ19kTW5nbUhHY0FuUTQ0azEtSm9FVEhoSXNGLURkVFBNRkZOSXZHWkxWT05wRnNjS19XMGRadDRCVllqRTREU0ZtS3VhSE9ReFFaWUxjWUtvalZiZ215OU9TRDhxdw?oc=5",
-      "sentiment_score": -0.5598,
-      "safe_haven_bias": 0.25,
       "rumor_discounted": false
     },
     {
@@ -151,6 +141,26 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
+      "title": "S&P 500 Today: What Investors Need to Know as Stock Market Awaits NVIDIA Filing - 24/7 Wall St.",
+      "published": "Wed, 09 Dec 2026 15:16:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSGRScGdiQjRFME5FUXVSVG1UelBxWTlSRmJDT0stSEZiZXMwWDNlWWF4VGs1YzA1M3FRUjlRTHM5Zy1sRU1kWUYtRlRVekxUMkdMX0s4V2VreHFZZUc0X0FlclBzMmJ0Qmlzb0E4UXZGUjl0eXNSZnJFUFk0ODl4anRiUTY1MXdVYlFxN2YzRnp2NWlIc0p6ZU94N21BaW8xVThLSk5qVm13ck1CU2RsQTczRHM4ZUVZVXYwTkN3?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "Could SPDR S&P 500 ETF Trust (NYSEARCA:SPY) Keep Its 5.5% 2026 Lead Through Wednesday's Fed Call? - Kalkine",
+      "published": "Wed, 09 Dec 2026 12:20:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWktjYk1vUFZwOVFfTWt5TzVvYmNaSkp6bTNIV1A0QzBqd242cV9lWnN1ZzJqNFFDODBKM1RuVnRFSW1Xem41MHJfRzI4MGFjZUVUOHJpQWFwMzg2M0hTX3U4WHRVQlFFNTk0RnVnd2dfOUk4aUIyT2h0d2ZwQWRoRzY5Mk00WndXaVJPNDkyWmQ0c1ZtTlp6NWtQdjBaUjJrTnBKRFBnOXpySHE4dTZCUXVKaXdOWk1PY09nTjVmQm1DWFpQd1pSWndaRFQ1ZXhi?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
       "title": "Where Did U.S. Stocks Finish After a Fed Whipsaw, With the S&P 500 Ending Near 7,258 and the Nasdaq Rising 0.16%, and What Does It Signal for SPDR S&P 500 ETF (NYSEARCA:SPY)? - kalkine.ca",
       "published": "Thu, 10 Dec 2026 12:35:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQWEVGcnhHdHM2TnpUVFpEUjczNVBCeW1qT1NFNURpMlo4UDhGSWNhWmtkNEYtS29VOURoWEc2eG9OX2VLSGttRDBJWGRDbGNKaHIzdk42Mk5IbFlZcDAyVmtHUDdlTWxOYkYyNjVYT2JkeXdRMGxCY2FCYkVpaXpFdEFXalFsMDI5Q3ZTakJDZWZhMXBGdUszRnpEVi1RZkFxLVJsckgwbnUwTWtDUU9PXzdHaF9LdG9SMkl0VzBlTzV0UzNaaG9BbFB1aGhELXJPNUZLQkdmUDc3WEphaUk0QmNvcjJfZkJfTmUzblEtNkNaRE5rSDRKSE9fMkRCbWJjQThTbDc4SU40b2dXUEkzUUFTWU1OWFYzemVSVkdKVDJWbEtJ?oc=5",
@@ -161,9 +171,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "After a Whipsaw Fed Session, Did SPDR S&P 500 ETF (NYSEARCA:SPY) Hold Firm as the S&P 500 Ended at 7,258 and the Nasdaq Gained 0.16%? - Kalkine",
-      "published": "Thu, 10 Dec 2026 12:38:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQYW5iSDM3MkZXSWViRm9MNXlSX0ktZjdJYmROMENZYUhlQjI1bnpmWWQ1QU1IbmN4SEQtaXl0OUpxLVJhUUl5VEJjM296aVFnS0l4Yl91eGtaVnpqY29hUkRSV0Ztbll1TV9YNkkyc3Z5M1dZM3ZvT0lwb2JEeTlpYmxNdm9rNGxKQkV6RFo5VkU3b0xya1Ytd0g0RjZodUxiSXhmYm94QUVlLWhTOFZZWTJ1ZUtFQURQUi1ncXQ3b09rSFkwcVh6T0YtRm9ZMk5ZajhvYlNKbUF6VkpLc3lqS0hwRXFWNW5VaDVkeTBnUWF1ZTkxYkZj?oc=5",
+      "title": "Dow, S&P 500 Futures, Nasdaq Futures Slip As Fed Rate Decision, 23-Hour Trading Launch, Nvidia Fallout Set Week’s Agenda: MSTR, GLXY, INOQ, USO In Focus - TradingView",
+      "published": "Mon, 07 Dec 2026 03:52:27 GMT",
+      "link": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQS3BmeEZjRkI4QzBVc3JnQS1yeUh5Y3RLQzcyM1lUSGczelkycU9aYWtqV2hTbURNY2NxZmlpbmlMOWVjUXBPYVpKSjlyTzl1SXVybnpJUF9GeTYwZUxxXzhoQlVzLVdDSjdzMEp1eEdoX0Vib0JuZmdKODJrVF81ZkY5Z2ZuVkozek1OWUpTWDRoQXNZUkVhZkVTT3pSS2hFMkNsRUN2bkplaEg4aTlZSF93SlY5MzZnY1BIWmJHVWU2dnd5OTBVRlRiRlpVRXowbVd5ajUxblNoLWprejU2c3hkT0RCTENaNXUzcnZ3b3IxamNzazd1c3RTZ0dNS1NuMjdUem5WUzJLc2N0aW9OVi03dW55X2pJSnlvRno0RlFIa2hfX0hOYlM1V0tVdw?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -171,21 +181,11 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "S&P 500, Nasdaq, Dow Stage Mild Comeback As Investors Brace For Fed Decision — NVDA, ANT, TSLA, LULU In Focus - TradingView",
-      "published": "Wed, 09 Dec 2026 01:35:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNbWJrN2ZVRWZnYVhRQ3VYcm91bG81Snpuamd3U1kxbVEwRVE3ck14aWVxRG9lQVAyYlZWR2pMTUw0QVp6Xy1sR0ZPVDBFQ185RW51WVloWHYzNkNfVVdqNkl0ZGNTcW5ac2psZTZ2T20zSmkzejFhQTdTelNTYUpkT1ZwckNmWUo1T1FxSHBqNFpQVUtwWlVvck9PeThtaWNUSTNfVzk4ZXlXZHJLQURpeGtMZThIdE8zTHZqcVplSG96dVBxUWJxSFhXejZ4My1kYU1ya3Y2R1dEZGNOdHZzc0IzSXVib3djT21zRmdnZzI5NXdXTXc?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - Benzinga",
-      "published": "Wed, 09 Dec 2026 05:58:20 GMT",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUnBnd1Q4ZmRiNkJpeXFtVDlibng1V2lLV0NTVE1qYV9fNk10WnpYR0NFT0Zja3R1QmRGczdfZTZhVUdfbjFERjhYei02RmVsdjMzVlJPcE85d1dmUHc1R19TOEczMUVGUTV4T1gwdGJ3VkxRLTVWdDNCOWZNMHdNYXRMZ0F4b1ZNcFBGTy16UXpsdDZTV0hCVlFPLWgyVHk1RndHb1FFc0dmVjU4eHFWNU5ZRnJfVlE?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
+      "title": "S&P 500 Braces for Fed Rate Hike: Can the Index Hold 7,200 Under Chair Warsh? - Trefis",
+      "published": "Mon, 07 Dec 2026 11:42:38 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSlJKOFJJc0gzWVdoZ0tFSThZVERNektvSUFwMHV1VERLeDRlRjZ4QnZ3aGlFU01qbWxBVEVaSktLYW45Z3RVVGZ0c25DZ19kTW5nbUhHY0FuUTQ0azEtSm9FVEhoSXNGLURkVFBNRkZOSXZHWkxWT05wRnNjS19XMGRadDRCVllqRTREU0ZtS3VhSE9ReFFaWUxjWUtvalZiZ215OU9TRDhxdw?oc=5",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
       "rumor_discounted": false
     }
   ]

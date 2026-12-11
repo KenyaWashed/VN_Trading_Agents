@@ -1,5 +1,5 @@
 {
-  "fetched_at_utc": "2026-12-11T08:42:08.686500+00:00",
+  "fetched_at_utc": "2026-12-11T09:06:18.353104+00:00",
   "headlines_count": 30,
   "global_msci_spy_sentiment": -0.0869,
   "vietnam_macro_sentiment": -0.056,
@@ -161,9 +161,9 @@
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "Is SPDR S&P 500 ETF Trust (NYSEARCA:SPY) Still Up 5.5% for 2026 Ahead of a Likely Rate Increase? - kalkine.ca",
-      "published": "Wed, 09 Dec 2026 12:21:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYTB6aFdscmhOTnA5Mjd0RHhYUi1IWnpUcVlIbnpZczFZeEQ4bTQ0TWQ3VHVKSDN5WDRxckpHTkxKaXlvaDVXckhnQTZHV0xWM2xfZW9oWHI4ZTAzXzJ0ZWxBRzVkemNSeTNudTJzd0xJZHdJQTVqUmpkUlhiSEdYWEpEY3llM201cTJQbWM5RURkdndiZ3VaWlJNbjBrR2MtWkgtbkwtVy1CYnhfSDZKTXlQRG5LSmpQencxTG5LZDV5YmEtMTZZSy1WZw?oc=5",
+      "title": "Where Did U.S. Stocks Finish After a Fed Whipsaw, With the S&P 500 Ending Near 7,258 and the Nasdaq Rising 0.16%, and What Does It Signal for SPDR S&P 500 ETF (NYSEARCA:SPY)? - kalkine.ca",
+      "published": "Thu, 10 Dec 2026 12:35:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQWEVGcnhHdHM2TnpUVFpEUjczNVBCeW1qT1NFNURpMlo4UDhGSWNhWmtkNEYtS29VOURoWEc2eG9OX2VLSGttRDBJWGRDbGNKaHIzdk42Mk5IbFlZcDAyVmtHUDdlTWxOYkYyNjVYT2JkeXdRMGxCY2FCYkVpaXpFdEFXalFsMDI5Q3ZTakJDZWZhMXBGdUszRnpEVi1RZkFxLVJsckgwbnUwTWtDUU9PXzdHaF9LdG9SMkl0VzBlTzV0UzNaaG9BbFB1aGhELXJPNUZLQkdmUDc3WEphaUk0QmNvcjJfZkJfTmUzblEtNkNaRE5rSDRKSE9fMkRCbWJjQThTbDc4SU40b2dXUEkzUUFTWU1OWFYzemVSVkdKVDJWbEtJ?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
