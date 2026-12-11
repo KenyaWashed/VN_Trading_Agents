@@ -222,6 +222,9 @@ def run_smoke_check() -> None:
         "data/signals_tickets.json",
         "data/weekly_evolution.json",
         "data/v81_multimarket.json",
+        "js/v82_v10_panel.js",
+        "data/v82_production.json",
+        "data/v10_research.json",
     ]
     missing = [f for f in required_files if not (SITE_DIR / f).exists()]
     if missing:
@@ -248,6 +251,9 @@ def run_smoke_check() -> None:
             f"http://127.0.0.1:{port}/VN_Trading_Agents/js/v7_app.js",
             f"http://127.0.0.1:{port}/VN_Trading_Agents/data/meta.json",
             f"http://127.0.0.1:{port}/VN_Trading_Agents/data/signals_tickets.json",
+            f"http://127.0.0.1:{port}/VN_Trading_Agents/js/v82_v10_panel.js",
+            f"http://127.0.0.1:{port}/VN_Trading_Agents/data/v82_production.json",
+            f"http://127.0.0.1:{port}/VN_Trading_Agents/data/v10_research.json",
             f"http://127.0.0.1:{port}/api/status",
         ]
         for u in urls:

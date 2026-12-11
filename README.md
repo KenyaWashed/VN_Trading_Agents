@@ -1,16 +1,15 @@
 <div align="center">
 
-# MAVE-Q v8.1 (`production`) & v9.0 (`main` Research): Multi-Market `MSCI/SPY` News Router, `100,000 VND` Micro-Scalp Autopilot (`Win 92.44%–93.01%`, `MaxDD <= 6.51% << 10%`) & VN30 `v7.3` Arena
+# MAVE-Q v8.2 (`production`) & v10 (`main` Research): Momentum-Rotation Autopilot for `100,000 VND` + Growth–Drawdown Feasibility Certificate
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-00C853?style=for-the-badge)](LICENSE)
-[![Release](https://img.shields.io/badge/Production-v8.1%20Multi--Market%20100k%20VND-0EA5E9?style=for-the-badge)](#quickstart)
-[![Research](https://img.shields.io/badge/Research%20v9.0-Win%2092.44%25--93.01%25%20%7C%20Pos%2084.9%25-10B981?style=for-the-badge)](#verified-empirical-multi-market--vn30-results-20192026)
-[![Fault Tolerance](https://img.shields.io/badge/Fault%20Tolerance-MaxDD%20--5.94%25..--6.51%25%20(%3C%3C10%25)-F59E0B?style=for-the-badge)](#verified-empirical-multi-market--vn30-results-20192026)
-[![CPCV PBO](https://img.shields.io/badge/CPCV%20PBO-0.1333%20(%3C%200.15)-7C3AED?style=for-the-badge)](#whats-inside-mave-q-v81-production--v90-research)
+[![Release](https://img.shields.io/github/v/release/KenyaWashed/VN_Trading_Agents?style=for-the-badge&label=Release)](https://github.com/KenyaWashed/VN_Trading_Agents/releases/latest)
+[![Production](https://img.shields.io/badge/Production-v8.2%20Momentum--Rotation%20100k%20VND-0EA5E9?style=for-the-badge)](#mave-q-v82-production--v10-research-latest)
+[![Research](https://img.shields.io/badge/Research%20v10-Feasibility%20Certificate%20S_req%3D3.92-10B981?style=for-the-badge)](#mave-q-v82-production--v10-research-latest)
 [![Research Topic](https://img.shields.io/badge/Scope-Research%20Topic%20%7C%20Virtual%20Paper%20Trading-DC2626?style=for-the-badge)](#disclaimer--tuyên-bố-pháp-lý--khoa-học)
 
 **Research Topic / Đề tài nghiên cứu & Production Paper-Trading Prototype (Chưa nộp bài báo / Not a Submitted Paper)**: *MAVE-Q (`v0 → v9.0` Research & `v8.1` Production): Cross-Market `MSCI/SPY` Live-News Bandit Router, `100,000 VND` Fractional & Odd-Lot Intraday/Short-Swing Micro-Scalper (`Win > 92%`, `MaxDD <= 10%` CPPI Shield), & VN30 `v7.3` Apex-Conformal Arena*  
-**Author**: **Tran Duy Khang** ([@KenyaWashed](https://github.com/KenyaWashed)) | **Live GitHub Pages**: [`https://kenyawashed.github.io/VN_Trading_Agents/`](https://kenyawashed.github.io/VN_Trading_Agents/) *(aliases: `/v8.1/`, `/v9/`, `/v8/`, `/v7.3/`, `/v7/`)* | **Topic Reports**: [`ARCHITECTURE_EVOLUTION_AND_PROOFS.md`](ARCHITECTURE_EVOLUTION_AND_PROOFS.md) · [`TECHNICAL_REPORT_VI.md`](TECHNICAL_REPORT_VI.md) · [`topic/main.pdf`](topic/main.pdf)
+**Author**: **Tran Duy Khang** ([@KenyaWashed](https://github.com/KenyaWashed)) | **Live GitHub Pages**: [`https://kenyawashed.github.io/VN_Trading_Agents/`](https://kenyawashed.github.io/VN_Trading_Agents/) *(aliases: `/v8.2/`, `/v10/`, `/v8.1/`, `/v9/`, `/v8/`, `/v7.3/`, `/v7/`)* | **Topic Reports**: [`ARCHITECTURE_EVOLUTION_AND_PROOFS.md`](ARCHITECTURE_EVOLUTION_AND_PROOFS.md) · [`TECHNICAL_REPORT_VI.md`](TECHNICAL_REPORT_VI.md) · [`topic/main.pdf`](topic/main.pdf)
 
 </div>
 
@@ -21,7 +20,36 @@ Strictly a **Research Topic & Virtual Paper-Trading Prototype (`100,000 VND → 
 
 ---
 
-## What's Inside `MAVE-Q v8.1` (`production`) & `MAVE-Q v9.0` (`main` Research)
+## MAVE-Q v8.2 (Production) & v10 (Research) — Latest
+
+Research and production are now **separate tracks with different architectures**:
+
+| Track | Package | Goal | Architecture |
+| :--- | :--- | :--- | :--- |
+| **Production v8.2** | `src/vn_rsi/v82_production/` | Best *achievable* benefit on `100,000 VND` | Event-driven account state machine: multi-horizon momentum (top-k sleeve + trend sleeve), Friday rebalance, immediate trend-break exits, risk governor = vol-target × soft drawdown floor × monthly stop × news throttle (news can only **reduce** risk), spot only |
+| **Research v10 (FAGO)** | `src/vn_rsi/research_v10/` | Academic, falsifiable claims | Vectorised 42-config grid, Grossman–Zhou feasibility certificate, re-arming soft GZ floor, Deflated Sharpe, CSCV-PBO, anchored walk-forward |
+
+**Production v8.2 on a `100,000 ₫` paper account** (fees + slippage, next-open fills):
+
+| Preset | 2022–2026 (conservative) | MaxDD | 2020–2026 (incl. 2021 crypto mania) | MaxDD |
+| :--- | :---: | :---: | :---: | :---: |
+| `an_toan` (Safe) | `143,725 ₫` (CAGR 7.6%) | -18.9% | `370,618 ₫` (CAGR 20.8%) | -19.1% |
+| **`can_bang` (Balanced, default)** | **`152,760 ₫`** (CAGR 9.0%) | **-20.6%** | **`456,417 ₫`** (CAGR 24.4%) | **-20.8%** |
+| `manh_tay` (Aggressive, best Sharpe) | `201,405 ₫` (CAGR 15.2%) | -29.4% | `2,003,398 ₫` (CAGR 54.0%) | -31.7% |
+| *v8.1 (previous production)* | – | – | *`141,519 ₫` (2019–2026)* | *-6.5%* |
+
+**Research v10 honest verdict**: `+20%/month` or `10×/year` requires a net Sharpe of `S_req = sqrt(2 ln G / D) ≈ 3.9` at a 30% drawdown budget (Grossman–Zhou bound); the best causal Sharpe measured across 42 pre-registered configs is `1.53`. Walk-forward OOS 2022–2026: CAGR 11.6%, MaxDD -29.2%; CSCV PBO 0.286 (disclosed). Leverage *reduces* Sharpe on this universe (leverage paradox), so "trading harder" = concentration, not margin.
+
+```powershell
+# Production v8.2: refresh bars + live news, update the 3 paper accounts, print today's tickets
+.venv\Scripts\python.exe scripts\run_v82_production.py --all-presets --sync-live
+# Research v10: full grid, feasibility certificate, walk-forward, LaTeX tables & figures
+.venv\Scripts\python.exe experiments\run_v10_research.py
+```
+
+---
+
+## Legacy: `MAVE-Q v8.1` (production until v8.2) & `MAVE-Q v9.0` (Research)
 1. **Research `MAVE-Q v9.0` (`Omni-Chronos-90` — Verified `92.44% – 93.01%` Exit Win Rate & `84.43% – 84.89%` Position Win Rate at `CPCV PBO = 0.1333 < 0.15`)**:
    - Combines resting **Liquidity-Pocket Limit Orders** (`Entry = Close_{t-1} * (1 - 0.27*ATR)` strictly inside confirmed `Close > SMA120` uptrends on `RSI2 <= 20` / `IBS <= 0.24` pullbacks) with a **4-Stage Fractional Micro-Harvest Ladder (`25% × 4`)**: `TP1_INTRADAY (+0.50 ATR)` → `TP2 (+1.02 ATR)` → `TP3 (+1.51 ATR, locking SL at TP1)` → `SWING_MEAN_REV (Close >= SMA5)`.
    - Refutes 5 Popperian adversarial traps (`ctrl_naive_open_chase_tiny_tp` `-33.17%` MaxDD, `ctrl_vn_only_odd_lot_scalp` `-3.11%` loss / `42.42%` WR, `ctrl_unshielded_high_risk_no_cppi` `-55.32%` MaxDD, `ctrl_falling_knife_tight_stop` `72.31%` WR, and `ctrl_overtight_rsi7_starved`).

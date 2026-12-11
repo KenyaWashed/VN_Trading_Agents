@@ -1,0 +1,4 @@
+# Keep generated vector figures / PDFs byte-exact (xref offsets break under CRLF conversion)
+*.pdf binary
+*.png binary
+*.parquet binary

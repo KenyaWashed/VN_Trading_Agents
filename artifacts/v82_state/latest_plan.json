@@ -1,0 +1,109 @@
+{
+  "as_of": "2026-12-10",
+  "preset": {
+    "key": "can_bang",
+    "name_vi": "Cân bằng (mặc định)",
+    "topk": 2,
+    "blend_xs_weight": 0.5,
+    "target_vol": 1.0,
+    "max_gross": 1.0,
+    "dd_budget": 0.25,
+    "min_participation": 0.25,
+    "monthly_stop": 0.15,
+    "max_weight_per_asset": 0.6,
+    "rebalance_band": 0.1,
+    "description_vi": "2 mã động lượng mạnh nhất + rổ xu hướng, không margin, sàn sụt giảm 25%."
+  },
+  "nav_vnd": 97326.0,
+  "governor": {
+    "date": "2026-12-10",
+    "month_to_date": -0.0165,
+    "monthly_stop_active": false,
+    "rebalance_day": false,
+    "trend_break_exits": [],
+    "vol_scale": 1.0,
+    "dd_floor_mult": 0.896,
+    "news_throttle": 1.0,
+    "gross_exposure": 0.896,
+    "rolling_peak_nav": 100685.41,
+    "derisk": false
+  },
+  "target_weights": {
+    "AAPL": 0.1696,
+    "MSCI": 0.3138,
+    "XLV": 0.4131
+  },
+  "current_weights": {
+    "AAPL": 0.1741,
+    "MSCI": 0.3222,
+    "XLV": 0.424
+  },
+  "tickets": [],
+  "warnings": [],
+  "momentum_ranking": [
+    {
+      "symbol": "MSCI",
+      "display_name": "MSCI Inc.",
+      "vote": 1.0,
+      "risk_adj_mom": 0.59,
+      "vol_ann": 0.29,
+      "close_vnd": 16795227.75
+    },
+    {
+      "symbol": "AAPL",
+      "display_name": "Apple Inc.",
+      "vote": 0.2,
+      "risk_adj_mom": 0.18,
+      "vol_ann": 0.23,
+      "close_vnd": 8860449.74
+    },
+    {
+      "symbol": "XLV",
+      "display_name": "Health Care Select Sector SPDR",
+      "vote": 0.2,
+      "risk_adj_mom": 0.17,
+      "vol_ann": 0.231,
+      "close_vnd": 4661837.62
+    },
+    {
+      "symbol": "EEM",
+      "display_name": "iShares MSCI Emerging Markets",
+      "vote": -0.6,
+      "risk_adj_mom": -0.4,
+      "vol_ann": 0.402,
+      "close_vnd": 1479207.0
+    },
+    {
+      "symbol": "QQQ",
+      "display_name": "Invesco Nasdaq-100 ETF",
+      "vote": -0.6,
+      "risk_adj_mom": -0.43,
+      "vol_ann": 0.387,
+      "close_vnd": 16416601.97
+    },
+    {
+      "symbol": "GLD",
+      "display_name": "SPDR Gold Shares (XAU Proxy)",
+      "vote": -0.6,
+      "risk_adj_mom": -0.46,
+      "vol_ann": 0.361,
+      "close_vnd": 8775071.52
+    },
+    {
+      "symbol": "ACWI",
+      "display_name": "iShares MSCI ACWI ETF",
+      "vote": -1.0,
+      "risk_adj_mom": -0.46,
+      "vol_ann": 0.268,
+      "close_vnd": 3800523.87
+    },
+    {
+      "symbol": "URTH",
+      "display_name": "iShares MSCI World ETF",
+      "vote": -1.0,
+      "risk_adj_mom": -0.48,
+      "vol_ann": 0.258,
+      "close_vnd": 4975844.88
+    }
+  ]
+}

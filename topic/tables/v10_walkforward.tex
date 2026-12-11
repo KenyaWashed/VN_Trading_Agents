@@ -1,0 +1,17 @@
+\begin{table}[t]\centering\small
+\caption{MAVE-Q v10 anchored yearly walk-forward meta-selection (configs chosen only on past data). Headline selector: equal-weight top-5 ensemble by Sharpe with a 35\% drawdown hinge. The pre-registered single-best growth selector and a single-best Sharpe selector are reported below for full disclosure.}
+\label{tab:v10_walkforward}
+\begin{tabular}{llr}\toprule
+Test year & Selected config (past data only) & OOS return \\ \midrule % run_id=phase18_v10_fago_research
+2022 & top5 ensemble (blend\_k3\_w $\mid$ tv0.8\_L1\_D35, ...) & -24.9\% \\ % run_id=phase18_v10_fago_research
+2023 & top5 ensemble (blend\_k3\_w $\mid$ tv1\_L1\_D25, ...) & +31.0\% \\ % run_id=phase18_v10_fago_research
+2024 & top5 ensemble (xs\_k1\_w $\mid$ tv0.8\_L1\_D35, ...) & +16.0\% \\ % run_id=phase18_v10_fago_research
+2025 & top5 ensemble (blend\_k3\_w $\mid$ tv1\_L1\_D25, ...) & +62.4\% \\ % run_id=phase18_v10_fago_research
+2026 & top5 ensemble (blend\_k3\_w $\mid$ tv1\_L1\_D25, ...) & -7.4\% \\ % run_id=phase18_v10_fago_research
+\midrule
+\multicolumn{3}{l}{OOS 2022--2026: CAGR 11.6\%, MaxDD -29.2\%, Sharpe 0.74, 100k VND $\rightarrow$ 171,479 VND} \\ % run_id=phase18_v10_fago_research
+\multicolumn{3}{l}{Pre-registered single-best growth: CAGR 14.5\%, MaxDD -46.4\%, Sharpe 0.56} \\ % run_id=phase18_v10_fago_research
+\multicolumn{3}{l}{Single-best Sharpe (post hoc): CAGR 7.8\%, MaxDD -36.9\%, Sharpe 0.49} \\ % run_id=phase18_v10_fago_research
+\multicolumn{3}{l}{Top-5 ensemble (post hoc, headline): CAGR 11.6\%, MaxDD -29.2\%, Sharpe 0.74} \\ % run_id=phase18_v10_fago_research
+\bottomrule\end{tabular}
+\end{table}

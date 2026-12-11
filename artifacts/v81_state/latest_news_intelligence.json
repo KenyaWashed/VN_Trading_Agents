@@ -1,19 +1,59 @@
 {
-  "fetched_at_utc": "2026-11-29T13:31:10.565702+00:00",
+  "fetched_at_utc": "2026-12-11T01:39:04.036949+00:00",
   "headlines_count": 30,
-  "global_msci_spy_sentiment": -0.0322,
-  "vietnam_macro_sentiment": 0.0,
-  "safe_haven_demand": 0.0433,
-  "rumor_traps_discounted": 1,
+  "global_msci_spy_sentiment": -0.0869,
+  "vietnam_macro_sentiment": -0.056,
+  "safe_haven_demand": 0.0817,
+  "rumor_traps_discounted": 0,
   "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
   "fetch_warnings": [],
   "top_headlines": [
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Warren Buffett Told His Trustee to Put 90% of His Wife’s Inheritance in One S&P 500 Fund and Named Vanguard. On $500,000, VOO Costs $150 a Year and SPY Costs $472.50",
-      "published": "Sat, 28 Nov 2026 17:23:21 +0000",
-      "link": "https://247wallst.com/investing/etf/2026/11/28/warren-buffett-told-his-trustee-to-put-90-of-his-wifes-inheritance-in-one-sp-500-fund-and-named-vanguard-on-500000-voo-costs-150-a-year-and-spy-costs-472-50/?.tsrc=rss",
+      "title": "A 67-Year-Old Moved $100,000 of Her IRA Into Gold the Day It Hit a Record. It’s Worth $71,125 Now, and Selling Would Lock In the Loss",
+      "published": "Fri, 11 Dec 2026 00:13:00 +0000",
+      "link": "https://247wallst.com/personal-finance/2026/12/10/a-67-year-old-moved-100000-of-her-ira-into-gold-the-day-it-hit-a-record-its-worth-71125-now-and-selling-would-lock-in-the-loss/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.4,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "S&P 500, Nasdaq Futures Dip As Risks Around AI Funding Emerge Amid Bets For More Rate Hikes — NVDA, AFRM, HIMS, CAT In Focus",
+      "published": "Fri, 11 Dec 2026 00:12:25 +0000",
+      "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-futures-dip-as-risks-around-ai-funding-emerge-amid-bets-for-more-rate-hikes-nvda-afrm-hims-cat-in-focus/cN5FqyUR9Ua?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Your Gold ETF Has a Tax Surprise Most Retirees Don’t See Coming",
+      "published": "Thu, 10 Dec 2026 20:26:00 +0000",
+      "link": "https://247wallst.com/personal-finance/2026/12/10/your-gold-etf-has-a-tax-surprise-most-retirees-dont-see-coming/?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.4,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "3 Stocks Tied To Risk Managed ETFs As Market Volatility Returns",
+      "published": "Fri, 11 Dec 2026 00:15:48 +0000",
+      "link": "https://finance.yahoo.com/markets/options/articles/3-stocks-tied-risk-managed-001548403.html?.tsrc=rss",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Yahoo_Macro_SPY_MSCI",
+      "scope": "GLOBAL",
+      "title": "Jim Cramer Says Wall Street Keeps Underestimating Fed Chair Kevin Warsh",
+      "published": "Thu, 10 Dec 2026 22:07:02 +0000",
+      "link": "https://247wallst.com/investing/2026/12/10/jim-cramer-says-wall-street-keeps-underestimating-fed-chair-kevin-warsh/?.tsrc=rss",
       "sentiment_score": -0.5598,
       "safe_haven_bias": 0.25,
       "rumor_discounted": false
@@ -21,9 +61,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "She Plans to Retire in Early 2028 With a $1.2 Million 401(k), 80% in Stocks. If Wall Street’s Record-Profit Bet Snaps Back and Stocks Fall 10%, She Loses $96,000 Just as Withdrawals Begin",
-      "published": "Sun, 29 Nov 2026 02:18:59 +0000",
-      "link": "https://247wallst.com/personal-finance/2026/11/28/she-plans-to-retire-in-early-2028-with-a-1-2-million-401k-80-in-stocks-if-wall-streets-record-profit-bet-snaps-back-and-stocks-fall-10-she-loses-96000-just-as-withdrawals-begin/?.tsrc=rss",
+      "title": "Two Years From Retirement, He Rolls $500,000 of His 401(k) Into Farmland to Ride Out the Next Stock Slump. The Fund Locks Up Every Dollar for 10 Years",
+      "published": "Thu, 10 Dec 2026 21:40:28 +0000",
+      "link": "https://247wallst.com/personal-finance/2026/12/10/two-years-from-retirement-he-rolls-500000-of-his-401k-into-farmland-to-ride-out-the-next-stock-slump-the-fund-locks-up-every-dollar-for-10-years/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -31,19 +71,19 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "One Day Left: The S&P 500 Needs a Huge Monday to Avoid Its Worst November Since 2008",
-      "published": "Sat, 28 Nov 2026 12:38:39 +0000",
-      "link": "https://247wallst.com/investing/2026/11/28/one-day-left-the-sp-500-needs-a-huge-monday-to-avoid-its-worst-november-since-2008/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
+      "title": "Analyst sees Bitcoin crashing to $27K",
+      "published": "Fri, 11 Dec 2026 00:45:00 +0000",
+      "link": "https://www.thestreet.com/crypto/markets/analyst-sees-bitcoin-crashing-to-27k?.tsrc=rss",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
       "rumor_discounted": false
     },
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "SharpLink CEO Expects Ethereum, Bitcoin Rally After Anthropic IPO, Points To 40% ETH Jump That Followed SpaceX Listing",
-      "published": "Sun, 29 Nov 2026 11:10:56 +0000",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/sharp-link-ceo-expects-ethereum-bitcoin-rally-after-anthropic-ipo-points-to-40-eth-jump-that-followed-space-x-listing/cNR5dmAR9nk?.tsrc=rss",
+      "title": "Riot Platforms Stock Has The Bull Case Changed After Activist Pressure?",
+      "published": "Fri, 11 Dec 2026 00:17:36 +0000",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/riot-platforms-stock-bull-case-001736072.html?.tsrc=rss",
       "sentiment_score": 0.5005,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -51,29 +91,9 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Coinbase Says Client Assets Are Safe Amid 'Rumors' That AI Cracked Modern Encryption",
-      "published": "Sun, 29 Nov 2026 10:23:46 +0000",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/coinbase-says-client-assets-are-safe-amid-rumors-that-ai-cracked-modern-encryption/cNR5POBR9nj?.tsrc=rss",
-      "sentiment_score": -0.15,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": true
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Arthur Hayes Sees Trump's Nvidia Move As Bailout Signal, Says It Could Unlock A 'Ridiculously Amazing' Crypto Bull Market",
-      "published": "Sun, 29 Nov 2026 08:10:00 +0000",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/arthur-hayes-trump-nvidia-bailout-signal-ridiculously-amazing-crypto-bull-market/cNR5GACR9ni?.tsrc=rss",
-      "sentiment_score": 0.5005,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Bitcoin price hovers near $59k as investor losses fuel bottom debate",
-      "published": "Sun, 29 Nov 2026 06:45:29 +0000",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-price-hovers-near-59k-064529884.html?.tsrc=rss",
+      "title": "'Rich Dad Poor Dad' author recommends crypto after selling entire portfolio",
+      "published": "Thu, 10 Dec 2026 23:02:00 +0000",
+      "link": "https://www.thestreet.com/crypto/markets/rich-dad-poor-dad-author-recommends-crypto-after-selling-entire-portfolio?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -81,39 +101,79 @@
     {
       "source": "Yahoo_Macro_SPY_MSCI",
       "scope": "GLOBAL",
-      "title": "Michaël van de Poppe Says Bitcoin's Crash Was a ‘Once-A-Year’ Buying Opportunity, Predicts $72K Rally Before 'Boring' December",
-      "published": "Sun, 29 Nov 2026 06:30:00 +0000",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/poppe-bitcoin-crash-buying-opportunity-72000-december/cNRPycFR9nh?.tsrc=rss",
-      "sentiment_score": -0.0823,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Jordi Visser Sees 3 Years Of Deflation Ahead As AI Superintelligence Reshapes Markets, Calls It A Bitcoin ‘Opportunity’",
-      "published": "Sun, 29 Nov 2026 05:47:00 +0000",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/jordi-visser-sees-3-years-of-deflation-ahead-as-ai-superintelligence-reshapes-markets-calls-it-a-bitcoin-opportunity/cNRPDxsR9ng?.tsrc=rss",
+      "title": "Crypto Market Today, Dec. 10: Bitcoin Falls Back Below $50,000 as Sticky Inflation and Quantum Computing Fears Rattle Crypto",
+      "published": "Thu, 10 Dec 2026 22:48:38 +0000",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/10/crypto-market-today-dec-10-bitcoin-falls-back-below-usd50-000-as-sticky-inflation-and-quantum-computing-fears-rattle-crypto/?.tsrc=rss",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Yahoo_Macro_SPY_MSCI",
-      "scope": "GLOBAL",
-      "title": "Binance shifts $500M USDC into SAFU, returns 7,500 BTC to treasury",
-      "published": "Sat, 28 Nov 2026 23:21:18 +0000",
-      "link": "https://www.coinspeaker.com/binance-safu-7500-btc-treasury-500m-usdc/?.tsrc=rss",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.4,
       "rumor_discounted": false
     },
     {
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
-      "title": "JPMorgan Says the Biggest Risk to Stocks in 2027 Is the Fed - Yahoo Finance",
-      "published": "Wed, 25 Nov 2026 16:27:50 GMT",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSmpSZFNTUDFVaFZnR2s4TmxjdWFsS3dBVnBEQ254Y3pORVRublkyQ3hEaGFLaTFBQXRUV19FQ0lTQ3pudkUwbVhyUmVoSnc1S2NIRFRUUmN6RTVSaF85WFRhSHoxME00NHBjVURjTC1iUTNSUGVkeUtFNEttaFhXOEJDNDRrbExwVE82SEphVVVlY1R0RzRfaUtWVEt6QkE?oc=5",
+      "title": "Stock Market: Will S&P 500 Open Up or Down Today? - State Street SPDR S&P 500 ETF Trust (ARCA:SPY) - Benzinga",
+      "published": "Thu, 10 Dec 2026 06:17:45 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMHg3SzJ4S1pKY1dkYURKaUxZR1d2MXM0NFVBdjdxN2F3MjB2ZGVfY1JZXzdYckJfRThvVFR5Q3ZEM1RrdXZ6elZwM2NPLUJGb0FEbkZ0R2ZqWXpQTkJ6QXBrU2duT1ZYSW1CdXZvMDFpVVppV2hEZWh3UzU0bmNlTWpTTy1pS1NEMDVIU19KS2VEZ1FsdVhGWjUtTWJLbURhN1FfN0Q2M21Ldw?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "S&P 500 Today: NVIDIA-Backed Data Center Delay Rattles Markets - 24/7 Wall St.",
+      "published": "Thu, 10 Dec 2026 13:20:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUGpqM0gtUG96a2t5emZQSVNkV0xEQ0I5SjJkbHlYMURBUFBYcHNtVFhXQnIyVEJualVxTF9rZUluRmhJZnM3aHpsTlpmS3RkTVlaMmo5WmhlN1RaRlJYUjNkc2RBUHZTRUxBa0d3ZjUtX3NOMGZxeTI0c2VPdUhHZGNCUHRMbGlIck9KOWk3RmcyZ0E4T1pRcmE5S1I4SWNJMUthcU9kdw?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "S&P 500 Braces for Fed Rate Hike: Can the Index Hold 7,200 Under Chair Warsh? - Trefis",
+      "published": "Mon, 07 Dec 2026 11:42:38 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSlJKOFJJc0gzWVdoZ0tFSThZVERNektvSUFwMHV1VERLeDRlRjZ4QnZ3aGlFU01qbWxBVEVaSktLYW45Z3RVVGZ0c25DZ19kTW5nbUhHY0FuUTQ0azEtSm9FVEhoSXNGLURkVFBNRkZOSXZHWkxWT05wRnNjS19XMGRadDRCVllqRTREU0ZtS3VhSE9ReFFaWUxjWUtvalZiZ215OU9TRDhxdw?oc=5",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "2027 Outlook: Market Crash, QE And S&P 500 At 10,000 (SPY) - Seeking Alpha",
+      "published": "Wed, 09 Dec 2026 17:50:09 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNGxNSm1HR2o0eXhPZTQzaHpucXhJRk40ZWpWRjl1WGVvcWd2Q3RzVzdyUjgyeE1FR2RDQ0xPYjZvSmpMcjRHN3F1dnNPR2d0cmpBNTdlRnRoYlllYUdDdHV2b0pwdVpEamJ0RExhbWdMYU1rTHlhcHNWcGxSTk95UE1VaS1Ha2hWMTFqY3lzUWVuZw?oc=5",
+      "sentiment_score": -0.5598,
+      "safe_haven_bias": 0.25,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "Where Did U.S. Stocks Finish After a Fed Whipsaw, With the S&P 500 Ending Near 7,258 and the Nasdaq Rising 0.16%, and What Does It Signal for SPDR S&P 500 ETF (NYSEARCA:SPY)? - kalkine.ca",
+      "published": "Thu, 10 Dec 2026 12:35:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQWEVGcnhHdHM2TnpUVFpEUjczNVBCeW1qT1NFNURpMlo4UDhGSWNhWmtkNEYtS29VOURoWEc2eG9OX2VLSGttRDBJWGRDbGNKaHIzdk42Mk5IbFlZcDAyVmtHUDdlTWxOYkYyNjVYT2JkeXdRMGxCY2FCYkVpaXpFdEFXalFsMDI5Q3ZTakJDZWZhMXBGdUszRnpEVi1RZkFxLVJsckgwbnUwTWtDUU9PXzdHaF9LdG9SMkl0VzBlTzV0UzNaaG9BbFB1aGhELXJPNUZLQkdmUDc3WEphaUk0QmNvcjJfZkJfTmUzblEtNkNaRE5rSDRKSE9fMkRCbWJjQThTbDc4SU40b2dXUEkzUUFTWU1OWFYzemVSVkdKVDJWbEtJ?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "After a Whipsaw Fed Session, Did SPDR S&P 500 ETF (NYSEARCA:SPY) Hold Firm as the S&P 500 Ended at 7,258 and the Nasdaq Gained 0.16%? - Kalkine",
+      "published": "Thu, 10 Dec 2026 12:38:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQYW5iSDM3MkZXSWViRm9MNXlSX0ktZjdJYmROMENZYUhlQjI1bnpmWWQ1QU1IbmN4SEQtaXl0OUpxLVJhUUl5VEJjM296aVFnS0l4Yl91eGtaVnpqY29hUkRSV0Ztbll1TV9YNkkyc3Z5M1dZM3ZvT0lwb2JEeTlpYmxNdm9rNGxKQkV6RFo5VkU3b0xya1Ytd0g0RjZodUxiSXhmYm94QUVlLWhTOFZZWTJ1ZUtFQURQUi1ncXQ3b09rSFkwcVh6T0YtRm9ZMk5ZajhvYlNKbUF6VkpLc3lqS0hwRXFWNW5VaDVkeTBnUWF1ZTkxYkZj?oc=5",
+      "sentiment_score": 0.0,
+      "safe_haven_bias": 0.0,
+      "rumor_discounted": false
+    },
+    {
+      "source": "Google_MSCI_SPY_News",
+      "scope": "GLOBAL",
+      "title": "S&P 500, Nasdaq, Dow Stage Mild Comeback As Investors Brace For Fed Decision — NVDA, ANT, TSLA, LULU In Focus - TradingView",
+      "published": "Wed, 09 Dec 2026 01:35:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNbWJrN2ZVRWZnYVhRQ3VYcm91bG81Snpuamd3U1kxbVEwRVE3ck14aWVxRG9lQVAyYlZWR2pMTUw0QVp6Xy1sR0ZPVDBFQ185RW51WVloWHYzNkNfVVdqNkl0ZGNTcW5ac2psZTZ2T20zSmkzejFhQTdTelNTYUpkT1ZwckNmWUo1T1FxSHBqNFpQVUtwWlVvck9PeThtaWNUSTNfVzk4ZXlXZHJLQURpeGtMZThIdE8zTHZqcVplSG96dVBxUWJxSFhXejZ4My1kYU1ya3Y2R1dEZGNOdHZzc0IzSXVib3djT21zRmdnZzI5NXdXTXc?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
@@ -122,68 +182,8 @@
       "source": "Google_MSCI_SPY_News",
       "scope": "GLOBAL",
       "title": "Stock Market: Will S&P 500 Open Up or Down Today? - Benzinga",
-      "published": "Wed, 25 Nov 2026 06:06:17 GMT",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaE1xaDF5RmVkUWgwV01VUzJ4UWhVUlV5ajlZV1Iyc1J6TllVaExjaXhUeDVPQ2ZpcmFCZjZhQ1RzeFdkSzY3a0E4RkNVYmw2N3Q5S1pkeHJRQmVjX2NuUHJMZ3pUcVZaT2ZPeHJtN29udzMxT0ZVQnUxSjZ0aVU3bUhRd3NSbnNrSG93R2huTk9mS0pHYXZZX1ZGclJmWERYSEV1YVlFWlZkWjZRQkRxaVN2eFF6T3c?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "JPMorgan Says the Biggest Risk to Stocks in 2027 Is the Fed - 24/7 Wall St.",
-      "published": "Wed, 25 Nov 2026 16:27:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdjNyNFFLUm5scWpkRHBhMlN4Z3AzQ3ZaR1BGb2NfcXU0QWVDelFYRWlvdDVXUTNBQU5WTXh5ek4zOXZTY2pwcDZfM1VmaWNaS1loTkpqbzZTNnlrMTZNclhsbm5rX2dxdUdwZHVLczl5SDRpcVlVazc2V1M0cnctSTlvdFFYTWtoakhra09uQy10NjBsUzBnY2FONERMTFIxOGtwdGh3?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "Why the S&P 500 had its best month in over 5 years despite Middle East uncertainty - Chase Bank",
-      "published": "Wed, 06 May 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZ0V4WHY2Mm9HbnpKUFFLc0dTVVZYb3ZGNUdjcmdac21WeG9BLS1iYU1TRzdZVXBacDlkenYxY0lhN3QyaFFlaUlxZVk2bHZzTmdlOGkwcGhYRno5cmtNWm9jRXZKbTZNTnFJaW50THZfMGlQQTMxV2RZaDIxYU9yaUliS1lKeFNxLUFtcVpwSDRZREViZWlJWmRVVDRZMldXbjh3ekJhcEt4STNBRldBRm55T2cxbjl1NTI3X3JqNmJLUQ?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "S&P 500 Performance After The FOMC Raises Interest Rates By 25 Bps Since 1990 (SPY) - Seeking Alpha",
-      "published": "Wed, 09 Sep 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOGtHQ19GR3U2NXJZSkdDZ0RXVGpuVHB2VDFqRHNRcTNzVFRmTjBGLUM1NHpCR0IwSndwMmRTbjVzVG95eUFlMUk2Ymw5MlJCbC1DZHdOTFc2Q285ZWxyemxSTnFBZi14WHh3bFVaUnRieXdFd1N5Q2F1bHd4Z2JvYUxIV1FtTUQybmhXOXE1bkpCUzdqcDNBZ3dyOEZIYjl4NUloYVpjNWN6MEZwZUY2YS1B?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "Stock Market Today: Dow, S&P 500, Nasdaq Futures Fall as Traders Bet on December Fed Hike; Trump Tells Hu - Benzinga",
-      "published": "Wed, 25 Nov 2026 13:41:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxNMzFGWHF5OVhuNTdCU2FNeHdKNXdGWklxaXpGMVlDNUp0TVJLbHM4RGZ0aElBbnF6dVJRTVZ5cnFDZ3FRZWg1b3Y4cGNRcWM5MnBROFFkWjBfRThmSmtad0JjcW5HNFRLLXhRLUdCWlRNQ2Q2bU16QjB0Rmg5ejBFSjd5MW04S3M2a00zQzhYbGI0Tkd4Vk9wTXJTUGc5bUZnOHdxNjU3TUJmTnR6NURUbElnZF9pbVduYmNWdFZac0wyTnRVWmVWX2t2ZUVUYVQwWUpuTkdPMEprZ2dEWkxXQ0VCbUdVOEhHNm05bTJaQzRUYzBwWElDbDJocVRrU0czUTVSd1FhQk5sWDZhdkJIZWdtQV90Y0VUU29EZzJsOU9rZGdaQTVnVUFxZ05vdkk?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "Inflation Is Back: Why the S&P 500 Is Vulnerable - Trefis",
-      "published": "Thu, 24 Sep 2026 07:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPd3FQWWlEX1oyMGdSU3BpWlE1cFdhM0tmMGdzZ2xGZDNRNDdtSi1mcGtBSDE3a25lYko5TDNFRW5XM1BwZUhzVE1UZVJ5dThuX0Z0VzFZQ2h4akM4N3hBNVg3SFY0QjQ1NXE0OG9MTjNGYzdxazRkSW5lNVFpWWc2S0hiS19pVk1IcUZfTlhmMjhZRU8xQkhuV2xXVWZlU2FoMnJYc041M25HUQ?oc=5",
-      "sentiment_score": 0.0,
-      "safe_haven_bias": 0.0,
-      "rumor_discounted": false
-    },
-    {
-      "source": "Google_MSCI_SPY_News",
-      "scope": "GLOBAL",
-      "title": "The S&P 500 Just Had Its Biggest Reversal Since March 2020 - 24/7 Wall St.",
-      "published": "Fri, 20 Nov 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPN2E0WXNLQXRYNllYcXZiYk5lZE5CSkFBWjNFQzh5bWhkcXhQcERZUWg5cFpsUnZMdXVfY0lBZEFsU0c2cktiaGNtQUF0enFIc0F2MXNYX0EwYVhCaHFyVUtkTHlkdW1vYUdKc3h3MHJpUElEc0JldmRlTlMyVXh5N2s2RWNRaTNKdHBzYkF3YWdoa2FqT1o3RlZSdzExZ0x2SUFJ?oc=5",
+      "published": "Wed, 09 Dec 2026 05:58:20 GMT",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUnBnd1Q4ZmRiNkJpeXFtVDlibng1V2lLV0NTVE1qYV9fNk10WnpYR0NFT0Zja3R1QmRGczdfZTZhVUdfbjFERjhYei02RmVsdjMzVlJPcE85d1dmUHc1R19TOEczMUVGUTV4T1gwdGJ3VkxRLTVWdDNCOWZNMHdNYXRMZ0F4b1ZNcFBGTy16UXpsdDZTV0hCVlFPLWgyVHk1RndHb1FFc0dmVjU4eHFWNU5ZRnJfVlE?oc=5",
       "sentiment_score": 0.0,
       "safe_haven_bias": 0.0,
       "rumor_discounted": false
