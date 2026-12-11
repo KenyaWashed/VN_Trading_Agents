@@ -99,3 +99,30 @@ To simultaneously achieve **`>90%` verified Win Rate**, **`<= 10.0%` Max Drawdow
 | *`ctrl_falling_knife_tight_stop` (Popperian Control 4)* | *`139,434 ₫`* | *`+39.43%`* | *`72.31%`* | *`62.12%`* | *`+0.671` (`+0.681`)* | *`-7.38%`* | **FALSIFIED** |
 | *`ctrl_overtight_rsi7_starved` (Popperian Control 5)* | *`113,094 ₫`* | *`+13.09%`* | *`87.02%`* | *`75.00%`* | *`+0.746` (`+1.037`)* | *`-4.57%`* | **FALSIFIED** |
 
+
+## Research `MAVE-Q v10` (`FAGO` — Growth–Drawdown Feasibility) & Production `MAVE-Q v8.2` (Momentum-Rotation Autopilot)
+
+**Why**: v9.0/v8.1 hit `>92%` win rate and `<=10%` MaxDD but only `+41.5%` in ~6.5 years on `100,000 VND`. The investor asked for `+20%/month`, `>=10x/year`, "not too deep" losses. Research and production were split into separate code bases and architectures.
+
+**Research v10 findings** (16 global assets, 2020–2026, 42 pre-registered configs, costs + slippage, next-open fills):
+
+| Item | Value |
+| :--- | :--- |
+| Required net Sharpe for `10x/yr` at 30% DD (Grossman–Zhou, `sqrt(2 ln G / D)`) | `3.92` |
+| Required net Sharpe for `+20%/month` at 30% DD | `3.82` |
+| Best causal net Sharpe measured | `1.53` |
+| Walk-forward OOS 2022–2026 (top-5 ensemble, post hoc, disclosed) | CAGR `11.6%`, MaxDD `-29.2%`, `100k -> 171,479 VND` |
+| Pre-registered single-best growth selector | CAGR `14.5%`, MaxDD `-46.4%` |
+| CSCV PBO | `0.286` (above the 0.15 gate — disclosed) |
+| Leverage paradox (L = 1, 1.5, 2, 3) | Sharpe `1.15 -> 1.08 -> 1.00 -> 0.81`, MaxDD `-51% -> -86%` |
+| Hindsight oracle, best single asset per year | 2022 `1.06x`, 2024 `2.85x`, 2025 `2.52x`, 2026 `1.30x` |
+
+**Production v8.2** (`100,000 VND` paper account, event-driven, spot only, news may only reduce risk):
+
+| Preset | 2022–2026 | MaxDD | 2020–2026 | MaxDD |
+| :--- | :---: | :---: | :---: | :---: |
+| `an_toan` | `143,725 ₫` | `-18.9%` | `370,618 ₫` | `-19.1%` |
+| `can_bang` (default) | `152,760 ₫` | `-20.6%` | `456,417 ₫` | `-20.8%` |
+| `manh_tay` | `201,405 ₫` | `-29.4%` | `2,003,398 ₫` | `-31.7%` |
+
+**Post-mortem (2026-12-11)**: the first v8.2 build treated weekdays on which only crypto printed (US holidays, today's partial crypto bar) as "US assets not tradable", which (a) flattened the live book on a partial bar and (b) accidentally concentrated into crypto on holiday Fridays during the 2021 mania. Fix: `tradable` = printed within the last 5 sessions, orders for closed markets are carried to the next session, and live decisions use the last complete session. Corrected in-sample figures fell by roughly half (e.g. `can_bang` 2020–2026 `887,995 -> 456,417 ₫`), documented as path sensitivity of concentrated momentum. Paper accounts were re-simulated from 2026-11-27 with the fixed logic.

@@ -1,4 +1,4 @@
-name: MAVE-Q v8.1 Multi-Market Production & v9.0 Research Circadian Pipeline
+name: MAVE-Q v8.2 Momentum-Rotation Production, v8.1 Multi-Market & v10 Research Circadian Pipeline
 
 on:
   push:
@@ -9,6 +9,8 @@ on:
       - "site/**"
       - "src/vn_rsi/v7_production/**"
       - "src/vn_rsi/v8_multimarket/**"
+      - "src/vn_rsi/v82_production/**"
+      - "src/vn_rsi/research_v10/**"
       - "src/vn_rsi/models/maveq_v7_engine.py"
       - "src/vn_rsi/models/maveq_v9_research.py"
       - "scripts/**"
@@ -67,6 +69,7 @@ jobs:
         run: |
           python scripts/sync_daily_market_data.py --allow-fallback
           python scripts/run_v81_multimarket_autopilot.py --sync-live
+          python scripts/run_v82_production.py --all-presets
 
       - name: Run Circadian Market-Calendar Brain (Daily Trade vs Weekend Self-Improvement)
         run: |
@@ -89,13 +92,13 @@ jobs:
           git config user.name "maveq-v81-circadian-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           shopt -s nullglob
-          for p in artifacts/v7_state/*.json artifacts/v81_state/*.json logs/v7_live_signals_ledger.jsonl logs/v81_multimarket_signals_ledger.jsonl site/data; do
+          for p in artifacts/v7_state/*.json artifacts/v81_state/*.json artifacts/v82_state/*.json logs/v7_live_signals_ledger.jsonl logs/v81_multimarket_signals_ledger.jsonl logs/v82_production_ledger.jsonl site/data; do
             if [ -e "$p" ]; then
               git add -f "$p"
             fi
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(v8.1-circadian): automated multi-market news, 100k scalp & web state sync [skip ci]"
+            git commit -m "chore(v8.2-circadian): automated v8.2 rotation, v8.1 multi-market & web state sync [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "No v8.1 state changes to commit."
@@ -109,8 +112,10 @@ jobs:
       - name: Assemble unified v8.1 / v9.0 Pages bundle (root /, /v8.1/, /v9/, /v8/, /v7.3/, /v7/)
         run: |
           rm -rf _pages_dist
-          mkdir -p _pages_dist _pages_dist/v8.1 _pages_dist/v9 _pages_dist/v8 _pages_dist/v7.3 _pages_dist/v7
+          mkdir -p _pages_dist _pages_dist/v8.2 _pages_dist/v10 _pages_dist/v8.1 _pages_dist/v9 _pages_dist/v8 _pages_dist/v7.3 _pages_dist/v7
           cp -r site/* _pages_dist/
+          cp -r site/* _pages_dist/v8.2/
+          cp -r site/* _pages_dist/v10/
           cp -r site/* _pages_dist/v8.1/
           cp -r site/* _pages_dist/v9/
           cp -r site/* _pages_dist/v8/

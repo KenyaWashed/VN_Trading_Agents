@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900.0 480.0" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="900.0" height="480.0" fill="#FFFFFF"/>
+<text x="70.00" y="30.00" font-size="13.0" fill="#0F172A" text-anchor="start" font-weight="bold">MAVE-Q v10: CAGR vs Max Drawdown (42 configs) + Grossman-Zhou 10x/yr requirement</text>
+<rect x="70.00" y="50.00" width="780.00" height="360.00" fill="none" stroke="#94A3B8" stroke-width="1.00"/>
+<line x1="70.00" y1="410.00" x2="850.00" y2="410.00" stroke="#E2E8F0" stroke-width="1.00"/>
+<text x="62.00" y="414.00" font-size="9.0" fill="#475569" text-anchor="end" font-weight="normal">0%</text>
+<text x="70.00" y="426.00" font-size="9.0" fill="#475569" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="70.00" y1="320.00" x2="850.00" y2="320.00" stroke="#E2E8F0" stroke-width="1.00"/>
+<text x="62.00" y="324.00" font-size="9.0" fill="#475569" text-anchor="end" font-weight="normal">25%</text>
+<text x="265.00" y="426.00" font-size="9.0" fill="#475569" text-anchor="middle" font-weight="normal">25%</text>
+<line x1="70.00" y1="230.00" x2="850.00" y2="230.00" stroke="#E2E8F0" stroke-width="1.00"/>
+<text x="62.00" y="234.00" font-size="9.0" fill="#475569" text-anchor="end" font-weight="normal">50%</text>
+<text x="460.00" y="426.00" font-size="9.0" fill="#475569" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="70.00" y1="140.00" x2="850.00" y2="140.00" stroke="#E2E8F0" stroke-width="1.00"/>
+<text x="62.00" y="144.00" font-size="9.0" fill="#475569" text-anchor="end" font-weight="normal">75%</text>
+<text x="655.00" y="426.00" font-size="9.0" fill="#475569" text-anchor="middle" font-weight="normal">75%</text>
+<line x1="70.00" y1="50.00" x2="850.00" y2="50.00" stroke="#E2E8F0" stroke-width="1.00"/>
+<text x="62.00" y="54.00" font-size="9.0" fill="#475569" text-anchor="end" font-weight="normal">100%</text>
+<text x="850.00" y="426.00" font-size="9.0" fill="#475569" text-anchor="middle" font-weight="normal">100%</text>
+<text x="460.00" y="444.00" font-size="10.0" fill="#0F172A" text-anchor="middle" font-weight="normal">Max drawdown</text>
+<text x="74.00" y="44.00" font-size="10.0" fill="#0F172A" text-anchor="start" font-weight="normal">CAGR</text>
+<circle cx="355.01" cy="223.70" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="346.51" cy="247.64" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="308.60" cy="261.18" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="318.20" cy="268.66" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="270.69" cy="271.40" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="304.00" cy="277.30" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="383.33" cy="195.62" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="265.86" cy="283.78" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="314.06" cy="284.25" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="279.98" cy="289.29" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="386.21" cy="203.50" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="322.25" cy="293.50" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="357.20" cy="267.73" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="332.39" cy="303.33" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="281.22" cy="311.25" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="247.14" cy="314.10" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="347.21" cy="322.38" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="359.46" cy="308.41" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="356.03" cy="316.80" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="410.70" cy="218.77" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="409.92" cy="248.32" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="398.61" cy="295.81" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="415.54" cy="275.76" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="416.55" cy="275.83" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="432.78" cy="253.51" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="413.12" cy="298.83" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="425.76" cy="276.62" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="414.92" cy="301.89" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="431.14" cy="277.74" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="447.75" cy="276.55" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="463.28" cy="246.78" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="466.01" cy="261.07" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="498.38" cy="275.72" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="550.17" cy="214.12" r="4.00" fill="#16A34A" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="570.68" cy="207.14" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="699.38" cy="267.94" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="753.98" cy="168.84" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="741.19" cy="200.77" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="753.75" cy="236.98" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="755.78" cy="259.27" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="768.26" cy="278.92" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<circle cx="808.74" cy="293.83" r="4.00" fill="#DC2626" stroke="#1E293B" stroke-width="0.80" fill-opacity="0.88"/>
+<text x="844.00" y="66.00" font-size="10.0" fill="#B91C1C" text-anchor="end" font-weight="bold">Target 10x/yr = CAGR 900% (far above chart)</text>
+<text x="844.00" y="82.00" font-size="9.0" fill="#475569" text-anchor="end" font-weight="normal">green: no leverage, red: leveraged</text>
+</svg>
