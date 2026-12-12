@@ -1,6 +1,6 @@
 {
   "version": "MAVE-Q Production v8.2 (Momentum-Rotation Autopilot)",
-  "generated_at_utc": "2026-12-11T09:04:48.306939+00:00",
+  "generated_at_utc": "2026-12-12T01:36:53.256245+00:00",
   "preset_selected": "can_bang",
   "presets": {
     "an_toan": {
@@ -49,8 +49,8 @@
   "news": {
     "news_regime_tone": "NEUTRAL_QUALITY_SCALP",
     "headlines_count": 30,
-    "global_msci_spy_sentiment": -0.0869,
-    "safe_haven_demand": 0.0683
+    "global_msci_spy_sentiment": -0.112,
+    "safe_haven_demand": 0.06
   },
   "plan": {
     "as_of": "2026-12-10",
@@ -871,5 +871,5 @@
     }
   },
   "honesty_note_vi": "Kết quả backtest là mô phỏng quá khứ có phí; giai đoạn 2020-2021 có bong bóng crypto nên số liệu toàn kỳ lạc quan. Ước lượng thận trọng hơn là giai đoạn 2022-2026. Mục tiêu +20%/tháng hay x10/năm KHÔNG khả thi một cách bền vững (xem chứng nhận khả thi v10).",
-  "data_end": "2026-12-11"
+  "data_end": "2026-12-10"
 }
